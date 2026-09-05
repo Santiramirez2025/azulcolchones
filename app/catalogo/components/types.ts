@@ -55,6 +55,7 @@ export interface CatalogoClientProps {
   initialProducts: NormalizedProduct[]
   totalProducts?: number
   initialCategory?: string
+  initialSearch?: string
 }
 
 // Props para ProductCard

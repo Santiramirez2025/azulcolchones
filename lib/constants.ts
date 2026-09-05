@@ -340,21 +340,25 @@ export const CURRENCY = {
   code: 'ARS',
   symbol: '$',
   locale: 'es-AR',
+  // Determinista (sin Intl currency) para evitar el mismatch de hidratación
+  // server/cliente que dispara React #418 + CLS. Ver lib/utils/currency.ts.
   format: (amount: number) => {
-    return new Intl.NumberFormat('es-AR', {
-      style: 'currency',
-      currency: 'ARS',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount)
+    const sign = amount < 0 ? '-' : ''
+    const grouped = Math.abs(Math.round(amount))
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+    return `${sign}$${grouped}`
   },
   formatWithDecimals: (amount: number) => {
-    return new Intl.NumberFormat('es-AR', {
-      style: 'currency',
-      currency: 'ARS',
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount)
+    const sign = amount < 0 ? '-' : ''
+    const abs = Math.abs(amount)
+    const entero = Math.floor(abs)
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+    const dec = Math.round((abs - Math.floor(abs)) * 100)
+      .toString()
+      .padStart(2, '0')
+    return `${sign}$${entero},${dec}`
   }
 }
 

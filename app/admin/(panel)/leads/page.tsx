@@ -1,6 +1,9 @@
-// app/admin/(panel)/leads/page.tsx — Leads del asesor (para remarketing).
+// app/admin/(panel)/leads/page.tsx — Consultas (leads): WhatsApp + marcar contactado.
+import Link from 'next/link'
+import { Search } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
-import { MessageCircle } from 'lucide-react'
+import LeadCard, { LeadDTO } from './LeadCard'
+import type { Prisma } from '@prisma/client'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,21 +17,13 @@ function fmtDate(d: Date) {
   }).format(d)
 }
 
-function sourceBadge(source: string) {
-  const map: Record<string, string> = {
-    asesor: 'bg-blue-500/15 text-blue-400',
-    combo: 'bg-violet-500/15 text-violet-400',
-    quiz: 'bg-emerald-500/15 text-emerald-400',
-  }
-  return map[source] ?? 'bg-zinc-700/40 text-zinc-300'
-}
-
-function waLink(phone: string) {
+function waLink(phone: string | null): string | null {
+  if (!phone) return null
   const clean = phone.replace(/[^0-9]/g, '')
   if (!clean) return null
-  // Si ya viene con código de país (54...), no lo dupliquemos.
   const withCc = clean.startsWith('54') ? clean : `54${clean}`
-  return `https://wa.me/${withCc}`
+  const msg = encodeURIComponent('Hola! Te escribo de Azul Colchones por tu consulta. ¿Cómo estás?')
+  return `https://wa.me/${withCc}?text=${msg}`
 }
 
 function reco(rec: unknown): string {
@@ -44,86 +39,107 @@ function reco(rec: unknown): string {
   }
 }
 
-async function getLeads() {
+type Estado = 'todas' | 'pendientes' | 'contactadas'
+
+export default async function LeadsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ estado?: string; q?: string }>
+}) {
+  const sp = await searchParams
+  const estado: Estado =
+    sp.estado === 'pendientes' || sp.estado === 'contactadas' ? sp.estado : 'todas'
+  const q = (sp.q ?? '').trim()
+
+  const where: Prisma.LeadWhereInput = {}
+  if (estado === 'pendientes') where.contactedAt = null
+  if (estado === 'contactadas') where.contactedAt = { not: null }
+  if (q) {
+    where.OR = [
+      { name: { contains: q, mode: 'insensitive' } },
+      { phone: { contains: q } },
+      { email: { contains: q, mode: 'insensitive' } },
+    ]
+  }
+
+  let leads
+  let pendingCount = 0
   try {
-    return await prisma.lead.findMany({ orderBy: { createdAt: 'desc' }, take: 200 })
+    ;[leads, pendingCount] = await Promise.all([
+      prisma.lead.findMany({ where, orderBy: { createdAt: 'desc' }, take: 200 }),
+      prisma.lead.count({ where: { contactedAt: null } }),
+    ])
   } catch {
-    return null
+    return <p className="text-lg text-zinc-400">No se pudieron cargar las consultas. Reintentá.</p>
   }
-}
 
-export default async function LeadsPage() {
-  const leads = await getLeads()
+  const dtos: LeadDTO[] = leads.map((l) => ({
+    id: l.id,
+    name: l.name ?? '',
+    phone: l.phone ?? '',
+    reco: reco(l.recommendation),
+    date: fmtDate(l.createdAt),
+    source: l.source,
+    wa: waLink(l.phone),
+    contacted: l.contactedAt != null,
+  }))
 
-  if (!leads) {
-    return <p className="text-zinc-400">No se pudieron cargar los leads (revisá la conexión a la DB).</p>
-  }
+  const tabs: { key: Estado; label: string }[] = [
+    { key: 'todas', label: 'Todas' },
+    { key: 'pendientes', label: 'Sin contactar' },
+    { key: 'contactadas', label: 'Contactadas' },
+  ]
+  const qs = (e: Estado) => `/admin/leads?estado=${e}${q ? `&q=${encodeURIComponent(q)}` : ''}`
 
   return (
-    <div>
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-black">Leads</h1>
-        <p className="text-sm text-zinc-400">{leads.length} en total</p>
-      </div>
-      <p className="mb-6 text-sm text-zinc-500">
-        Consultas del asesor y del armado de combos. Datos para remarketing.
+    <div className="mx-auto max-w-4xl">
+      <h1 className="text-3xl font-black">Consultas</h1>
+      <p className="mt-1 text-base text-zinc-400">
+        Personas que dejaron sus datos.{' '}
+        {pendingCount > 0 ? (
+          <span className="font-bold text-amber-400">{pendingCount} sin contactar.</span>
+        ) : (
+          <span className="text-emerald-400">Todas contactadas 👌</span>
+        )}
       </p>
 
-      <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[680px] text-sm">
-          <thead className="bg-zinc-900 text-left text-zinc-400">
-            <tr>
-              <th className="px-4 py-3">Fecha</th>
-              <th className="px-4 py-3">Origen</th>
-              <th className="px-4 py-3">Nombre</th>
-              <th className="px-4 py-3">Teléfono</th>
-              <th className="px-4 py-3">Recomendación</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leads.length === 0 && (
-              <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-zinc-500">
-                  Todavía no hay leads.
-                </td>
-              </tr>
-            )}
-            {leads.map((l) => {
-              const wa = l.phone ? waLink(l.phone) : null
-              return (
-                <tr key={l.id} className="border-t border-zinc-800">
-                  <td className="whitespace-nowrap px-4 py-3 text-zinc-400">{fmtDate(l.createdAt)}</td>
-                  <td className="px-4 py-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs ${sourceBadge(l.source)}`}>
-                      {l.source}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3">{l.name || <span className="text-zinc-600">—</span>}</td>
-                  <td className="px-4 py-3">
-                    {l.phone ? (
-                      wa ? (
-                        <a
-                          href={wa}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300"
-                        >
-                          <MessageCircle className="h-4 w-4" />
-                          {l.phone}
-                        </a>
-                      ) : (
-                        l.phone
-                      )
-                    ) : (
-                      <span className="text-zinc-600">—</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-zinc-300">{reco(l.recommendation)}</td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+      {/* Filtros + búsqueda */}
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <div className="flex gap-1.5 rounded-xl bg-zinc-900 p-1">
+          {tabs.map((t) => (
+            <Link
+              key={t.key}
+              href={qs(t.key)}
+              className={`rounded-lg px-4 py-2 text-sm font-bold ${
+                estado === t.key ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              {t.label}
+            </Link>
+          ))}
+        </div>
+        <form action="/admin/leads" method="get" className="flex flex-1 items-center gap-2">
+          <input type="hidden" name="estado" value={estado} />
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500" />
+            <input
+              name="q"
+              defaultValue={q}
+              placeholder="Buscar por nombre o teléfono…"
+              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 py-2.5 pl-11 pr-3 text-base text-white outline-none focus:border-blue-500"
+            />
+          </div>
+        </form>
+      </div>
+
+      <div className="mt-5 space-y-3">
+        {dtos.length === 0 ? (
+          <p className="rounded-2xl border border-zinc-800 bg-zinc-900/40 px-4 py-10 text-center text-base text-zinc-500">
+            {q ? 'No hay consultas que coincidan con la búsqueda.' : 'Todavía no hay consultas.'}
+          </p>
+        ) : (
+          dtos.map((l) => <LeadCard key={l.id} lead={l} />)
+        )}
       </div>
     </div>
   )

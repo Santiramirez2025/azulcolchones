@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useMemo, useCallback } from 'react'
+import { useState, useRef, useMemo, useCallback, useEffect } from 'react'
 import { useScroll, useTransform, AnimatePresence, motion, MotionValue } from 'framer-motion'
 import { NormalizedProduct, CatalogoClientProps } from './components/types'
 
@@ -115,6 +115,7 @@ export default function CatalogoClient({
   initialProducts,
   totalProducts = 0,
   initialCategory = 'todos',
+  initialSearch = '',
 }: CatalogoClientProps) {
   
   // ============================================================================
@@ -136,7 +137,12 @@ export default function CatalogoClient({
   // ESTADOS
   // ============================================================================
   
-  const [searchTerm, setSearchTerm] = useState('')
+  const [searchTerm, setSearchTerm] = useState(initialSearch)
+
+  // Sincroniza el buscador cuando llega un ?q= nuevo desde el header (o la URL).
+  useEffect(() => {
+    setSearchTerm(initialSearch)
+  }, [initialSearch])
   const [sortBy, setSortBy] = useState('featured') // ✅ Por defecto: mejores productos
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
@@ -354,7 +360,7 @@ export default function CatalogoClient({
   // ============================================================================
   
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+    <div className="min-h-screen bg-zinc-950 overflow-x-hidden">
       {/* Hero Section - MOBILE OPTIMIZADO */}
       <HeroSection 
         heroRef={heroRef} 
@@ -366,9 +372,9 @@ export default function CatalogoClient({
       />
       
       {/* ✅ STICKY COMBINADO - Una sola barra pegajosa */}
-      <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-lg shadow-sm">
+      <div className="sticky top-0 z-40 bg-zinc-900/95 backdrop-blur-lg shadow-sm">
         {/* StickyBar con búsqueda */}
-        <div className="border-b border-gray-200">
+        <div className="border-b border-zinc-800">
           <StickyBar
             productsRef={productsRef}
             searchTerm={searchTerm}
@@ -383,7 +389,7 @@ export default function CatalogoClient({
         </div>
         
         {/* CategoryTabs integrados */}
-        <div className="border-b border-gray-100 py-3 sm:py-4">
+        <div className="border-b border-zinc-800 py-3 sm:py-4">
           <div className="container mx-auto px-4 sm:px-6">
             <CategoryTabs
               categories={categoriesWithCount}

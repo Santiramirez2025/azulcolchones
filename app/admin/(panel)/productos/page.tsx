@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
 import { centavosToARS, formatARS } from '@/lib/utils/currency'
-import { Pencil } from 'lucide-react'
+import { Pencil, Plus } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,11 +19,17 @@ export default async function AdminProductsPage() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black">Productos</h1>
-          <p className="text-sm text-zinc-400">{products.length} productos en el catálogo</p>
+          <h1 className="text-3xl font-black">Productos</h1>
+          <p className="text-base text-zinc-400">{products.length} productos en el catálogo</p>
         </div>
+        <Link
+          href="/admin/productos/nuevo"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-base font-bold text-white hover:bg-blue-500"
+        >
+          <Plus className="h-5 w-5" /> Nuevo producto
+        </Link>
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-zinc-800">

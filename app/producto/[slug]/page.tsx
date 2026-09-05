@@ -12,10 +12,24 @@ import {
 import CompletaTuDescanso from './components/CompletaTuDescanso'
 import { trackProductView } from '@/lib/analytics'
 import { centavosToARS, formatARS } from '@/lib/utils/currency'
-import { getMejorCuota } from '@/lib/utils/pricing'
 import ProductClient from './product-client'
+import { generateFaqs } from '@/lib/helpers/product-utils'
 
 type Params = Promise<{ slug: string }>
+
+const SITE = 'https://www.azulcolchones.com'
+
+// Nombre de categoría legible a partir del slug ('colchones' → 'Colchones').
+function categoryLabel(cat?: string | null): string {
+  if (!cat) return 'Colchones'
+  return cat.charAt(0).toUpperCase() + cat.slice(1)
+}
+
+// Recorta a un máximo de caracteres sin cortar palabras a la mitad.
+function trimTo(text: string, max: number): string {
+  if (text.length <= max) return text
+  return text.slice(0, max - 1).replace(/\s+\S*$/, '').trimEnd() + '…'
+}
 
 // ============================================================================
 // PERFORMANCE CONFIGURATION - ISR
@@ -65,8 +79,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     // Price calculations
     const pricePesos = centavosToARS(product.price)
     const originalPricePesos = product.originalPrice ? centavosToARS(product.originalPrice) : null
-    const mejorCuota = getMejorCuota(pricePesos)
-    
     const savingsAmount = originalPricePesos && originalPricePesos > pricePesos
       ? originalPricePesos - pricePesos
       : 0
@@ -80,7 +92,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       ? `${formatARS(pricePesos)} (${savingsPercentage}% OFF)`
       : formatARS(pricePesos)
     
-    const financingText = `${mejorCuota.cuotas} cuotas de ${formatARS(mejorCuota.precioCuota)}`
+    const financingText = 'Hasta 12 cuotas con tarjeta'
     const warrantyText = product.warranty ? `${product.warranty} años garantía` : '3 años garantía'
     // Solo mostramos rating si hay reseñas reales (sin inventar estrellas).
     const ratingText = product.reviewCount > 0 && product.rating ? `⭐ ${product.rating}/5` : null
@@ -121,33 +133,35 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       
       // Beneficios
       'envío gratis Villa María',
-      '3 cuotas',
+      'hasta 12 cuotas',
       'garantía oficial Piero',
     ].filter(Boolean).join(', ')
 
-    // Meta description ultra optimizada (155 chars max)
-    const metaDescription = [
-      `${product.name}`,
-      priceText,
-      savingsPercentage >= 15 ? `¡${savingsPercentage}% OFF!` : null,
-      financingText,
-      '🚚 Envío GRATIS Villa María',
-      warrantyText,
-      ratingText,
-    ].filter(Boolean).join(' · ').substring(0, 155)
+    // Meta description natural (≤160 chars, sin cortar palabras).
+    const metaDescription = trimTo(
+      [
+        `${product.name} en Azul Colchones, distribuidor oficial Piero en Villa María.`,
+        savingsPercentage >= 15 ? `${priceText}.` : `${formatARS(pricePesos)}.`,
+        `${financingText}.`,
+        `Envío gratis y ${warrantyText}.`,
+      ].join(' '),
+      160,
+    )
 
-    // Title optimizado (60 chars max)
-    const seoTitle = `${product.name} ${priceText} | Azul Colchones`.substring(0, 60)
+    // Title ≤ 60 chars, sin cortar a mitad de palabra ni el precio.
+    let seoTitle = `${product.name} | Azul Colchones Villa María`
+    if (seoTitle.length > 60) seoTitle = `${product.name} | Azul Colchones`
+    if (seoTitle.length > 60) seoTitle = product.name.slice(0, 60)
 
     return {
-      title: seoTitle,
+      title: { absolute: seoTitle },
       description: metaDescription,
       keywords,
       
       openGraph: {
         title: `${product.name} - ${priceText}`,
         description: metaDescription,
-        url: `https://azulcolchones.com/producto/${slug}`,
+        url: `https://www.azulcolchones.com/producto/${slug}`,
         siteName: 'Azul Colchones',
         locale: 'es_AR',
         type: 'website',
@@ -175,7 +189,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       },
       
       alternates: { 
-        canonical: `https://azulcolchones.com/producto/${slug}`,
+        canonical: `https://www.azulcolchones.com/producto/${slug}`,
       },
 
       other: {
@@ -216,7 +230,7 @@ function generateProductSchema(product: any) {
     brand: {
       '@type': 'Brand',
       name: 'Piero',
-      logo: 'https://azulcolchones.com/logo-piero.png',
+      logo: 'https://www.azulcolchones.com/logo-piero.png',
     },
     manufacturer: {
       '@type': 'Organization',
@@ -224,7 +238,7 @@ function generateProductSchema(product: any) {
     },
     offers: {
       '@type': 'Offer',
-      url: `https://azulcolchones.com/producto/${product.slug}`,
+      url: `https://www.azulcolchones.com/producto/${product.slug}`,
       priceCurrency: 'ARS',
       price: pricePesos.toFixed(2),
       priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
@@ -234,9 +248,9 @@ function generateProductSchema(product: any) {
       itemCondition: 'https://schema.org/NewCondition',
       seller: {
         '@type': 'LocalBusiness',
-        '@id': 'https://azulcolchones.com',
+        '@id': 'https://www.azulcolchones.com',
         name: 'Azul Colchones',
-        image: 'https://azulcolchones.com/logo.png',
+        image: 'https://www.azulcolchones.com/logo.png',
         telephone: '+54 9 3534 09-6566',
         address: {
           '@type': 'PostalAddress',
@@ -300,18 +314,6 @@ function generateProductSchema(product: any) {
           },
         }
       : {}),
-    ...(originalPricePesos && originalPricePesos > pricePesos ? {
-      offers: {
-        ...arguments[0].offers,
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          price: pricePesos.toFixed(2),
-          priceCurrency: 'ARS',
-          validFrom: new Date().toISOString(),
-          validThrough: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-        }
-      }
-    } : {}),
   }
 }
 
@@ -324,27 +326,41 @@ function generateBreadcrumbSchema(product: any) {
         '@type': 'ListItem', 
         position: 1, 
         name: 'Inicio', 
-        item: 'https://azulcolchones.com' 
+        item: 'https://www.azulcolchones.com' 
       },
-      { 
-        '@type': 'ListItem', 
-        position: 2, 
-        name: 'Catálogo', 
-        item: 'https://azulcolchones.com/productos' 
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Catálogo',
+        item: 'https://www.azulcolchones.com/catalogo'
       },
-      { 
-        '@type': 'ListItem', 
-        position: 3, 
-        name: product.category || 'Colchones', 
-        item: `https://azulcolchones.com/productos?categoria=${encodeURIComponent(product.category || 'colchones')}` 
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: categoryLabel(product.category),
+        item: `https://www.azulcolchones.com/catalogo?category=${encodeURIComponent(product.category || '')}`
       },
       { 
         '@type': 'ListItem', 
         position: 4, 
         name: product.name, 
-        item: `https://azulcolchones.com/producto/${product.slug}` 
+        item: `https://www.azulcolchones.com/producto/${product.slug}` 
       }
     ]
+  }
+}
+
+// FAQPage schema a partir de las MISMAS FAQ reales que se muestran en la página.
+function generateFaqSchema(product: any) {
+  const faqs = generateFaqs(product)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   }
 }
 
@@ -352,10 +368,10 @@ function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://azulcolchones.com',
+    '@id': 'https://www.azulcolchones.com',
     name: 'Azul Colchones',
-    image: 'https://azulcolchones.com/logo.png',
-    url: 'https://azulcolchones.com',
+    image: 'https://www.azulcolchones.com/logo.png',
+    url: 'https://www.azulcolchones.com',
     telephone: '+54 9 3534 09-6566',
     email: 'ventas@azulcolchones.com.ar',
     address: {
@@ -503,10 +519,11 @@ export default async function ProductPage({ params }: { params: Params }) {
     }
 
     // Breadcrumbs
+    const catLabel = categoryLabel(product.category)
     const breadcrumbs = [
       { name: 'Inicio', href: '/', current: false },
-      { name: 'Catálogo', href: '/productos', current: false },
-      { name: product.category || 'Colchones', href: `/productos?categoria=${product.category}`, current: false },
+      { name: 'Catálogo', href: '/catalogo', current: false },
+      { name: catLabel, href: `/catalogo?category=${encodeURIComponent(product.category || '')}`, current: false },
       { name: product.name, href: `/producto/${slug}`, current: true }
     ]
 
@@ -514,6 +531,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     const productSchema = generateProductSchema(productRaw)
     const breadcrumbSchema = generateBreadcrumbSchema(product)
     const organizationSchema = generateOrganizationSchema()
+    const faqSchema = generateFaqSchema(product)
 
     return (
       <>
@@ -532,6 +550,11 @@ export default async function ProductPage({ params }: { params: Params }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
           key="organization-schema"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          key="faq-schema"
         />
 
         {/* Main Container - Mobile-first */}

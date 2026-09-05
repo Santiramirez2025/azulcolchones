@@ -13,7 +13,7 @@ export default function TrustSection() {
   return (
     <section className="py-16 md:py-24 bg-indigo-50/50">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-black text-center text-gray-900 mb-12">
+        <h2 className="text-3xl md:text-4xl font-black text-center text-white mb-12">
           💤 Dormir con Total Confianza
         </h2>
         
@@ -21,11 +21,11 @@ export default function TrustSection() {
           {trustPoints.map((point, index) => (
             <div 
               key={index} 
-              className="flex flex-col items-center text-center p-6 bg-white rounded-xl border border-gray-200 shadow-md hover:shadow-xl transition-shadow duration-300"
+              className="flex flex-col items-center text-center p-6 bg-zinc-900 rounded-xl border border-zinc-800 shadow-md hover:shadow-xl transition-shadow duration-300"
             >
               <point.icon className="w-10 h-10 text-indigo-600 mb-4" />
-              <h3 className="text-xl font-bold text-gray-900 mb-2">{point.title}</h3>
-              <p className="text-gray-600 text-sm">{point.description}</p>
+              <h3 className="text-xl font-bold text-white mb-2">{point.title}</h3>
+              <p className="text-zinc-400 text-sm">{point.description}</p>
             </div>
           ))}
         </div>

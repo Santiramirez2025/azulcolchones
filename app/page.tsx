@@ -1,11 +1,11 @@
 // app/page.tsx - HOME PAGE SIMPLIFICADO (Solo Hero)
 import type { Metadata } from 'next'
-import HeroHome from '@/components/home/HeroHome'
+import Link from 'next/link'
+import ComboHeroCarousel from '@/components/home/ComboHeroCarousel'
 import { ScrollProgressBar } from '@/components/ScrollProgressBar'
 import QuickAccess from '@/components/home/QuickAccess'
 import FeaturedGrid from '@/components/home/FeaturedGrid'
 import ComboPromo from '@/components/home/ComboPromo'
-import Combos5en1 from '@/components/home/Combos5en1'
 import { getCatalogProducts } from '@/lib/api/products'
 import { normalizeProduct } from '@/lib/catalog/normalize'
 
@@ -17,7 +17,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://azulcolchones.com'
 
 export const metadata: Metadata = {
   title: 'Azul Colchones Villa María | Encontrá Tu Colchón Ideal en 30 Segundos',
-  description: 'Colchones y sommiers Piero directo de fábrica en Villa María. Distribuidor oficial, 35+ años. Catálogo online, asesor inteligente, envío gratis y 3 cuotas.',
+  description: 'Colchones y sommiers Piero directo de fábrica en Villa María. Distribuidor oficial, 35+ años. Catálogo online, asesor inteligente, envío gratis y hasta 12 cuotas.',
   
   keywords: [
     'colchones Villa María',
@@ -89,7 +89,12 @@ export default async function Home() {
   // Destacados para la home: colchones (best sellers / featured primero), máx 6.
   const productsRaw = await getCatalogProducts()
   const allNorm = productsRaw.map(normalizeProduct)
-  const combos = allNorm.filter((p) => p.category === 'Combos')
+  // PROVISORIO: en la home mostramos solo estos 3 combos (de los 6 del catálogo).
+  // Para volver a mostrar todos, borrar el .filter(...) de COMBOS_HOME.
+  const COMBOS_HOME = ['Combo Foam 1 plaza', 'Combo Foam 2 plazas', 'Combo Smart Tech Queen']
+  const combos = allNorm
+    .filter((p) => p.category === 'Combos')
+    .filter((p) => COMBOS_HOME.includes(p.name))
   const featured = allNorm.filter((p) => p.category === 'Colchones').slice(0, 6)
   const avgPrice =
     featured.length > 0 ? featured.reduce((s, p) => s + p.price, 0) / featured.length : 300000
@@ -98,11 +103,8 @@ export default async function Home() {
     <>
       <ScrollProgressBar />
 
-      {/* Hero — Asesor como protagonista */}
-      <HeroHome />
-
-      {/* Combos 5 en 1 — PROTAGONISTA, apenas debajo del hero */}
-      <Combos5en1 combos={combos} />
+      {/* Hero — carrusel publicitario de los combos 5 en 1 (lo primero que se ve) */}
+      <ComboHeroCarousel combos={combos} />
 
       {/* Accesos rápidos: menos fricción para llegar a catálogo / combo / asesor */}
       <QuickAccess />
@@ -112,6 +114,36 @@ export default async function Home() {
 
       {/* Banner Armá tu combo */}
       <ComboPromo />
+
+      {/* ============================================================================
+          Azul Colchones YouTube Uploader — descripción VISIBLE del propósito de la
+          app OAuth de Google (verificación). Texto renderizado en SSR, sin JS ni
+          ocultamiento, para que Google pueda leerlo desde la home. NO usar sr-only.
+          ============================================================================ */}
+      <section
+        aria-labelledby="youtube-uploader-heading"
+        className="border-t border-zinc-800 bg-zinc-950"
+      >
+        <div className="mx-auto max-w-3xl px-6 py-14 text-center">
+          <h2 id="youtube-uploader-heading" className="text-xl font-bold text-white sm:text-2xl">
+            Azul Colchones YouTube Uploader
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Herramienta de Azul Colchones para subir y administrar videos de YouTube mediante la
+            cuenta de YouTube autorizada por el usuario. La aplicación utiliza la API de YouTube
+            para permitir la carga y gestión de contenido de video.
+          </p>
+          <div className="mt-6">
+            <Link
+              href="/youtube-uploader"
+              className="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-500"
+            >
+              Acceder a YouTube Uploader
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Structured Data JSON-LD para SEO */}
       <script

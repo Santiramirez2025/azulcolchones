@@ -15,7 +15,9 @@ import {
 import Link from 'next/link'
 import { useCartStore } from '@/lib/store/cart-store'
 import { formatARS } from '@/lib/utils/currency'
+import { trackBeginCheckout } from '@/lib/funnel'
 import { CheckoutSteps, TrustBadges } from './CartComponents'
+import MercadoPagoTrust from '@/components/checkout/MercadoPagoTrust'
 
 interface CheckoutFormProps {
   step: 1 | 2 | 3
@@ -359,6 +361,17 @@ function ReservaForm({ total }: { total: number }) {
         return
       }
 
+      // Funnel: inició el checkout (GA4 begin_checkout + Meta/TikTok InitiateCheckout).
+      trackBeginCheckout(
+        (items as any[]).map((it) => ({
+          id: it.slug || it.productId, // slug = id del catálogo de Meta
+          name: it.name,
+          price: it.price,
+          quantity: it.quantity,
+          category: it.category,
+        })),
+      )
+
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -426,9 +439,9 @@ function ReservaForm({ total }: { total: number }) {
     >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         {/* Header */}
-        <div className="text-center pb-4 sm:pb-6 border-b border-emerald-500/20">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center">
-            <MessageCircle className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
+        <div className="text-center pb-4 sm:pb-6 border-b border-zinc-800">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 bg-[#3483FA] rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+            <CreditCard className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
           </div>
           <h3 className="text-xl sm:text-2xl font-black text-white mb-1 sm:mb-2">Pagar con Mercado Pago</h3>
           <p className="text-sm sm:text-base text-zinc-400">Vas a ser redirigido a Mercado Pago para pagar de forma segura</p>
@@ -448,21 +461,8 @@ function ReservaForm({ total }: { total: number }) {
           </ol>
         </div>
 
-        {/* Benefits */}
-        <div className="space-y-2 sm:space-y-3">
-          <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-emerald-300">
-            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="font-semibold">✅ Atención directa e inmediata</span>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-zinc-300">
-            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
-            <span>📱 Tu pedido ya viene armado</span>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-zinc-300">
-            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
-            <span>💬 Coordinamos todo al instante</span>
-          </div>
-        </div>
+        {/* Confianza real de Mercado Pago */}
+        <MercadoPagoTrust />
 
         {/* Total */}
         <div className="p-4 sm:p-6 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 rounded-lg sm:rounded-xl">
@@ -506,7 +506,7 @@ function ReservaForm({ total }: { total: number }) {
           disabled={isProcessing}
           whileHover={{ scale: isProcessing ? 1 : 1.01 }}
           whileTap={{ scale: isProcessing ? 1 : 0.99 }}
-          className="w-full py-4 sm:py-5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl font-bold text-base sm:text-lg shadow-2xl shadow-emerald-500/30 transition-all disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2 sm:gap-3"
+          className="w-full py-4 sm:py-5 bg-[#3483FA] hover:bg-[#2968c8] text-white rounded-xl font-bold text-base sm:text-lg shadow-2xl shadow-blue-500/30 transition-all disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2 sm:gap-3"
         >
           {isProcessing ? (
             <>

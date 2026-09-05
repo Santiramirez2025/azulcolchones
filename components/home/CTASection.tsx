@@ -4,6 +4,20 @@ import Link from 'next/link'
 import { ArrowRight, Sparkles, Zap, Target, CheckCircle2, Clock, Shield } from 'lucide-react'
 import { useMemo } from 'react'
 
+// Posiciones FIJAS de las partículas decorativas. NO usar Math.random() en el
+// render: generaba markup distinto en server vs cliente → React #418
+// (hydration mismatch) → re-render → CLS. Valores deterministas = 0 mismatch.
+const PARTICLES = [
+  { left: '8%', top: '18%', delay: '0.2s', duration: '9s' },
+  { left: '22%', top: '68%', delay: '1.4s', duration: '12s' },
+  { left: '35%', top: '32%', delay: '2.1s', duration: '8s' },
+  { left: '48%', top: '80%', delay: '0.8s', duration: '13s' },
+  { left: '61%', top: '24%', delay: '3.0s', duration: '10s' },
+  { left: '73%', top: '58%', delay: '1.9s', duration: '11s' },
+  { left: '85%', top: '40%', delay: '2.6s', duration: '7s' },
+  { left: '93%', top: '72%', delay: '0.5s', duration: '14s' },
+] as const
+
 export function CTASection() {
   // Features memoizados
   const features = useMemo(() => [
@@ -34,16 +48,16 @@ export function CTASection() {
         {/* Grid Pattern Overlay - MÁS SUTIL EN MOBILE */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] sm:bg-[linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] bg-[size:2rem_2rem] sm:bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000,transparent)]" />
         
-        {/* Floating Particles - MENOS EN MOBILE */}
-        {[...Array(8)].map((_, i) => (
+        {/* Floating Particles - MENOS EN MOBILE (posiciones fijas → sin #418) */}
+        {PARTICLES.map((p, i) => (
           <div
             key={i}
             className="hidden sm:block absolute w-2 h-2 bg-white/30 rounded-full animate-float"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${5 + Math.random() * 10}s`
+              left: p.left,
+              top: p.top,
+              animationDelay: p.delay,
+              animationDuration: p.duration,
             }}
           />
         ))}

@@ -1,10 +1,7 @@
-// Formatear precio a formato español
-export function formatPrice(price: number): string {
-  return new Intl.NumberFormat('es-ES', {
-    style: 'currency',
-    currency: 'EUR',
-  }).format(price)
-}
+// Formatear precio en pesos argentinos.
+// Determinista (sin Intl currency) para evitar el mismatch de hidratación
+// server/cliente que dispara React #418 + CLS. Ver lib/utils/currency.ts.
+export { formatARS as formatPrice } from './utils/currency'
 
 // Calcular precio mensual (financiación)
 export function calculateMonthlyPrice(price: number, months: number = 12): number {
@@ -51,7 +48,7 @@ export function getAverageRating(ratings: number[]): number {
 
 // Formatear fecha
 export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('es-ES', {
+  return new Intl.DateTimeFormat('es-AR', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

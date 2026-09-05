@@ -14,7 +14,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     where: { id },
     include: {
       categoryRel: true,
-      variants: { orderBy: [{ isDefault: 'desc' }, { price: 'asc' }] },
+      variants: { where: { isActive: true }, orderBy: [{ isDefault: 'desc' }, { price: 'asc' }] },
     },
   })
   if (!product) notFound()
@@ -26,6 +26,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     description: product.description ?? '',
     line: product.line ?? '',
     springType: product.springType ?? '',
+    height: product.height,
     warranty: product.warranty,
     isActive: product.isActive,
     isFeatured: product.isFeatured,

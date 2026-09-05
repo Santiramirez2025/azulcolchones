@@ -10,9 +10,13 @@ import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import Header from '../components/sections/Header'
 import Footer from '../components/sections/Footer'
+import PromoBar from '@/components/marketing/PromoBar'
 import { Analytics } from "@vercel/analytics/next"
 import { GoogleAnalytics } from '@next/third-parties/google'
+import TikTokPixel from '@/components/analytics/TikTokPixel'
+import Clarity from '@/components/analytics/Clarity'
 import MetaPixel from '@/components/MetaPixel'
+import BehaviorTracker from '@/components/analytics/BehaviorTracker'
 
 // ============================================================================
 // FONTS - ULTRA OPTIMIZED ⚡
@@ -67,7 +71,7 @@ export const metadata: Metadata = {
     template: '%s | Azul Colchones Villa María'
   },
 
-  description: 'Colchones y sommiers Piero directo de fábrica en Villa María. Distribuidor oficial exclusivo, 35+ años. Envío gratis, entrega inmediata con stock, 3 cuotas. Showroom Balerdi 855.',
+  description: 'Colchones y sommiers Piero directo de fábrica en Villa María. Distribuidor oficial exclusivo, 35+ años. Envío gratis, entrega inmediata con stock, hasta 12 cuotas. Showroom Balerdi 855.',
   
   applicationName: 'Azul Colchones',
   
@@ -87,7 +91,7 @@ export const metadata: Metadata = {
     url: 'https://azulcolchones.com',
     siteName: 'Azul Colchones Villa María',
     title: 'Azul Colchones | Distribuidor Oficial Piero | Villa María',
-    description: 'Colchones y sommiers Piero directo de fábrica. Distribuidor oficial exclusivo en Villa María. Envío gratis, entrega inmediata con stock, 3 cuotas.',
+    description: 'Colchones y sommiers Piero directo de fábrica. Distribuidor oficial exclusivo en Villa María. Envío gratis, entrega inmediata con stock, hasta 12 cuotas.',
     images: [
       {
         url: '/og-image-home.jpg',
@@ -111,7 +115,7 @@ export const metadata: Metadata = {
     site: '@azulcolchones',
     creator: '@azulcolchones',
     title: 'Azul Colchones | Distribuidor Oficial Piero | Villa María',
-    description: '35+ años · Distribuidor oficial Piero · directo de fábrica · envío gratis · 3 cuotas',
+    description: '35+ años · Distribuidor oficial Piero · directo de fábrica · envío gratis · hasta 12 cuotas',
     images: {
       url: '/twitter-image.jpg',
       alt: 'Azul Colchones Villa María',
@@ -262,15 +266,10 @@ const jsonLd = {
         'https://www.facebook.com/azulcolchoneria',
         'https://www.instagram.com/azulcolchones1991/',
       ],
-      
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '47',
-        bestRating: '5',
-        worstRating: '1'
-      },
-      
+
+      // NOTA: se removió aggregateRating con datos inventados (4.9/47). No agregar
+      // ratings de reseñas hasta tener reseñas reales verificables (política de Google).
+
       contactPoint: [
         {
           '@type': 'ContactPoint',
@@ -395,7 +394,7 @@ const jsonLd = {
       '@id': 'https://azulcolchones.com/#website',
       url: 'https://azulcolchones.com',
       name: 'Azul Colchones Villa María',
-      description: 'Colchones y sommiers Piero directo de fábrica. Distribuidor oficial en Villa María. Envío gratis, 3 cuotas.',
+      description: 'Colchones y sommiers Piero directo de fábrica. Distribuidor oficial en Villa María. Envío gratis, hasta 12 cuotas.',
       publisher: { '@id': 'https://azulcolchones.com/#organization' },
       inLanguage: 'es-AR',
       
@@ -417,7 +416,7 @@ const jsonLd = {
       isPartOf: { '@id': 'https://azulcolchones.com/#website' },
       about: { '@id': 'https://azulcolchones.com/#organization' },
       primaryImageOfPage: { '@id': 'https://azulcolchones.com/#logo' },
-      description: 'Colchones y sommiers Piero directo de fábrica en Villa María. Distribuidor oficial. Envío gratis, 3 cuotas.',
+      description: 'Colchones y sommiers Piero directo de fábrica en Villa María. Distribuidor oficial. Envío gratis, hasta 12 cuotas.',
       inLanguage: 'es-AR',
       
       speakable: {
@@ -458,10 +457,10 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: '¿Puedo pagar en 3 cuotas?',
+      name: '¿Puedo pagar en cuotas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí. Ofrecemos 3 cuotas y hasta 12 cuotas con tarjeta a través de Mercado Pago. También podés pagar con débito, transferencia o efectivo en el showroom.'
+        text: 'Sí. Podés pagar con tarjeta en hasta 12 cuotas a través de Mercado Pago (el interés de las cuotas lo define tu banco). También aceptamos efectivo, débito y transferencia al precio de contado.'
       }
     },
     {
@@ -535,65 +534,31 @@ export default function RootLayout({
           media="(min-width: 768px)"
         />
         
+        {/* Shim defensivo para navegadores in-app (Instagram/Facebook WebView):
+            los pixels de terceros (Meta/TikTok/Clarity) sondean
+            window.webkit.messageHandlers para detectar el puente nativo; en esos
+            WebViews el objeto está incompleto → lanzan
+            "undefined is not an object (evaluating 'window.webkit.messagehandlers')"
+            (era ~40% de nuestros errores JS, ~48% del tráfico es in-app). Solo
+            rellenamos si falta, sin pisar un puente real. Corre en <head> antes
+            que cualquier pixel. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-(function() {
-  let currentIcon = 0;
-  const icons = [
-    { emoji: '🔵', title: 'Azul Colchones Villa María' },
-    { emoji: '🛏️', title: 'Distribuidor Oficial Piero | Azul Colchones' },
-    { emoji: '🏭', title: 'Directo de Fábrica | Azul Colchones' },
-    { emoji: '💙', title: 'Envío Gratis Villa María | Azul Colchones' }
-  ];
-  
-  function updateFavicon() {
-    const icon = icons[currentIcon];
-    
-    document.title = icon.title;
-    
-    const canvas = document.createElement('canvas');
-    canvas.width = 64;
-    canvas.height = 64;
-    const ctx = canvas.getContext('2d');
-    
-    ctx.clearRect(0, 0, 64, 64);
-    
-    ctx.font = '52px Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(icon.emoji, 32, 34);
-    
-    let link = document.querySelector("link[rel*='icon']");
-    if (!link) {
-      link = document.createElement('link');
-      link.rel = 'icon';
-      document.head.appendChild(link);
+(function(){
+  try {
+    window.webkit = window.webkit || {};
+    if (!window.webkit.messageHandlers) {
+      window.webkit.messageHandlers = new Proxy({}, {
+        get: function(){ return { postMessage: function(){} }; }
+      });
     }
-    link.href = canvas.toDataURL('image/png');
-    
-    currentIcon = (currentIcon + 1) % icons.length;
-  }
-  
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateFavicon);
-  } else {
-    updateFavicon();
-  }
-  
-  setInterval(updateFavicon, 3000);
-  
-  document.addEventListener('visibilitychange', function() {
-    if (!document.hidden) {
-      currentIcon = 0;
-      updateFavicon();
-    }
-  });
+  } catch (e) {}
 })();
             `
           }}
         />
-        
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -628,6 +593,8 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
 
+        <PromoBar />
+
         <Header />
 
         <main
@@ -643,15 +610,13 @@ export default function RootLayout({
 
         <Analytics />
         <GoogleAnalytics gaId="G-BTPV00LG0N" />
+        <TikTokPixel />
+        <Clarity />
+        <BehaviorTracker />
         
-        {/* Audio de fondo oculto - Música ambiental */}
-        <iframe
-          style={{ display: 'none' }}
-          src="https://www.youtube.com/embed/qz8YE61BoXM?autoplay=1&loop=1&playlist=qz8YE61BoXM&controls=0"
-          allow="autoplay"
-          title="Background ambient music"
-          aria-hidden="true"
-        />
+        {/* Se removió la música de fondo autoplay: el audio automático perjudica la
+            conversión, molesta en móvil y los navegadores lo bloquean. Si se quiere
+            música ambiental debe ser opt-in (con botón de play). */}
       </body>
     </html>
   )

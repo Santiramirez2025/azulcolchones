@@ -56,7 +56,13 @@ function evictOldest(now: number) {
 }
 
 export function getClientIp(headers: Headers): string {
+  // En Vercel, `x-vercel-forwarded-for` y `x-real-ip` los setea la plataforma y
+  // NO son falsificables por el cliente (a diferencia de `x-forwarded-for`).
+  const vercel = headers.get('x-vercel-forwarded-for')
+  if (vercel) return vercel.split(',')[0]?.trim() || 'unknown'
+  const real = headers.get('x-real-ip')
+  if (real) return real.trim()
   const fwd = headers.get('x-forwarded-for')
   if (fwd) return fwd.split(',')[0]?.trim() || 'unknown'
-  return headers.get('x-real-ip') || 'unknown'
+  return 'unknown'
 }

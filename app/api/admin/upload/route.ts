@@ -1,6 +1,7 @@
-// app/api/admin/upload/route.ts — Sube una imagen a Vercel Blob. Protegido por middleware.
+// app/api/admin/upload/route.ts — Sube una imagen a Vercel Blob. Protegido (guard + middleware).
 import { NextRequest, NextResponse } from 'next/server'
 import { put } from '@vercel/blob'
+import { guardAdmin } from '@/lib/admin/guard'
 
 export const runtime = 'nodejs'
 
@@ -8,11 +9,20 @@ const MAX_BYTES = 6 * 1024 * 1024 // 6 MB
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 
 export async function POST(req: NextRequest) {
+  const denied = await guardAdmin(req)
+  if (denied) return denied
+
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return NextResponse.json(
       { error: 'Almacenamiento de imágenes no configurado (falta BLOB_READ_WRITE_TOKEN).' },
       { status: 503 },
     )
+  }
+
+  // Rechazar cuerpos gigantes antes de materializar el archivo en memoria.
+  const contentLength = Number(req.headers.get('content-length') ?? '0')
+  if (contentLength > MAX_BYTES + 1024 * 1024) {
+    return NextResponse.json({ error: 'La imagen supera los 6 MB.' }, { status: 413 })
   }
 
   const form = await req.formData().catch(() => null)
@@ -27,7 +37,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'La imagen supera los 6 MB.' }, { status: 413 })
   }
 
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-').slice(-60)
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-').slice(-60) || 'foto.jpg'
   try {
     const blob = await put(`productos/${safeName}`, file, {
       access: 'public',
@@ -36,6 +46,7 @@ export async function POST(req: NextRequest) {
     })
     return NextResponse.json({ url: blob.url })
   } catch (e) {
-    return NextResponse.json({ error: 'No se pudo subir la imagen.', detail: String(e) }, { status: 500 })
+    console.error('[admin] subir imagen', e)
+    return NextResponse.json({ error: 'No se pudo subir la imagen.' }, { status: 500 })
   }
 }

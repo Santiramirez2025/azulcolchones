@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import CartButton from '@/components/cart/CartButton'
+import HeaderSearch from '@/components/search/HeaderSearch'
 import { useBodyScrollLock } from '@/lib/hooks/useBodyScrollLock'
 
 const Icons = {
@@ -49,6 +50,12 @@ const Icons = {
         d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
     </svg>
   ),
+  Catalog: ({ className = "w-4 h-4" }: { className?: string }) => (
+    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+    </svg>
+  ),
 }
 
 const CONFIG = {
@@ -59,7 +66,7 @@ const CONFIG = {
 } as const
 
 const NAVIGATION_ITEMS = [
-  { href: '/catalogo', label: 'Catálogo', icon: '🛏️' },
+  { href: '/lista-precios', label: 'Lista de Precios', icon: '📋' },
   { href: '/asesor', label: 'Asesor', icon: '🧭' },
   { href: '/arma-tu-combo', label: 'Armá tu combo', icon: '🧩' },
   { href: '/nosotros', label: 'Nosotros', icon: '👥' },
@@ -73,26 +80,26 @@ const NAVIGATION_ITEMS = [
 
 const yearsOfExperience = new Date().getFullYear() - CONFIG.foundedYear
 
-const BrandLogo = ({ variant = 'desktop' }: { variant?: 'desktop' | 'mobile' }) => {
-  const isDesktop = variant === 'desktop'
-  const size = isDesktop ? 56 : 48
-
+// El tamaño se resuelve por CSS responsive (48px mobile / 56px desktop), NO con
+// un flag JS `isMobile` post-montaje: eso cambiaba el logo arriba del fold tras
+// hidratar → CLS en todas las páginas. Con clases responsive, server y cliente
+// renderizan DOM idéntico y no hay shift.
+const BrandLogo = () => {
   return (
     <Link href="/" className="flex-shrink-0 group" aria-label="Azul Colchones — Inicio">
       <div className="flex items-center gap-3.5">
         <div className="relative flex-shrink-0">
           <div
-            className="relative rounded-full overflow-hidden
+            className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-full overflow-hidden
                         shadow-[0_0_0_2px_rgba(255,255,255,0.08)]
                         group-hover:shadow-[0_0_0_2px_rgba(96,165,250,0.35)]
                         transition-shadow duration-300"
-            style={{ width: size, height: size }}
           >
             <Image
               src="/logo-azul-colchones.png"
               alt="Azul Colchones"
-              width={size * 2}
-              height={size * 2}
+              width={112}
+              height={112}
               className="w-full h-full object-cover"
               priority
             />
@@ -104,11 +111,7 @@ const BrandLogo = ({ variant = 'desktop' }: { variant?: 'desktop' | 'mobile' }) 
           />
         </div>
         <div className="flex flex-col leading-none">
-          <span
-            className={`font-black text-white tracking-tight ${
-              isDesktop ? 'text-[20px]' : 'text-[17px]'
-            }`}
-          >
+          <span className="font-black text-white tracking-tight text-[17px] lg:text-[20px]">
             Azul Colchones
           </span>
           <div className="flex items-center gap-1.5 mt-[5px]">
@@ -223,38 +226,38 @@ const DesktopInfoDropdown = () => {
   )
 }
 
-const PriceListButton = ({ variant = 'desktop', onNavigate }: { variant?: 'desktop' | 'mobile'; onNavigate?: () => void }) => {
+const CatalogButton = ({ variant = 'desktop', onNavigate }: { variant?: 'desktop' | 'mobile'; onNavigate?: () => void }) => {
   if (variant === 'desktop') {
     return (
       <Link
-        href="/lista-precios"
-        className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all
-                   text-zinc-300 hover:text-white hover:bg-zinc-800/60"
-        title="Ver lista completa de precios"
+        href="/catalogo"
+        className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all
+                   bg-blue-600 text-white hover:bg-blue-500 shadow-md shadow-blue-600/20"
+        title="Ver catálogo completo con fotos"
       >
-        <Icons.PriceList className="w-4 h-4" />
-        <span>Lista de Precios</span>
+        <Icons.Catalog className="w-4 h-4" />
+        <span>Catálogo</span>
       </Link>
     )
   }
 
   return (
     <Link
-      href="/lista-precios"
+      href="/catalogo"
       onClick={onNavigate}
       className="flex items-center justify-between px-4 py-4 rounded-xl transition-all active:scale-[0.98]
-                 bg-zinc-900/60 text-zinc-300 hover:bg-zinc-800/60"
+                 bg-blue-600 text-white hover:bg-blue-500"
     >
       <div className="flex items-center gap-3">
-        <Icons.PriceList className="w-5 h-5" />
+        <Icons.Catalog className="w-5 h-5" />
         <div>
-          <span className="font-bold text-base block">Lista de Precios</span>
-          <span className="text-sm font-medium text-zinc-500 mt-0.5 block">
-            Todos los productos y medidas
+          <span className="font-bold text-base block">Catálogo</span>
+          <span className="text-sm font-medium text-blue-100/80 mt-0.5 block">
+            Todos los productos con fotos
           </span>
         </div>
       </div>
-      <Icons.ChevronRight className="w-5 h-5 text-zinc-500" />
+      <Icons.ChevronRight className="w-5 h-5 text-blue-100" />
     </Link>
   )
 }
@@ -263,20 +266,12 @@ export default function Header() {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
 
   const closeMenu = useCallback(() => setIsMenuOpen(false), [])
 
   useEffect(() => {
     setIsMenuOpen(false)
   }, [pathname])
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 1024)
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
 
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 10)
@@ -312,13 +307,14 @@ export default function Header() {
 
             {/* LOGO */}
             <div className="flex items-center">
-              <BrandLogo variant={isMobile ? 'mobile' : 'desktop'} />
+              <BrandLogo />
               <OfficialBadge variant="desktop" />
             </div>
 
             {/* DESKTOP NAV */}
-            <div className="hidden lg:flex items-center gap-0.5">
-              <PriceListButton variant="desktop" />
+            <div className="hidden lg:flex items-center gap-2">
+              <HeaderSearch variant="desktop" />
+              <CatalogButton variant="desktop" />
               <DesktopInfoDropdown />
             </div>
 
@@ -372,6 +368,11 @@ export default function Header() {
             </div>
 
           </div>
+
+          {/* MOBILE SEARCH ROW - siempre visible, sin fricción */}
+          <div className="lg:hidden pb-3">
+            <HeaderSearch variant="mobile" />
+          </div>
         </nav>
       </header>
 
@@ -387,7 +388,7 @@ export default function Header() {
 
               <OfficialBadge variant="menu" />
 
-              <PriceListButton variant="mobile" onNavigate={closeMenu} />
+              <CatalogButton variant="mobile" onNavigate={closeMenu} />
 
               <div className="border-t border-zinc-800/80" />
 

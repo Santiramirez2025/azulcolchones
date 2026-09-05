@@ -167,10 +167,10 @@ export default function TrustBadges({
       show: hasFreeShipping,
       icon: Truck,
       title: 'Envío Gratis',
-      description: 'En pedidos +50€',
+      description: 'En Villa María y Villa Nueva',
       gradient: 'from-blue-500 to-cyan-500',
       featured: true,
-      extraInfo: '24-48h'
+      extraInfo: 'Mismo día'
     },
     {
       show: hasWarranty && warranty > 0,

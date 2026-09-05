@@ -1,13 +1,14 @@
 // app/producto/[slug]/components/ProductInfo.tsx - ✅ SOLO RESERVA POR WHATSAPP
 'use client'
 
-import { useState, useMemo } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { 
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import {
   Star, Heart, Share2, Plus, Minus, Check,
-  Truck, Shield, RotateCcw, MessageCircle, X
+  Truck, Shield, RotateCcw, MessageCircle
 } from 'lucide-react'
 import { formatARS } from '@/lib/utils/currency'
+import { TEXTO_CUOTAS } from '@/lib/utils/pricing'
 import type { ProductWithRelations, StockInfo } from '@/lib/types/product'
 import type { ProductVariant } from '@prisma/client'
 
@@ -86,242 +87,6 @@ interface ProductInfoProps {
 }
 
 // ============================================================================
-// ✅ COMPONENTE DE OPCIÓN DE PAGO OPTIMIZADO
-// ============================================================================
-function PaymentOption({ 
-  icon, 
-  label, 
-  sublabel, 
-  price, 
-  tag, 
-  selected, 
-  onClick,
-  highlight = false
-}: {
-  icon: string
-  label: string
-  sublabel?: string
-  price: string
-  tag?: string
-  selected: boolean
-  onClick: () => void
-  highlight?: boolean
-}) {
-  return (
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      onClick={onClick}
-      className={`relative overflow-hidden p-3 sm:p-4 rounded-xl border-2 transition-all duration-300 text-left ${
-        selected
-          ? highlight
-            ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/30'
-            : 'border-blue-500 bg-blue-500/10 ring-2 ring-blue-500/30'
-          : 'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'
-      }`}
-    >
-      {/* Background gradient on hover/select */}
-      <div className={`absolute inset-0 transition-opacity duration-300 ${
-        selected 
-          ? highlight
-            ? 'bg-gradient-to-br from-emerald-500/5 to-green-500/5 opacity-100'
-            : 'bg-gradient-to-br from-blue-500/5 to-cyan-500/5 opacity-100'
-          : 'opacity-0'
-      }`} />
-      
-      <div className="relative">
-        {/* Tag (ej: "SIN INTERÉS") */}
-        {tag && (
-          <div className={`absolute -top-2 -right-2 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black ${
-            highlight ? 'bg-emerald-500 text-white' : 'bg-blue-500 text-white'
-          }`}>
-            {tag}
-          </div>
-        )}
-        
-        {/* Icono */}
-        <div className="text-2xl sm:text-3xl mb-2">{icon}</div>
-        
-        {/* Label */}
-        <p className={`text-xs sm:text-sm font-bold mb-1 ${
-          selected 
-            ? highlight ? 'text-emerald-400' : 'text-blue-400'
-            : 'text-zinc-400'
-        }`}>
-          {label}
-        </p>
-        
-        {/* Sublabel */}
-        {sublabel && (
-          <p className="text-[10px] text-zinc-500 mb-2">{sublabel}</p>
-        )}
-        
-        {/* Precio */}
-        <p className={`text-base sm:text-lg font-black ${
-          selected ? 'text-white' : 'text-zinc-300'
-        }`}>
-          {price}
-        </p>
-      </div>
-      
-      {/* Checkmark cuando está seleccionado */}
-      {selected && (
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          className={`absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center ${
-            highlight ? 'bg-emerald-500' : 'bg-blue-500'
-          }`}
-        >
-          <Check className="w-3 h-3 text-white" />
-        </motion.div>
-      )}
-    </motion.button>
-  )
-}
-
-// ============================================================================
-// ✅ MODAL DE TODAS LAS CUOTAS
-// ============================================================================
-function AllPaymentPlansModal({ 
-  isOpen, 
-  onClose, 
-  todasLasCuotas, 
-  basePrice,
-  selectedCuotas,
-  onSelect 
-}: {
-  isOpen: boolean
-  onClose: () => void
-  todasLasCuotas: CuotaOption[]
-  basePrice: number
-  selectedCuotas: number | null
-  onSelect: (cuotas: number | null) => void
-}) {
-  if (!isOpen) return null
-
-  return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-        onClick={onClose}
-      >
-        {/* Backdrop */}
-        <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
-        
-        {/* Modal Content */}
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full sm:max-w-2xl bg-zinc-900 sm:rounded-2xl overflow-hidden shadow-2xl"
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between p-4 sm:p-6 border-b border-zinc-800">
-            <div>
-              <h3 className="text-lg sm:text-xl font-bold text-white">
-                Todas las opciones de pago
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                Elegí la que más te convenga
-              </p>
-            </div>
-            <button
-              onClick={onClose}
-              className="p-2 hover:bg-zinc-800 rounded-lg transition-colors"
-            >
-              <X className="w-5 h-5 text-zinc-400" />
-            </button>
-          </div>
-          
-          {/* Options List */}
-          <div className="max-h-[60vh] overflow-y-auto p-4 sm:p-6 space-y-3">
-            {/* Contado */}
-            <button
-              onClick={() => {
-                onSelect(null)
-                onClose()
-              }}
-              className={`w-full p-4 rounded-xl border-2 transition-all text-left ${
-                selectedCuotas === null
-                  ? 'border-emerald-500 bg-emerald-500/10'
-                  : 'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="text-3xl">💵</div>
-                  <div>
-                    <p className="font-bold text-white flex items-center gap-2">
-                      Precio de Contado
-                      <span className="px-2 py-0.5 bg-emerald-500 text-white text-[10px] font-black rounded-full">
-                        MEJOR PRECIO
-                      </span>
-                    </p>
-                    <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">
-                      {formatARS(basePrice)}
-                    </p>
-                  </div>
-                </div>
-                {selectedCuotas === null && (
-                  <Check className="w-6 h-6 text-emerald-400" />
-                )}
-              </div>
-            </button>
-
-            {/* Todas las cuotas */}
-            {todasLasCuotas.map((cuota) => (
-              <button
-                key={cuota.cuotas}
-                onClick={() => {
-                  onSelect(cuota.cuotas)
-                  onClose()
-                }}
-                className={`w-full p-4 rounded-xl border-2 transition-all text-left ${
-                  selectedCuotas === cuota.cuotas
-                    ? 'border-blue-500 bg-blue-500/10'
-                    : 'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-blue-500/20 border border-blue-500/30 rounded-full flex items-center justify-center">
-                      <span className="text-sm font-bold text-blue-400">
-                        {cuota.cuotas}
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-base sm:text-lg font-black text-white">
-                        {cuota.formatted.precioCuota}
-                      </p>
-                      <p className="text-xs sm:text-sm text-zinc-400">
-                        Total: {cuota.formatted.precioTotal}
-                        {cuota.recargo === 0 ? (
-                          <span className="ml-2 text-emerald-400 font-bold">SIN RECARGO</span>
-                        ) : (
-                          <span className="ml-2 text-orange-400">(+{cuota.recargoPercentage})</span>
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                  {selectedCuotas === cuota.cuotas && (
-                    <Check className="w-6 h-6 text-blue-400" />
-                  )}
-                </div>
-              </button>
-            ))}
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
-  )
-}
-
-// ============================================================================
 // ✅ COMPONENTE PRINCIPAL
 // ============================================================================
 export default function ProductInfo({
@@ -350,19 +115,9 @@ export default function ProductInfo({
   onCuotasChange
 }: ProductInfoProps) {
   
-  const [showAllPlans, setShowAllPlans] = useState(false)
   const [showAllFeatures, setShowAllFeatures] = useState(false)
-  
+
   const currentStock = selectedVariant?.stock ?? stockInfo.quantity ?? 0
-  
-  // Opciones principales (3 cuotas + contado)
-  const mejorCuotaSinRecargo = useMemo(() => {
-    return todasLasCuotas.find(c => c.cuotas === 3) || todasLasCuotas[0]
-  }, [todasLasCuotas])
-  
-  const cuota6 = useMemo(() => {
-    return todasLasCuotas.find(c => c.cuotas === 6) || todasLasCuotas[1]
-  }, [todasLasCuotas])
 
   // ✅ Handler para reservar por WhatsApp
   const handleReserveWhatsApp = () => {
@@ -371,16 +126,8 @@ export default function ProductInfo({
       return
     }
 
-    // Determinar el texto del método de pago seleccionado
-    let paymentText = ''
-    if (selectedCuotas === null) {
-      paymentText = 'Contado - ' + formatARS(basePrice)
-    } else {
-      const cuota = todasLasCuotas.find(c => c.cuotas === selectedCuotas)
-      if (cuota) {
-        paymentText = `${selectedCuotas} cuotas de ${cuota.formatted.precioCuota} (Total: ${cuota.formatted.precioTotal})`
-      }
-    }
+    // Texto de pago: precio de contado + info honesta de cuotas
+    const paymentText = `Contado ${formatARS(basePrice)} · ${TEXTO_CUOTAS}`
 
     const message = generateWhatsAppMessage({
       name: product.name,
@@ -497,73 +244,30 @@ export default function ProductInfo({
           </div>
         )}
 
-        {/* ✅ 3 OPCIONES PRINCIPALES */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          {/* CONTADO */}
-          <PaymentOption
-            icon="💵"
-            label="Contado"
-            sublabel="Mejor precio"
-            price={formatARS(basePrice)}
-            tag="MEJOR"
-            selected={selectedCuotas === null}
-            onClick={() => onCuotasChange(null)}
-            highlight={true}
-          />
-          
-          {/* 3 CUOTAS (con recargo) */}
-          <PaymentOption
-            icon="💳"
-            label="3 cuotas"
-            sublabel={
-              mejorCuotaSinRecargo.recargo === 0
-                ? 'Sin recargo'
-                : `+${mejorCuotaSinRecargo.recargoPercentage}`
-            }
-            price={mejorCuotaSinRecargo.formatted.precioCuota}
-            selected={selectedCuotas === 3}
-            onClick={() => onCuotasChange(3)}
-          />
-          
-          {/* 6 CUOTAS */}
-          <PaymentOption
-            icon="🔢"
-            label="6 cuotas"
-            sublabel={cuota6.recargo === 0 ? 'Sin recargo' : `+${cuota6.recargoPercentage}`}
-            price={cuota6.formatted.precioCuota}
-            selected={selectedCuotas === 6}
-            onClick={() => onCuotasChange(6)}
-          />
-        </div>
-
-        {/* ✅ LINK PARA VER MÁS OPCIONES */}
-        <div className="text-center pt-2">
-          <button
-            onClick={() => setShowAllPlans(true)}
-            className="text-xs sm:text-sm text-blue-400 hover:text-blue-300 underline transition-colors inline-flex items-center gap-1"
-          >
-            Ver todos los planes de cuotas →
-          </button>
-        </div>
-
-        {/* ✅ PRECIO TOTAL SELECCIONADO */}
-        <div className="pt-3 border-t border-white/10">
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs sm:text-sm text-zinc-400">
-              {selectedCuotas === null ? 'Pagas ahora:' : 'Pagas en cuotas:'}
+        {/* ✅ PRECIO DE CONTADO */}
+        <div className="flex items-baseline justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-2xl">💵</span>
+            <span className="text-xs sm:text-sm font-semibold text-emerald-400 uppercase tracking-wider">
+              Precio de contado
             </span>
-            <div className="text-right">
-              <p className="text-2xl sm:text-3xl md:text-4xl font-black bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
-                {selectedCuotas === null 
-                  ? formatARS(basePrice)
-                  : `${selectedCuotas} × ${todasLasCuotas.find(c => c.cuotas === selectedCuotas)?.formatted.precioCuota}`
-                }
+          </div>
+          <p className="text-2xl sm:text-3xl md:text-4xl font-black bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
+            {formatARS(basePrice)}
+          </p>
+        </div>
+
+        {/* ✅ CUOTAS CON TARJETA (honesto, sin montos ni %) */}
+        <div className="pt-3 border-t border-white/10">
+          <div className="flex items-start gap-2 sm:gap-3 p-3 rounded-xl bg-blue-500/5 border border-blue-500/20">
+            <span className="text-xl">💳</span>
+            <div>
+              <p className="text-sm sm:text-base font-bold text-white">
+                {TEXTO_CUOTAS}
               </p>
-              {selectedCuotas !== null && (
-                <p className="text-xs text-zinc-500 mt-1">
-                  Total: {todasLasCuotas.find(c => c.cuotas === selectedCuotas)?.formatted.precioTotal}
-                </p>
-              )}
+              <p className="text-[11px] sm:text-xs text-zinc-400 mt-0.5">
+                El interés lo define Mercado Pago
+              </p>
             </div>
           </div>
         </div>
@@ -743,15 +447,6 @@ export default function ProductInfo({
         </div>
       )}
 
-      {/* ✅ MODAL DE TODAS LAS CUOTAS */}
-      <AllPaymentPlansModal
-        isOpen={showAllPlans}
-        onClose={() => setShowAllPlans(false)}
-        todasLasCuotas={todasLasCuotas}
-        basePrice={basePrice}
-        selectedCuotas={selectedCuotas}
-        onSelect={onCuotasChange}
-      />
     </div>
   )
 }

@@ -232,8 +232,8 @@ export default function TerminosPage() {
         <h2>Formas de Pago Disponibles</h2>
         <h3>Pagos en Línea</h3>
         <ul>
-          <li>Mercado Pago: hasta 3 cuotas</li>
-          <li>Tarjetas de crédito: hasta 3 cuotas</li>
+          <li>Mercado Pago: hasta 12 cuotas con tarjeta</li>
+          <li>Tarjetas de crédito: hasta 12 cuotas</li>
           <li>Tarjetas de débito: pago en un solo pago</li>
           <li>Transferencia bancaria: CBU/CVU disponible al finalizar compra</li>
         </ul>

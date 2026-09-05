@@ -102,7 +102,7 @@ export interface ProductViewEvent {
      */
     trackAddToCart(data: AddToCartEvent) {
       this.track('add_to_cart', {
-        currency: 'EUR',
+        currency: 'ARS',
         value: data.price * data.quantity,
         items: [{
           item_id: data.productId,
@@ -119,7 +119,7 @@ export interface ProductViewEvent {
      */
     trackRemoveFromCart(data: AddToCartEvent) {
       this.track('remove_from_cart', {
-        currency: 'EUR',
+        currency: 'ARS',
         value: data.price * data.quantity,
         items: [{
           item_id: data.productId,
@@ -135,7 +135,7 @@ export interface ProductViewEvent {
      */
     trackBeginCheckout(cartValue: number, items: any[]) {
       this.track('begin_checkout', {
-        currency: 'EUR',
+        currency: 'ARS',
         value: cartValue,
         items,
       })

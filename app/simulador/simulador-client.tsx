@@ -12,7 +12,7 @@ import {
 import { getTopRecommendations } from '@/lib/matching-algorithm'
 import { SIMULATOR_STEPS } from './simulator-config'
 import { formatARS } from '@/lib/utils/currency'
-import { getMejorCuota, calcularTodasLasCuotas } from '@/lib/utils/pricing'
+import { TEXTO_CUOTAS } from '@/lib/utils/pricing'
 
 interface SimulatorClientProps {
   products: any[]
@@ -361,9 +361,6 @@ function AnalyzingScreen() {
 // ============================================================================
 function ResultsScreen({ recommendations, onRestart }: any) {
   const topMatch = recommendations[0]
-  
-  const mejorCuota = useMemo(() => getMejorCuota(topMatch.price), [topMatch.price])
-  const todasLasCuotas = useMemo(() => calcularTodasLasCuotas(topMatch.price), [topMatch.price])
 
   const getDisplayFeatures = (product: any): string[] => {
     if (product.matchReasons?.length > 0) {
@@ -506,15 +503,7 @@ function ResultsScreen({ recommendations, onRestart }: any) {
                   </div>
                   
                   <div className="inline-block bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 px-4 py-2 rounded-xl font-bold text-sm md:text-base">
-                    {mejorCuota.cuotas}x {mejorCuota.formatted.precioCuota}
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-2 text-xs md:text-sm text-zinc-400">
-                    {todasLasCuotas.slice(1, 4).map((cuota) => (
-                      <span key={cuota.cuotas}>
-                        {cuota.cuotas}x {cuota.formatted.precioCuota} <span className="text-orange-400">({cuota.recargoPercentage})</span>
-                      </span>
-                    ))}
+                    {TEXTO_CUOTAS}
                   </div>
                 </div>
               </div>

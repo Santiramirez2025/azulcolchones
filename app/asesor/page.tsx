@@ -8,7 +8,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'Asesor Personal de Colchones — Azul Colchones Villa María',
   description:
-    'Encontrá tu colchón Piero ideal en 30 segundos. Respondé 3 preguntas y te recomendamos el modelo perfecto según tu peso, postura y medida. 3 cuotas.',
+    'Encontrá tu colchón Piero ideal en 30 segundos. Respondé 3 preguntas y te recomendamos el modelo perfecto según tu peso, postura y medida. Hasta 12 cuotas.',
   alternates: { canonical: 'https://azulcolchones.com/asesor' },
   openGraph: {
     title: 'Asesor Personal de Colchones — Azul Colchones',

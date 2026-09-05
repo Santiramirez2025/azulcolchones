@@ -26,6 +26,15 @@ async function sign(data: string, secret: string): Promise<string> {
   return b64url(sig)
 }
 
+/** Comparación de longitud fija en tiempo (aprox) constante: evita timing attacks
+ *  al comparar firmas. Las firmas HMAC-SHA256 (b64url) tienen largo fijo. */
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return diff === 0
+}
+
 const DEFAULT_TTL_MS = 7 * 24 * 60 * 60 * 1000 // 7 días
 
 /** Crea un token firmado con expiración. */
@@ -41,7 +50,7 @@ export async function verifySessionToken(token: string, secret: string): Promise
   const [payload, sig] = token.split('.')
   if (!payload || !sig) return false
   const expected = await sign(payload, secret)
-  if (expected !== sig) return false
+  if (!safeEqual(expected, sig)) return false
   try {
     const { exp } = JSON.parse(fromB64url(payload))
     return typeof exp === 'number' && exp > Date.now()

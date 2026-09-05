@@ -7,7 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { formatARS } from '@/lib/utils/currency'
-import { getMejorCuota } from '@/lib/utils/pricing'
+import { TEXTO_CUOTAS } from '@/lib/utils/pricing'
 
 // ============================================================================
 // CONFIGURACIÓN WHATSAPP
@@ -144,18 +144,18 @@ function SizeSelector({
   
   if (available.length === 0) {
     return (
-      <div className="p-3 rounded-xl bg-red-50 border border-red-200 flex items-center gap-2">
-        <AlertCircle className="w-4 h-4 text-red-600" />
-        <p className="text-xs font-semibold text-red-900">Sin stock disponible</p>
+      <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/30 flex items-center gap-2">
+        <AlertCircle className="w-4 h-4 text-red-400" />
+        <p className="text-xs font-semibold text-red-200">Sin stock disponible</p>
       </div>
     )
   }
   
   if (available.length === 1) {
     return (
-      <div className="flex items-center gap-2 p-2 rounded-lg bg-blue-50 border border-blue-200">
-        <Package className="w-4 h-4 text-blue-600" />
-        <span className="text-xs font-semibold text-blue-900">
+      <div className="flex items-center gap-2 p-2 rounded-lg bg-blue-950/40 border border-blue-500/30">
+        <Package className="w-4 h-4 text-blue-300" />
+        <span className="text-xs font-semibold text-blue-200">
           {SIZE_LABELS[available[0].size] || available[0].size}
         </span>
       </div>
@@ -164,7 +164,7 @@ function SizeSelector({
   
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold text-gray-700">Elegí tu medida:</p>
+      <p className="text-xs font-semibold text-zinc-200">Elegí tu medida:</p>
       
       <div className="grid grid-cols-2 gap-2">
         {available.map(variant => {
@@ -185,7 +185,7 @@ function SizeSelector({
                   w-full p-2.5 rounded-lg text-xs font-semibold transition-all
                   ${isSelected
                     ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-white text-gray-900 border border-gray-200 hover:border-blue-300'
+                    : 'bg-zinc-900 text-white border border-zinc-800 hover:border-blue-300'
                   }
                 `}
               >
@@ -282,8 +282,6 @@ export default function ProductCard({
     }
     return null
   }, [selectedVariant, product.originalPrice, finalPrice])
-  
-  const mejorCuota = useMemo(() => getMejorCuota(finalPrice), [finalPrice])
   
   const productImage = useMemo(() => {
     if (imageError) return '/images/placeholder-colchon.jpg'
@@ -436,18 +434,18 @@ export default function ProductCard({
         className="w-full group"
       >
         <div className="relative">
-          <div className={`relative bg-white rounded-2xl sm:rounded-3xl overflow-hidden border shadow-md transition-all duration-300 ${
+          <div className={`relative bg-zinc-900 rounded-2xl sm:rounded-3xl overflow-hidden border shadow-md transition-all duration-300 ${
             hasStock 
-              ? 'border-gray-200 group-hover:shadow-xl group-hover:border-blue-300' 
-              : 'border-gray-300 opacity-75'
+              ? 'border-zinc-800 group-hover:shadow-xl group-hover:border-blue-300' 
+              : 'border-zinc-700 opacity-75'
           }`}>
             
             {!hasStock && (
-              <div className="absolute inset-0 bg-white/90 z-30 flex items-center justify-center backdrop-blur-sm">
+              <div className="absolute inset-0 bg-zinc-900/90 z-30 flex items-center justify-center backdrop-blur-sm">
                 <div className="text-center p-6">
-                  <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                  <p className="text-lg font-black text-gray-900">Agotado</p>
-                  <p className="text-sm text-gray-600 mt-1">Consultá disponibilidad</p>
+                  <AlertCircle className="w-12 h-12 text-zinc-500 mx-auto mb-3" />
+                  <p className="text-lg font-black text-white">Agotado</p>
+                  <p className="text-sm text-zinc-400 mt-1">Consultá disponibilidad</p>
                 </div>
               </div>
             )}
@@ -495,23 +493,23 @@ export default function ProductCard({
               className={`absolute top-2 right-2 sm:top-4 sm:right-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl backdrop-blur-md border flex items-center justify-center shadow-lg transition-all ${
                 isFavorite 
                   ? 'bg-red-500 border-red-400' 
-                  : 'bg-white/90 border-gray-200 hover:border-red-400'
+                  : 'bg-zinc-900/90 border-zinc-800 hover:border-red-400'
               }`}
               aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
             >
               <Heart 
                 className={`w-5 h-5 transition-all ${
-                  isFavorite ? 'fill-white text-white' : 'text-gray-700'
+                  isFavorite ? 'fill-white text-white' : 'text-zinc-200'
                 }`} 
               />
             </motion.button>
             
             <div 
               onClick={handleNavigateToProduct}
-              className="relative h-64 sm:h-80 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden cursor-pointer"
+              className="relative h-64 sm:h-80 bg-gradient-to-br from-zinc-800 to-zinc-900 overflow-hidden cursor-pointer"
             >
               {!imageLoaded && (
-                <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-gray-200 via-gray-100 to-gray-200" />
+                <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-zinc-800 via-zinc-800 to-zinc-900" />
               )}
               
               <Image
@@ -529,42 +527,44 @@ export default function ProductCard({
               
               {imageError && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <Package className="w-16 h-16 text-gray-300" />
+                  <Package className="w-16 h-16 text-zinc-600" />
                 </div>
               )}
             </div>
             
-            <div className="p-4 sm:p-6 space-y-3 sm:space-y-4 bg-white">
-              <div className="flex items-center gap-2">
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
-                        i < Math.floor(product.rating)
-                          ? 'fill-amber-400 text-amber-400'
-                          : 'text-gray-300'
-                      }`}
-                    />
-                  ))}
+            <div className="p-4 sm:p-6 space-y-3 sm:space-y-4 bg-zinc-900">
+              {product.reviewCount > 0 && (
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${
+                          i < Math.floor(product.rating)
+                            ? 'fill-amber-400 text-amber-400'
+                            : 'text-zinc-600'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs sm:text-sm font-bold text-white">
+                    {product.rating.toFixed(1)}
+                  </span>
+                  <span className="text-[10px] sm:text-xs text-zinc-500">
+                    ({product.reviewCount > 1000 ? `${(product.reviewCount / 1000).toFixed(1)}k` : product.reviewCount})
+                  </span>
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-gray-900">
-                  {product.rating.toFixed(1)}
-                </span>
-                <span className="text-[10px] sm:text-xs text-gray-500">
-                  ({product.reviewCount > 1000 ? `${(product.reviewCount / 1000).toFixed(1)}k` : product.reviewCount})
-                </span>
-              </div>
-              
+              )}
+
               <div>
                 <h3 
                   onClick={handleNavigateToProduct}
-                  className="text-lg sm:text-xl font-black text-gray-900 mb-1 leading-tight line-clamp-2 group-hover:text-blue-600 transition-colors cursor-pointer"
+                  className="text-lg sm:text-xl font-black text-white mb-1 leading-tight line-clamp-2 group-hover:text-blue-300 transition-colors cursor-pointer"
                 >
                   {product.name}
                 </h3>
                 {product.subtitle && (
-                  <p className="text-xs sm:text-sm text-gray-600 line-clamp-1">
+                  <p className="text-xs sm:text-sm text-zinc-400 line-clamp-1">
                     {product.subtitle}
                   </p>
                 )}
@@ -583,44 +583,39 @@ export default function ProductCard({
                   <div>
                     {originalPrice && originalPrice > finalPrice && (
                       <div className="flex items-baseline gap-2 mb-1">
-                        <span className="text-sm text-gray-400 line-through">
+                        <span className="text-sm text-zinc-500 line-through">
                           {formatARS(originalPrice)}
                         </span>
                       </div>
                     )}
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-black text-gray-900">
+                      <span className="text-2xl sm:text-3xl font-black text-white">
                         {formatARS(finalPrice)}
                       </span>
                       {discountPercentage > 0 && (
-                        <span className="text-xs text-red-600 font-bold">
+                        <span className="text-xs text-red-400 font-bold">
                           -{discountPercentage}%
                         </span>
                       )}
                     </div>
                     {savings > 0 && (
-                      <p className="text-xs text-emerald-600 font-semibold mt-0.5">
+                      <p className="text-xs text-emerald-400 font-semibold mt-0.5">
                         Ahorrás {formatARS(savings)}
                       </p>
                     )}
                     <div className="flex items-center gap-2 text-[10px] sm:text-xs mt-1">
-                      <span className="text-emerald-600 font-bold">
+                      <span className="text-emerald-400 font-bold">
                         💳 Efectivo/Transferencia
                       </span>
                     </div>
                   </div>
                   
-                  <div className="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                  <div className="p-3 rounded-xl bg-blue-950/40 border border-blue-500/30">
                     <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-[10px] text-blue-600 font-semibold mb-0.5">
-                          {mejorCuota.cuotas} cuotas de
-                        </div>
-                        <div className="text-sm font-black text-gray-900">
-                          {mejorCuota.formatted.precioCuota}
-                        </div>
+                      <div className="text-sm font-black text-white">
+                        {TEXTO_CUOTAS}
                       </div>
-                      <Zap className="w-5 h-5 text-blue-600" />
+                      <Zap className="w-5 h-5 text-blue-300" />
                     </div>
                   </div>
                 </div>
@@ -632,8 +627,8 @@ export default function ProductCard({
                   whileTap={{ scale: 0.97 }}
                   className={`py-3 rounded-xl font-bold text-xs sm:text-sm text-center border-2 transition-all ${
                     hasStock
-                      ? 'text-blue-600 border-blue-600 hover:bg-blue-50'
-                      : 'text-gray-900 border-gray-900 hover:bg-gray-50'
+                      ? 'text-blue-300 border-blue-600 hover:bg-blue-950/40'
+                      : 'text-white border-zinc-200 hover:bg-zinc-800'
                   }`}
                 >
                   Ver detalles
@@ -647,7 +642,7 @@ export default function ProductCard({
                     className={`py-3 rounded-xl font-bold text-white text-xs sm:text-sm text-center transition-all ${
                       selectedVariant
                         ? 'bg-gradient-to-r from-emerald-600 to-green-600 shadow-md hover:shadow-lg hover:from-emerald-700 hover:to-green-700'
-                        : 'bg-gray-300 cursor-not-allowed'
+                        : 'bg-zinc-700 cursor-not-allowed'
                     }`}
                   >
                     <span className="flex items-center justify-center gap-1.5">

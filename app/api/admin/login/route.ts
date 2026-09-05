@@ -1,9 +1,20 @@
 // app/api/admin/login/route.ts — Login del panel (contraseña simple).
 import { NextRequest, NextResponse } from 'next/server'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { createSessionToken, ADMIN_COOKIE } from '@/lib/admin/session'
 import { rateLimit, getClientIp } from '@/lib/utils/rate-limit'
 
 export const runtime = 'nodejs'
+
+// Comparación en tiempo constante: hashea ambos lados a un largo fijo (32 bytes)
+// y compara con timingSafeEqual, para no filtrar información por timing ni por largo.
+function passwordMatches(input: string, expected: string): boolean {
+  const a = createHash('sha256').update(input).digest()
+  const b = createHash('sha256').update(expected).digest()
+  return timingSafeEqual(a, b)
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req.headers)
@@ -25,7 +36,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Datos inválidos' }, { status: 400 })
   }
 
-  if (password !== adminPassword) {
+  if (!passwordMatches(password, adminPassword)) {
+    // Demora fija en cada fallo: encarece el fuerza bruta sin molestar al uso normal.
+    await sleep(600)
     return NextResponse.json({ error: 'Contraseña incorrecta' }, { status: 401 })
   }
 

@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { setSetting, SETTING_KEYS } from '@/lib/settings'
+import { guardAdmin } from '@/lib/admin/guard'
 
 export const runtime = 'nodejs'
 
@@ -12,11 +13,14 @@ const Schema = z.object({
 })
 
 export async function POST(req: NextRequest) {
+  const denied = await guardAdmin(req)
+  if (denied) return denied
+
   let data: z.infer<typeof Schema>
   try {
     data = Schema.parse(await req.json())
-  } catch (e) {
-    return NextResponse.json({ error: 'Datos inválidos', detail: String(e) }, { status: 400 })
+  } catch {
+    return NextResponse.json({ error: 'Datos inválidos.' }, { status: 400 })
   }
 
   const updated: string[] = []

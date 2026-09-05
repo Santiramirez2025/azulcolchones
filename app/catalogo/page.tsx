@@ -32,17 +32,23 @@ export const metadata: Metadata = {
 export default async function CatalogoPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>
+  searchParams: Promise<{ category?: string; q?: string }>
 }) {
-  const { category } = await searchParams
+  const { category, q } = await searchParams
   const productsRaw = await getCatalogProducts()
-  const products = productsRaw.map(normalizeProduct)
+  // PROVISORIO: en el catálogo mostramos solo estos 3 combos (de los 6). El resto de
+  // categorías no se toca. Para volver a mostrar todos, borrar el .filter(...) de abajo.
+  const COMBOS_HOME = ['Combo Foam 1 plaza', 'Combo Foam 2 plazas', 'Combo Smart Tech Queen']
+  const products = productsRaw
+    .map(normalizeProduct)
+    .filter((p) => p.category !== 'Combos' || COMBOS_HOME.includes(p.name))
 
   return (
     <CatalogoClient
       initialProducts={products}
       totalProducts={products.length}
       initialCategory={category || 'todos'}
+      initialSearch={q || ''}
     />
   )
 }

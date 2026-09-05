@@ -1,73 +1,219 @@
-// app/admin/(panel)/page.tsx — Dashboard con métricas reales.
+// app/admin/(panel)/page.tsx — Inicio del panel: analíticas REALES de la DB.
+// Diseño senior-friendly: números grandes, lenguaje simple, colores claros.
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { formatARS } from '@/lib/utils/currency'
-import { Package, ShoppingBag, Users, DollarSign } from 'lucide-react'
+import {
+  ShoppingBag,
+  Users,
+  DollarSign,
+  Receipt,
+  TrendingUp,
+  TrendingDown,
+  Package,
+  ArrowRight,
+} from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
 async function getStats() {
-  try {
-    const [products, activeProducts, orders, paidOrders, leads, revenue, recentOrders] =
-      await Promise.all([
-        prisma.product.count(),
-        prisma.product.count({ where: { isActive: true } }),
-        prisma.order.count(),
-        prisma.order.count({ where: { paymentStatus: 'paid' } }),
-        prisma.lead.count(),
-        prisma.order.aggregate({ where: { paymentStatus: 'paid' }, _sum: { total: true } }),
-        prisma.order.findMany({
-          orderBy: { createdAt: 'desc' },
-          take: 5,
-          select: { id: true, orderNumber: true, customerName: true, total: true, paymentStatus: true, createdAt: true },
-        }),
-      ])
-    return {
-      products,
-      activeProducts,
-      orders,
-      paidOrders,
-      leads,
-      revenue: revenue._sum.total ?? 0,
-      recentOrders,
-    }
-  } catch {
-    return null
+  const now = new Date()
+  const startMonth = new Date(now.getFullYear(), now.getMonth(), 1)
+  const startPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1)
+
+  const [
+    revMonth,
+    revPrev,
+    ordersByStatus,
+    leadsMonth,
+    topItems,
+    recentOrders,
+    activeProducts,
+  ] = await Promise.all([
+    // Ventas pagadas de ESTE mes (total en pesos) + cantidad
+    prisma.order.aggregate({
+      where: { paymentStatus: 'paid', createdAt: { gte: startMonth } },
+      _sum: { total: true },
+      _count: true,
+    }),
+    // Ventas pagadas del mes ANTERIOR (para comparar)
+    prisma.order.aggregate({
+      where: { paymentStatus: 'paid', createdAt: { gte: startPrevMonth, lt: startMonth } },
+      _sum: { total: true },
+    }),
+    // Pedidos de este mes agrupados por estado de pago
+    prisma.order.groupBy({
+      by: ['paymentStatus'],
+      where: { createdAt: { gte: startMonth } },
+      _count: true,
+    }),
+    // Consultas (leads) de este mes
+    prisma.lead.count({ where: { createdAt: { gte: startMonth } } }),
+    // Productos más vendidos (histórico, solo pedidos pagados)
+    prisma.orderItem.groupBy({
+      by: ['productId'],
+      where: { order: { paymentStatus: 'paid' } },
+      _sum: { quantity: true },
+      orderBy: { _sum: { quantity: 'desc' } },
+      take: 5,
+    }),
+    // Últimos pedidos
+    prisma.order.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 6,
+      select: {
+        id: true,
+        orderNumber: true,
+        customerName: true,
+        total: true,
+        paymentStatus: true,
+        createdAt: true,
+      },
+    }),
+    prisma.product.count({ where: { isActive: true } }),
+  ])
+
+  const ids = topItems.map((t) => t.productId)
+  const prods = ids.length
+    ? await prisma.product.findMany({ where: { id: { in: ids } }, select: { id: true, name: true } })
+    : []
+  const nameById = new Map(prods.map((p) => [p.id, p.name]))
+  const topProducts = topItems.map((t) => ({
+    name: nameById.get(t.productId) ?? 'Producto',
+    qty: t._sum.quantity ?? 0,
+  }))
+
+  const revenueMonth = revMonth._sum.total ?? 0
+  const paidCountMonth = revMonth._count
+  const revenuePrev = revPrev._sum.total ?? 0
+  const statusCount = (s: string) =>
+    ordersByStatus.find((o) => o.paymentStatus === s)?._count ?? 0
+
+  return {
+    revenueMonth,
+    paidCountMonth,
+    revenuePrev,
+    ticket: paidCountMonth > 0 ? Math.round(revenueMonth / paidCountMonth) : 0,
+    paidMonth: statusCount('paid'),
+    pendingMonth: statusCount('pending'),
+    ordersMonthTotal: ordersByStatus.reduce((s, o) => s + o._count, 0),
+    leadsMonth,
+    topProducts,
+    recentOrders,
+    activeProducts,
   }
 }
 
+function pctChange(current: number, prev: number): number | null {
+  if (prev <= 0) return null
+  return Math.round(((current - prev) / prev) * 100)
+}
+
+const MONTH = new Intl.DateTimeFormat('es-AR', { month: 'long' }).format(new Date())
+
 export default async function AdminDashboard() {
-  const s = await getStats()
-  if (!s) {
-    return <p className="text-zinc-400">No se pudieron cargar las métricas (revisá la conexión a la DB).</p>
+  let s: Awaited<ReturnType<typeof getStats>> | null = null
+  try {
+    s = await getStats()
+  } catch {
+    s = null
   }
 
+  if (!s) {
+    return (
+      <div className="rounded-2xl border border-red-900/50 bg-red-950/20 p-6 text-lg text-red-200">
+        No se pudieron cargar los datos. Revisá la conexión e intentá de nuevo en un momento.
+      </div>
+    )
+  }
+
+  const trend = pctChange(s.revenueMonth, s.revenuePrev)
+
   const cards = [
-    { label: 'Ventas pagadas', value: formatARS(s.revenue), sub: `${s.paidOrders} órdenes`, icon: DollarSign, color: 'text-emerald-400' },
-    { label: 'Órdenes', value: s.orders, sub: `${s.paidOrders} pagadas`, icon: ShoppingBag, color: 'text-blue-400', href: '/admin/ordenes' },
-    { label: 'Productos', value: s.products, sub: `${s.activeProducts} activos`, icon: Package, color: 'text-violet-400', href: '/admin/productos' },
-    { label: 'Leads', value: s.leads, sub: 'consultas del asesor', icon: Users, color: 'text-amber-400', href: '/admin/leads' },
+    {
+      label: `Ventas de ${MONTH}`,
+      value: formatARS(s.revenueMonth),
+      sub: `${s.paidCountMonth} ${s.paidCountMonth === 1 ? 'venta pagada' : 'ventas pagadas'}`,
+      icon: DollarSign,
+      accent: 'text-emerald-400',
+      ring: 'border-emerald-500/20',
+    },
+    {
+      label: 'Pedidos pagados',
+      value: s.paidMonth,
+      sub: `${s.pendingMonth} pendientes de pago`,
+      icon: ShoppingBag,
+      accent: 'text-blue-400',
+      ring: 'border-blue-500/20',
+      href: '/admin/ordenes',
+    },
+    {
+      label: 'Consultas del mes',
+      value: s.leadsMonth,
+      sub: 'personas que dejaron sus datos',
+      icon: Users,
+      accent: 'text-amber-400',
+      ring: 'border-amber-500/20',
+      href: '/admin/leads',
+    },
+    {
+      label: 'Ticket promedio',
+      value: s.ticket > 0 ? formatARS(s.ticket) : '—',
+      sub: 'por venta pagada este mes',
+      icon: Receipt,
+      accent: 'text-violet-400',
+      ring: 'border-violet-500/20',
+    },
   ]
 
   return (
-    <div>
-      <h1 className="mb-6 text-2xl font-black">Dashboard</h1>
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-black sm:text-4xl">Resumen de tu negocio</h1>
+          <p className="mt-1 text-base capitalize text-zinc-400">{MONTH}</p>
+        </div>
+        <Link
+          href="/admin/productos"
+          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-base font-bold text-white hover:bg-blue-500"
+        >
+          <Package className="h-5 w-5" /> Ver productos
+        </Link>
+      </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* Tarjetas de métricas */}
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => {
           const Icon = c.icon
           const inner = (
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5 transition-colors hover:border-zinc-700">
+            <div
+              className={`h-full rounded-2xl border ${c.ring} bg-zinc-900/60 p-5 transition-colors hover:bg-zinc-900 sm:p-6`}
+            >
               <div className="flex items-center justify-between">
-                <span className="text-xs text-zinc-400">{c.label}</span>
-                <Icon className={`h-5 w-5 ${c.color}`} />
+                <span className="text-sm font-medium text-zinc-400 sm:text-base">{c.label}</span>
+                <Icon className={`h-7 w-7 ${c.accent}`} />
               </div>
-              <p className="mt-2 text-xl font-black sm:text-2xl">{c.value}</p>
-              <p className="mt-0.5 text-xs text-zinc-500">{c.sub}</p>
+              <p className="mt-3 text-3xl font-black leading-none sm:text-4xl">{c.value}</p>
+              <p className="mt-2 text-sm text-zinc-500">{c.sub}</p>
+              {c.label.startsWith('Ventas') && trend !== null && (
+                <p
+                  className={`mt-2 inline-flex items-center gap-1 text-sm font-bold ${
+                    trend >= 0 ? 'text-emerald-400' : 'text-red-400'
+                  }`}
+                >
+                  {trend >= 0 ? (
+                    <TrendingUp className="h-4 w-4" />
+                  ) : (
+                    <TrendingDown className="h-4 w-4" />
+                  )}
+                  {trend >= 0 ? '+' : ''}
+                  {trend}% vs. mes anterior
+                </p>
+              )}
             </div>
           )
           return c.href ? (
-            <Link key={c.label} href={c.href}>
+            <Link key={c.label} href={c.href} className="block">
               {inner}
             </Link>
           ) : (
@@ -76,47 +222,85 @@ export default async function AdminDashboard() {
         })}
       </div>
 
-      <h2 className="mb-3 mt-8 text-lg font-bold">Últimas órdenes</h2>
-      <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full text-sm">
-          <thead className="bg-zinc-900 text-left text-zinc-400">
-            <tr>
-              <th className="px-4 py-3">Pedido</th>
-              <th className="px-4 py-3">Cliente</th>
-              <th className="px-4 py-3">Estado</th>
-              <th className="px-4 py-3 text-right">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {s.recentOrders.length === 0 && (
-              <tr>
-                <td colSpan={4} className="px-4 py-6 text-center text-zinc-500">
-                  Todavía no hay órdenes.
-                </td>
-              </tr>
-            )}
-            {s.recentOrders.map((o) => (
-              <tr key={o.id} className="border-t border-zinc-800">
-                <td className="px-4 py-3 font-mono text-xs">{o.orderNumber}</td>
-                <td className="px-4 py-3">{o.customerName}</td>
-                <td className="px-4 py-3">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Productos más vendidos */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5 sm:p-6">
+          <h2 className="mb-4 text-xl font-bold">Productos más vendidos</h2>
+          {s.topProducts.length === 0 ? (
+            <p className="py-6 text-base text-zinc-500">
+              Todavía no hay ventas registradas. Cuando vendas, acá vas a ver el ranking.
+            </p>
+          ) : (
+            <ol className="space-y-2.5">
+              {s.topProducts.map((p, i) => (
+                <li
+                  key={p.name + i}
+                  className="flex items-center gap-4 rounded-xl bg-zinc-900/60 px-4 py-3"
+                >
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs ${
-                      o.paymentStatus === 'paid'
-                        ? 'bg-emerald-500/15 text-emerald-400'
-                        : o.paymentStatus === 'pending'
-                          ? 'bg-amber-500/15 text-amber-400'
-                          : 'bg-red-500/15 text-red-400'
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base font-black ${
+                      i === 0 ? 'bg-amber-500 text-black' : 'bg-zinc-800 text-zinc-300'
                     }`}
                   >
-                    {o.paymentStatus}
+                    {i + 1}
                   </span>
-                </td>
-                <td className="px-4 py-3 text-right">{formatARS(o.total)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  <span className="min-w-0 flex-1 truncate text-base font-medium">{p.name}</span>
+                  <span className="shrink-0 text-base font-bold text-emerald-400">
+                    {p.qty} vendidos
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+
+        {/* Últimos pedidos */}
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5 sm:p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold">Últimos pedidos</h2>
+            <Link
+              href="/admin/ordenes"
+              className="inline-flex items-center gap-1 text-sm font-bold text-blue-400 hover:text-blue-300"
+            >
+              Ver todos <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          {s.recentOrders.length === 0 ? (
+            <p className="py-6 text-base text-zinc-500">Todavía no hay pedidos.</p>
+          ) : (
+            <ul className="space-y-2.5">
+              {s.recentOrders.map((o) => (
+                <li
+                  key={o.id}
+                  className="flex items-center gap-3 rounded-xl bg-zinc-900/60 px-4 py-3"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-base font-medium">{o.customerName}</p>
+                    <p className="font-mono text-xs text-zinc-500">{o.orderNumber}</p>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${
+                      o.paymentStatus === 'paid'
+                        ? 'bg-emerald-500/15 text-emerald-300'
+                        : o.paymentStatus === 'pending'
+                          ? 'bg-amber-500/15 text-amber-300'
+                          : 'bg-red-500/15 text-red-300'
+                    }`}
+                  >
+                    {o.paymentStatus === 'paid'
+                      ? 'Pagado'
+                      : o.paymentStatus === 'pending'
+                        ? 'Pendiente'
+                        : 'Cancelado'}
+                  </span>
+                  <span className="w-24 shrink-0 text-right text-base font-bold">
+                    {formatARS(o.total)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </div>
   )

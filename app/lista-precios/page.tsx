@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { centavosToARS, formatARS } from '@/lib/utils/currency'
-import { getMejorCuota } from '@/lib/utils/pricing'
+import { TEXTO_CUOTAS } from '@/lib/utils/pricing'
 
 export const revalidate = 3600
 
@@ -12,11 +12,15 @@ const SITE = 'https://azulcolchones.com'
 export const metadata: Metadata = {
   title: 'Lista de precios Piero | Azul Colchones Villa María',
   description:
-    'Lista de precios completa de colchones, sommiers, almohadas y protectores Piero. Precio directo de fábrica, 3 cuotas. Distribuidor oficial en Villa María.',
+    'Lista de precios completa de colchones, sommiers, almohadas y protectores Piero. Precio directo de fábrica, hasta 12 cuotas con tarjeta. Distribuidor oficial en Villa María.',
   alternates: { canonical: `${SITE}/lista-precios` },
 }
 
 const CATEGORY_ORDER = ['colchones', 'sommiers', 'protectores', 'almohadas'] as const
+
+// PROVISORIO: en la lista de precios, la categoría Combos muestra solo estos 3
+// (mismo criterio que home y catálogo). Para mostrar todos, borrar el filtro de abajo.
+const COMBOS_LISTA = ['Combo Foam 1 plaza', 'Combo Foam 2 plazas', 'Combo Smart Tech Queen']
 
 async function getData() {
   const categories = await prisma.category.findMany({
@@ -35,6 +39,11 @@ async function getData() {
     },
   })
   return categories
+    .map((c) =>
+      c.slug === 'combos'
+        ? { ...c, products: c.products.filter((p) => COMBOS_LISTA.includes(p.name)) }
+        : c,
+    )
     .filter((c) => c.products.length > 0)
     .sort(
       (a, b) =>
@@ -57,7 +66,7 @@ export default async function ListaPreciosPage() {
           </span>
           <h1 className="mt-3 text-3xl font-black sm:text-4xl">Lista de precios</h1>
           <p className="mx-auto mt-2 max-w-2xl text-zinc-400">
-            Precio directo de fábrica · 3 cuotas · entrega inmediata con stock en Villa
+            Precio directo de fábrica · hasta 12 cuotas con tarjeta · entrega inmediata con stock en Villa
             María y Villa Nueva. {totalProducts} productos.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -93,7 +102,6 @@ export default async function ListaPreciosPage() {
                 const min = p.variants.length
                   ? Math.min(...p.variants.map((v) => v.price))
                   : p.price
-                const cuota = getMejorCuota(centavosToARS(min))
                 return (
                   <div
                     key={p.id}
@@ -141,7 +149,7 @@ export default async function ListaPreciosPage() {
                     </table>
 
                     <p className="border-t border-zinc-800/60 px-4 py-2 text-xs text-zinc-500">
-                      Desde {formatARS(cuota.precioCuota)} · 3 cuotas
+                      Desde {formatARS(centavosToARS(min))} · {TEXTO_CUOTAS.toLowerCase()}
                     </p>
                   </div>
                 )

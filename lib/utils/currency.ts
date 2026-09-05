@@ -5,30 +5,37 @@
  */
 
 /**
- * Formatear precio en pesos argentinos
+ * Agrupa miles con puntos de forma DETERMINISTA (idéntico en server y cliente).
+ * NO usar Intl.NumberFormat para moneda: en `es-AR` con style:'currency' Node
+ * emite "$ 210.000" (espacio duro tras el $) mientras el navegador emite
+ * "$210.000" → el texto difiere entre SSR e hidratación → React error #418
+ * (hydration mismatch) → re-render → CLS. Este formateo manual evita ese bug.
+ */
+function groupThousands(n: number): string {
+  return Math.abs(Math.round(n))
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+}
+
+/**
+ * Formatear precio en pesos argentinos (determinista, seguro para SSR).
  * @param pesos - Precio en pesos enteros (210000)
  * @returns String formateado "$210.000"
  */
 export function formatARS(pesos: number): string {
-    return new Intl.NumberFormat('es-AR', {
-      style: 'currency',
-      currency: 'ARS',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(pesos)
-  }
-  
-  /**
-   * Formatear número sin símbolo de moneda
-   * @param value - Número a formatear
-   * @returns String formateado "210.000"
-   */
-  export function formatNumber(value: number): string {
-    return new Intl.NumberFormat('es-AR', {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(value)
-  }
+  const sign = pesos < 0 ? '-' : ''
+  return `${sign}$${groupThousands(pesos)}`
+}
+
+/**
+ * Formatear número sin símbolo de moneda (determinista, seguro para SSR).
+ * @param value - Número a formatear
+ * @returns String formateado "210.000"
+ */
+export function formatNumber(value: number): string {
+  const sign = value < 0 ? '-' : ''
+  return `${sign}${groupThousands(value)}`
+}
   
   /**
    * Parsear string de precio a número

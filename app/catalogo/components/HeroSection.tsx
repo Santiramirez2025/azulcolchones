@@ -192,9 +192,9 @@ export default function HeroSection({
                 </button>
 
                 <Link
-                  href="/piero-fabrica"
+                  href="/lista-precios"
                   className="w-full sm:w-auto group px-6 sm:px-8 lg:px-10 py-3.5 sm:py-4 bg-zinc-800/50 hover:bg-zinc-800 border border-zinc-700 rounded-xl sm:rounded-2xl font-semibold text-white text-sm sm:text-base transition-all duration-300 min-h-[48px] flex items-center justify-center gap-2"
-                  aria-label="Ver pedidos directo de fábrica con mejor precio"
+                  aria-label="Ver la lista de precios directo de fábrica"
                 >
                   <Clock className="w-4 h-4 text-orange-400" aria-hidden="true" />
                   <span className="text-zinc-400 group-hover:text-white transition-colors">
@@ -307,7 +307,7 @@ export default function HeroSection({
                     <svg className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <span><strong className="text-white">3 cuotas</strong> · hasta 12 con tarjeta</span>
+                    <span><strong className="text-white">Hasta 12 cuotas</strong> con tarjeta</span>
                   </li>
                 </ul>
               </div>

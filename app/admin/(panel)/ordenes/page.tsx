@@ -1,11 +1,14 @@
-// app/admin/(panel)/ordenes/page.tsx — Lista de órdenes (ventas).
+// app/admin/(panel)/ordenes/page.tsx — Lista de pedidos (ventas).
+import Link from 'next/link'
+import { Search, ChevronRight } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { formatARS } from '@/lib/utils/currency'
+import { orderStatusMeta, paymentMeta } from './_status'
+import type { Prisma } from '@prisma/client'
 
 export const dynamic = 'force-dynamic'
 
-// order.total / subtotal / orderItem.price se guardan en PESOS en el checkout
-// (unitPrice = centavosToARS(v.price)). Por eso formatARS directo.
+// order.total / subtotal / orderItem.price se guardan en PESOS en el checkout.
 
 function fmtDate(d: Date) {
   return new Intl.DateTimeFormat('es-AR', {
@@ -17,100 +20,94 @@ function fmtDate(d: Date) {
   }).format(d)
 }
 
-function statusBadge(status: string) {
-  const map: Record<string, string> = {
-    paid: 'bg-emerald-500/15 text-emerald-400',
-    pending: 'bg-amber-500/15 text-amber-400',
-    failed: 'bg-red-500/15 text-red-400',
-  }
-  return map[status] ?? 'bg-zinc-700/40 text-zinc-300'
-}
+export default async function OrdenesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>
+}) {
+  const q = ((await searchParams).q ?? '').trim()
 
-async function getOrders() {
+  const where: Prisma.OrderWhereInput = q
+    ? {
+        OR: [
+          { orderNumber: { contains: q, mode: 'insensitive' } },
+          { customerName: { contains: q, mode: 'insensitive' } },
+          { customerEmail: { contains: q, mode: 'insensitive' } },
+        ],
+      }
+    : {}
+
+  let orders
+  let paidCount = 0
   try {
-    return await prisma.order.findMany({
-      orderBy: { createdAt: 'desc' },
-      take: 100,
-      include: { items: { include: { product: { select: { name: true } } } } },
-    })
+    ;[orders, paidCount] = await Promise.all([
+      prisma.order.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+        include: { items: { include: { product: { select: { name: true } } } } },
+      }),
+      prisma.order.count({ where: { paymentStatus: 'paid' } }),
+    ])
   } catch {
-    return null
+    return <p className="text-lg text-zinc-400">No se pudieron cargar los pedidos. Reintentá.</p>
   }
-}
-
-export default async function OrdenesPage() {
-  const orders = await getOrders()
-
-  if (!orders) {
-    return <p className="text-zinc-400">No se pudieron cargar las órdenes (revisá la conexión a la DB).</p>
-  }
-
-  const paidCount = orders.filter((o) => o.paymentStatus === 'paid').length
 
   return (
-    <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-black">Órdenes</h1>
-        <p className="text-sm text-zinc-400">
-          {orders.length} en total ·{' '}
-          <span className="font-semibold text-emerald-400">{paidCount} pagadas</span>
+    <div className="mx-auto max-w-5xl">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-3xl font-black">Pedidos</h1>
+        <p className="text-base text-zinc-400">
+          {orders.length} mostrados · <span className="font-semibold text-emerald-400">{paidCount} pagados</span>
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-zinc-800">
-        <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-zinc-900 text-left text-zinc-400">
-            <tr>
-              <th className="px-4 py-3">Pedido</th>
-              <th className="px-4 py-3">Fecha</th>
-              <th className="px-4 py-3">Cliente</th>
-              <th className="px-4 py-3">Items</th>
-              <th className="px-4 py-3">Pago</th>
-              <th className="px-4 py-3 text-right">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.length === 0 && (
-              <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-zinc-500">
-                  Todavía no hay órdenes.
-                </td>
-              </tr>
-            )}
-            {orders.map((o) => {
-              const totalItems = o.items.reduce((n, it) => n + it.quantity, 0)
-              const names = o.items
-                .map((it) => it.product?.name)
-                .filter(Boolean)
-                .join(', ')
-              return (
-                <tr key={o.id} className="border-t border-zinc-800 align-top">
-                  <td className="px-4 py-3 font-mono text-xs">{o.orderNumber}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-zinc-400">{fmtDate(o.createdAt)}</td>
-                  <td className="px-4 py-3">
-                    <div className="font-medium">{o.customerName}</div>
-                    <div className="text-xs text-zinc-500">{o.customerEmail}</div>
-                  </td>
-                  <td className="max-w-[240px] px-4 py-3">
-                    <div className="text-zinc-300">{totalItems} un.</div>
-                    <div className="truncate text-xs text-zinc-500" title={names}>
-                      {names || '—'}
-                    </div>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs ${statusBadge(o.paymentStatus)}`}>
-                      {o.paymentStatus}
-                    </span>
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right font-semibold">
-                    {formatARS(o.total)}
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
+      <form action="/admin/ordenes" method="get" className="mb-5">
+        <div className="relative max-w-md">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500" />
+          <input
+            name="q"
+            defaultValue={q}
+            placeholder="Buscar por cliente o N° de pedido…"
+            className="w-full rounded-xl border border-zinc-700 bg-zinc-950 py-2.5 pl-11 pr-3 text-base text-white outline-none focus:border-blue-500"
+          />
+        </div>
+      </form>
+
+      {orders.length === 0 ? (
+        <p className="rounded-2xl border border-zinc-800 bg-zinc-900/40 px-4 py-10 text-center text-base text-zinc-500">
+          {q ? 'No hay pedidos que coincidan.' : 'Todavía no hay pedidos.'}
+        </p>
+      ) : (
+        <div className="space-y-2.5">
+          {orders.map((o) => {
+            const totalItems = o.items.reduce((n, it) => n + it.quantity, 0)
+            const pay = paymentMeta(o.paymentStatus)
+            const st = orderStatusMeta(o.status)
+            return (
+              <Link
+                key={o.id}
+                href={`/admin/ordenes/${o.id}`}
+                className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 hover:border-zinc-700 hover:bg-zinc-900"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-base font-bold text-white">{o.customerName}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${pay.badge}`}>{pay.label}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${st.badge}`}>{st.label}</span>
+                  </div>
+                  <p className="mt-0.5 text-sm text-zinc-500">
+                    <span className="font-mono">{o.orderNumber}</span> · {fmtDate(o.createdAt)} · {totalItems}{' '}
+                    {totalItems === 1 ? 'artículo' : 'artículos'}
+                  </p>
+                </div>
+                <span className="shrink-0 text-lg font-black">{formatARS(o.total)}</span>
+                <ChevronRight className="h-6 w-6 shrink-0 text-zinc-600" />
+              </Link>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

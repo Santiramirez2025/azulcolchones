@@ -404,6 +404,32 @@ model ComboSuggestion {
 }
 
 // ============================================================================
+// TRACK EVENT — analítica propia de comportamiento (panel /panel/[token]).
+// Los captura components/analytics/BehaviorTracker.tsx y los ingesta /api/track.
+// SIN PII: solo IDs aleatorios (localStorage/sessionStorage), device y source
+// derivados. Conversiones: type='whatsapp' (click a WhatsApp) y type='checkout'
+// (llegada a /checkout/exito = pago MP).
+// ============================================================================
+model TrackEvent {
+  id        String   @id @default(cuid())
+  type      String // 'pageview' | 'click' | 'whatsapp' | 'checkout' | 'engage' | 'scroll' | 'rage'
+  path      String   @db.VarChar(300)
+  label     String?  @db.VarChar(120) // etiqueta del botón / evento
+  sessionId String
+  visitorId String
+  device    String // 'mobile' | 'desktop'
+  source    String? // 'facebook' | 'instagram' | 'google' | 'directo/orgánico' ...
+  scrollPct Int? // hito de scroll (25/50/75/100)
+  isBot     Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([type])
+  @@index([sessionId])
+  @@index([isBot, createdAt])
+}
+
+// ============================================================================
 // LEAD MODEL — asesor / quiz / armá tu combo que NO compró → remarketing
 // ============================================================================
 model Lead {
@@ -413,8 +439,10 @@ model Lead {
   email          String?
   source         String // "asesor" | "combo" | "quiz"
   recommendation Json? // modelo / medida / presupuesto sugeridos
+  contactedAt    DateTime? // null = sin contactar; fecha = ya se contactó
   createdAt      DateTime @default(now())
 
   @@index([source])
   @@index([createdAt])
+  @@index([contactedAt])
 }

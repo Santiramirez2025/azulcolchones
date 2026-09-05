@@ -41,8 +41,11 @@ export const metadata: Metadata = {
     images: ['/og-opiniones.jpg'],
   },
   alternates: {
-    canonical: 'https://azulcolchones.com/opiniones',
+    canonical: 'https://www.azulcolchones.com/opiniones',
   },
+  // noindex: la página tiene reseñas/estadísticas no verificables. Evita el riesgo
+  // de penalización por reseñas falsas hasta tener testimonios reales.
+  robots: { index: false, follow: true },
 }
 
 // ============================================================================
@@ -185,15 +188,8 @@ export default function OpinionesPage() {
 
   return (
     <>
-      {/* Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRatingSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsSchema) }}
-      />
+      {/* Structured Data — se removieron los schemas de rating/reseñas (datos no
+          verificables) para evitar penalización de Google. Solo breadcrumb. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

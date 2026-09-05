@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { MessageCircle, ShoppingCart, Check } from 'lucide-react'
 import { useCartStore } from '@/lib/store/cart-store'
 import { formatARS } from '@/lib/utils/currency'
-import { getMejorCuota } from '@/lib/utils/pricing'
 import type { ComboBuilderData, ComboProduct, ComboVariant } from '@/lib/catalog/combo'
 
 const WHATSAPP = '5493534096566'
@@ -66,8 +65,6 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
     listOf(mVariant) + listOf(sommierVariant) + listOf(protectorVariant) + listOf(pillowVariant)
   const saving = Math.max(0, totalList - total)
   const savingPct = totalList > 0 ? Math.round((saving / totalList) * 100) : 0
-
-  const cuota = getMejorCuota(total)
 
   function addOne(p: ComboProduct, v: ComboVariant) {
     addItem({
@@ -281,7 +278,7 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
           )}
         </div>
         <p className="mt-1 text-xs text-zinc-400">
-          3 cuotas de {formatARS(cuota.precioCuota)} · directo de fábrica
+          Hasta 12 cuotas con tarjeta · directo de fábrica
         </p>
 
         <button

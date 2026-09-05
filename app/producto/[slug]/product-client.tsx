@@ -10,7 +10,7 @@ import { useCartStore } from '@/lib/store/cart-store'
 import type { ProductWithRelations, StockInfo, Breadcrumb } from '@/lib/types/product'
 import type { ProductVariant, Review } from '@prisma/client'
 import { formatARS } from '@/lib/utils/currency'
-import { getMejorCuota, calcularTodasLasCuotas, getTextoPromocional } from '@/lib/utils/pricing'
+import { calcularTodasLasCuotas, TEXTO_CUOTAS } from '@/lib/utils/pricing'
 
 // Component imports
 import Breadcrumbs from './components/Breadcrumbs'
@@ -22,7 +22,8 @@ import RelatedProducts from './components/RelatedProducts'
 import ImageModal from './components/ImageModal'
 
 // Helper imports
-import { calculateRatings, generateFaqs } from '@/lib/helpers/product-utils'
+import { calculateRatings, generateFaqs, isComboProduct, getMarketingFeatures } from '@/lib/helpers/product-utils'
+import { trackViewItem, trackAddToCart } from '@/lib/funnel'
 import { throttle } from '@/lib/utils/performance'
 
 // ============================================================================
@@ -93,14 +94,30 @@ export default function ProductClient({
     return imgs
   }, [product.images])
   
-  const features = useMemo(() => {
-    const feats = Array.isArray(product.features) 
-      ? product.features 
+  // Características de venta enriquecidas (para combos genera contenido de marketing).
+  const marketingFeatures = useMemo(() => getMarketingFeatures(product), [product])
+
+  const rawFeatures = useMemo<string[]>(() => {
+    const f = Array.isArray(product.features)
+      ? product.features
       : typeof product.features === 'string'
-        ? JSON.parse(product.features)
+        ? (() => { try { return JSON.parse(product.features) } catch { return [] } })()
         : []
-    return feats
+    return Array.isArray(f) ? f : []
   }, [product.features])
+
+  const rawHighlights = useMemo<string[]>(
+    () => (Array.isArray((product as any).highlights) ? (product as any).highlights : []),
+    [product],
+  )
+
+  // Lista corta (string[]) para la ficha (ProductInfo).
+  const features = useMemo<string[]>(() => {
+    if (isComboProduct(product)) return marketingFeatures.map((m) => m.name)
+    if (rawFeatures.length) return rawFeatures
+    if (rawHighlights.length) return rawHighlights
+    return marketingFeatures.map((m) => m.name)
+  }, [product, rawFeatures, rawHighlights, marketingFeatures])
   
   const variants = useMemo(() => {
     return Array.isArray(product.variants) ? product.variants : []
@@ -156,7 +173,6 @@ export default function ProductClient({
   const basePrice = selectedVariant?.price || product.price
   const originalPrice = selectedVariant?.originalPrice || product.originalPrice || undefined
   
-  const mejorCuota = useMemo(() => getMejorCuota(basePrice), [basePrice])
   const todasLasCuotas = useMemo(() => calcularTodasLasCuotas(basePrice), [basePrice])
   const cuotaSeleccionada = useMemo(() => {
     if (selectedCuotas === null) return null
@@ -164,10 +180,7 @@ export default function ProductClient({
   }, [selectedCuotas, todasLasCuotas])
   
   const currentPrice = cuotaSeleccionada ? cuotaSeleccionada.precioTotal : basePrice
-  const displayPrice = cuotaSeleccionada 
-    ? `${cuotaSeleccionada.cuotas} x ${cuotaSeleccionada.formatted.precioCuota}`
-    : formatARS(basePrice)
-  
+
   const savings = originalPrice ? originalPrice - basePrice : 0
   const discountPercent = originalPrice 
     ? Math.round(((originalPrice - basePrice) / originalPrice) * 100)
@@ -182,9 +195,16 @@ export default function ProductClient({
 
   // ✅ FIX: Enhanced product con normalización de tipos null a undefined
   const enhancedProduct = useMemo(() => {
+    // En combos (o sin features/highlights) usamos las tarjetas de marketing ricas.
+    const useMarketing = isComboProduct(product) || (rawFeatures.length === 0 && rawHighlights.length === 0)
+    const tabFeatures = useMarketing
+      ? marketingFeatures
+      : rawFeatures.length
+        ? rawFeatures
+        : rawHighlights
     const base: any = {
       ...product,
-      features: features,
+      features: tabFeatures,
     }
     
     // Normalizar null a undefined solo para propiedades que existen
@@ -203,7 +223,7 @@ export default function ProductClient({
     })
     
     return base
-  }, [product, features])
+  }, [product, rawFeatures, rawHighlights, marketingFeatures])
 
   // ============================================================================
   // HANDLERS
@@ -250,19 +270,9 @@ export default function ProductClient({
   // ✅ ANALYTICS - Track product view impression
   useEffect(() => {
     if (!impressionTracked.current) {
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'view_item', {
-          currency: 'ARS',
-          value: basePrice,
-          items: [{
-            item_id: product.id,
-            item_name: product.name,
-            item_category: product.category,
-            price: basePrice,
-            discount: savings
-          }]
-        })
-      }
+      // Funnel: vio el producto (GA4 view_item + Meta ViewContent + TikTok ViewContent).
+      // id = slug para matchear el catálogo de Meta (retargeting dinámico).
+      trackViewItem({ id: product.slug, name: product.name, price: basePrice, category: product.category })
       
       // Store recent view for recommendations
       try {
@@ -351,32 +361,14 @@ export default function ProductClient({
         }
       )
       
-      // ✅ ANALYTICS - Add to cart event
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'add_to_cart', {
-          currency: 'ARS',
-          value: currentPrice * quantity,
-          items: [{
-            item_id: product.id,
-            item_name: product.name,
-            price: currentPrice,
-            quantity: quantity,
-            item_category: product.category,
-            dimension1: paymentPlan
-          }]
-        })
-      }
-      
-      // ✅ FACEBOOK PIXEL - Add to cart
-      if (typeof window !== 'undefined' && (window as any).fbq) {
-        (window as any).fbq('track', 'AddToCart', {
-          content_ids: [product.id],
-          content_name: product.name,
-          content_type: 'product',
-          value: currentPrice * quantity,
-          currency: 'ARS'
-        })
-      }
+      // Funnel: agregó al carrito (GA4 add_to_cart + Meta AddToCart + TikTok AddToCart).
+      trackAddToCart({
+        id: product.slug,
+        name: product.name,
+        price: currentPrice,
+        quantity,
+        category: product.category,
+      })
       
       // Suggest related products
       setTimeout(() => {
@@ -602,6 +594,10 @@ export default function ProductClient({
             <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
             <span>Distribuidor oficial Piero</span>
           </div>
+          <div className="bg-amber-600/10 border border-amber-500/20 text-amber-400 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+            <span>+35 años de experiencia</span>
+          </div>
           <div className="bg-zinc-600/10 border border-zinc-500/20 text-zinc-300 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2">
             <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
             <span>
@@ -706,7 +702,7 @@ export default function ProductClient({
               <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-6 sm:mb-8 px-4">
                 <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-500/10 border border-blue-500/20 rounded-lg w-full sm:w-auto justify-center">
                   <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-                  <span>3 cuotas · hasta 12 con tarjeta</span>
+                  <span>{TEXTO_CUOTAS}</span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg w-full sm:w-auto justify-center">
                   <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
@@ -730,15 +726,9 @@ export default function ProductClient({
                   <p className="text-2xl sm:text-3xl font-black text-white">
                     {formatARS(currentPrice * quantity)}
                   </p>
-                  {cuotaSeleccionada ? (
-                    <p className="text-xs sm:text-sm text-zinc-400">
-                      {cuotaSeleccionada.cuotas} cuotas de {cuotaSeleccionada.formatted.precioCuota}
-                    </p>
-                  ) : (
-                    <p className="text-xs sm:text-sm text-emerald-400 font-semibold">
-                      Precio de contado · {getTextoPromocional(basePrice)}
-                    </p>
-                  )}
+                  <p className="text-xs sm:text-sm text-emerald-400 font-semibold">
+                    Precio de contado · {TEXTO_CUOTAS}
+                  </p>
                 </div>
               </div>
             </div>

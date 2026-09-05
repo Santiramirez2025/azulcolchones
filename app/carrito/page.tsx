@@ -1,13 +1,13 @@
 // app/carrito/page.tsx - ULTRA OPTIMIZED ⚡ - Azul Colchones
 'use client'
 
-import { useState, useEffect, useMemo, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useCartStore } from '@/lib/store/cart-store'
 import { formatARS } from '@/lib/utils/currency'
-import { getMejorCuota, calcularTodasLasCuotas } from '@/lib/utils/pricing'
+import { TEXTO_CUOTAS } from '@/lib/utils/pricing'
 
 // ✅ LAZY LOAD COMPONENTS (performance crítica)
 const CheckoutForm = lazy(() => import('@/components/cart/CheckoutForm'))
@@ -131,9 +131,7 @@ export default function CarritoPage() {
   const [couponError, setCouponError] = useState('')
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const [selectedCuotas, setSelectedCuotas] = useState<number | null>(null)
-  const [showCuotasDropdown, setShowCuotasDropdown] = useState(false)
-  
+
   const {
     items,
     coupon,
@@ -159,18 +157,7 @@ export default function CarritoPage() {
   const shipping = getShipping()
   const baseTotal = getTotal()
   const itemCount = getItemCount()
-  
-  // ✅ CALCULAR CUOTAS DEL TOTAL
-  const mejorCuota = useMemo(() => getMejorCuota(baseTotal), [baseTotal])
-  const todasLasCuotas = useMemo(() => calcularTodasLasCuotas(baseTotal), [baseTotal])
-  const cuotaSeleccionada = useMemo(() => {
-    if (selectedCuotas === null) return null
-    return todasLasCuotas.find(c => c.cuotas === selectedCuotas) || null
-  }, [selectedCuotas, todasLasCuotas])
-  
-  // ✅ PRECIO FINAL (contado o con recargo de cuotas)
-  const finalTotal = cuotaSeleccionada ? cuotaSeleccionada.precioTotal : baseTotal
-  
+
   // ✅ HANDLE COUPON (optimizado)
   const handleApplyCoupon = async () => {
     if (!couponCode.trim()) return
@@ -210,28 +197,13 @@ export default function CarritoPage() {
     setIsApplyingCoupon(false)
   }
   
-  // ✅ HANDLER PARA CAMBIAR CUOTAS
-  const handleCuotasChange = (cuotas: number | null) => {
-    setSelectedCuotas(cuotas)
-    setShowCuotasDropdown(false)
-    
-    // Track analytics
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'select_promotion', {
-        promotion_name: cuotas ? `${cuotas} cuotas` : 'Contado',
-        creative_name: 'payment_plan_cart',
-        creative_slot: 'cart_summary'
-      })
-    }
-  }
-  
   // ✅ SHOW CHECKOUT FORM (lazy loaded)
   if (checkoutStep >= 2) {
     return (
       <Suspense fallback={<LoadingSkeleton />}>
         <CheckoutForm
           step={checkoutStep}
-          total={finalTotal}
+          total={baseTotal}
           onBack={() => setCheckoutStep(1)}
           onNext={() => setCheckoutStep((prev) => Math.min(3, prev + 1) as 1 | 2 | 3)}
         />
@@ -578,179 +550,33 @@ export default function CarritoPage() {
                       </div>
                     </div>
 
-                    {/* SELECTOR DE CUOTAS - MOBILE OPTIMIZED */}
+                    {/* INFO DE CUOTAS - HONESTO (sin montos ni %) */}
                     <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-blue-500/20">
-                      <button
-                        onClick={() => setShowCuotasDropdown(!showCuotasDropdown)}
-                        className="w-full flex items-center justify-between p-3 sm:p-4 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 rounded-lg sm:rounded-xl transition-all duration-300 group"
-                      >
-                        <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-                          <Icons.CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0" />
-                          <div className="text-left flex-1 min-w-0">
-                            {selectedCuotas === null ? (
-                              <div>
-                                <span className="text-blue-400 font-semibold block text-xs sm:text-sm">
-                                  Pago de contado
-                                </span>
-                                <span className="text-[10px] sm:text-xs text-zinc-400">
-                                  o elegí cuotas
-                                </span>
-                              </div>
-                            ) : (
-                              <div>
-                                <span className="text-white font-bold block text-xs sm:text-sm">
-                                  {cuotaSeleccionada?.cuotas} cuotas de {cuotaSeleccionada?.formatted.precioCuota}
-                                </span>
-                                <span className="text-[10px] sm:text-xs text-zinc-400">
-                                  Total: {cuotaSeleccionada?.formatted.precioTotal}
-                                </span>
-                              </div>
-                            )}
-                          </div>
+                      <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg sm:rounded-xl">
+                        <Icons.CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <span className="text-white font-bold block text-xs sm:text-sm">
+                            {TEXTO_CUOTAS}
+                          </span>
+                          <span className="text-[10px] sm:text-xs text-zinc-400">
+                            El interés lo define Mercado Pago en el checkout
+                          </span>
                         </div>
-                        <motion.div
-                          animate={{ rotate: showCuotasDropdown ? 180 : 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="flex-shrink-0"
-                        >
-                          <Icons.ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
-                        </motion.div>
-                      </button>
-
-                      {/* Dropdown con opciones */}
-                      <AnimatePresence>
-                        {showCuotasDropdown && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="space-y-2 mt-2 sm:mt-3">
-                              {/* Opción CONTADO */}
-                              <button
-                                onClick={() => handleCuotasChange(null)}
-                                className={`w-full p-2.5 sm:p-3 rounded-lg sm:rounded-xl border transition-all duration-300 text-left ${
-                                  selectedCuotas === null
-                                    ? 'bg-emerald-500/20 border-emerald-500/50 ring-2 ring-emerald-500/30'
-                                    : 'bg-zinc-800/50 border-zinc-700 hover:border-emerald-500/30'
-                                }`}
-                              >
-                                <div className="flex items-center justify-between">
-                                  <div>
-                                    <div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
-                                      <Icons.DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
-                                      <span className="font-bold text-white text-xs sm:text-sm">Contado</span>
-                                    </div>
-                                    <div className="text-lg sm:text-xl font-black text-emerald-400">
-                                      {formatARS(baseTotal)}
-                                    </div>
-                                  </div>
-                                  {selectedCuotas === null && (
-                                    <motion.div
-                                      initial={{ scale: 0 }}
-                                      animate={{ scale: 1 }}
-                                      className="w-4 h-4 sm:w-5 sm:h-5 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0"
-                                    >
-                                      <Icons.Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
-                                    </motion.div>
-                                  )}
-                                </div>
-                              </button>
-
-                              {/* Opciones de CUOTAS */}
-                              {todasLasCuotas.map((cuota, index) => (
-                                <motion.button
-                                  key={cuota.cuotas}
-                                  initial={{ opacity: 0, y: -10 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{ delay: index * 0.05 }}
-                                  onClick={() => handleCuotasChange(cuota.cuotas)}
-                                  className={`w-full p-2.5 sm:p-3 rounded-lg sm:rounded-xl border transition-all duration-300 text-left ${
-                                    selectedCuotas === cuota.cuotas
-                                      ? 'bg-blue-500/20 border-blue-500/50 ring-2 ring-blue-500/30'
-                                      : 'bg-zinc-800/50 border-zinc-700 hover:border-blue-500/30'
-                                  }`}
-                                >
-                                  <div className="flex items-center justify-between gap-2 sm:gap-3">
-                                    <div className="flex-1 min-w-0">
-                                      <div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
-                                        <div className="w-5 h-5 sm:w-6 sm:h-6 bg-blue-500/20 border border-blue-500/30 rounded-full flex items-center justify-center flex-shrink-0">
-                                          <span className="text-[10px] sm:text-xs font-bold text-blue-400">
-                                            {cuota.cuotas}
-                                          </span>
-                                        </div>
-                                        <span className="text-base sm:text-lg font-black text-white">
-                                          {cuota.formatted.precioCuota}
-                                        </span>
-                                        <span className="text-[10px] sm:text-xs text-zinc-400">/ mes</span>
-                                      </div>
-                                      <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs">
-                                        <span className="text-zinc-400">
-                                          Total: {cuota.formatted.precioTotal}
-                                        </span>
-                                        <span className="px-1.5 sm:px-2 py-0.5 bg-orange-500/20 border border-orange-500/30 text-orange-400 font-bold rounded-full">
-                                          +{cuota.recargoPercentage}
-                                        </span>
-                                      </div>
-                                    </div>
-                                    {selectedCuotas === cuota.cuotas && (
-                                      <motion.div
-                                        initial={{ scale: 0 }}
-                                        animate={{ scale: 1 }}
-                                        className="w-4 h-4 sm:w-5 sm:h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0"
-                                      >
-                                        <Icons.Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
-                                      </motion.div>
-                                    )}
-                                  </div>
-                                </motion.button>
-                              ))}
-                            </div>
-
-                            {/* Info tip */}
-                            {selectedCuotas !== null && (
-                              <motion.div
-                                initial={{ opacity: 0, y: -10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="mt-2 sm:mt-3 p-2.5 sm:p-3 bg-blue-500/5 border border-blue-500/20 rounded-lg"
-                              >
-                                <div className="flex items-start gap-1.5 sm:gap-2">
-                                  <Icons.Percent className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 mt-0.5 flex-shrink-0" />
-                                  <div className="text-[10px] sm:text-xs text-zinc-400">
-                                    <p className="font-semibold text-blue-400 mb-0.5 sm:mb-1">
-                                      💡 Con pago de contado ahorrás
-                                    </p>
-                                    <p>
-                                      {formatARS(finalTotal - baseTotal)} menos que en cuotas
-                                    </p>
-                                  </div>
-                                </div>
-                              </motion.div>
-                            )}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      </div>
                     </div>
 
-                    {/* Total con recargo de cuotas si aplica */}
+                    {/* Total a pagar (precio de contado) */}
                     <div className="flex justify-between items-center mb-4 sm:mb-6 p-3 sm:p-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-lg sm:rounded-xl border border-blue-500/20">
                       <div>
                         <span className="text-xs sm:text-sm text-zinc-400 block mb-0.5 sm:mb-1">
-                          {selectedCuotas ? `Total en ${selectedCuotas} cuotas` : 'Total a pagar'}
+                          Total a pagar
                         </span>
                         <span className="text-base sm:text-lg md:text-xl font-bold text-white">Total</span>
                       </div>
                       <div className="text-right">
                         <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 bg-clip-text text-transparent">
-                          {formatARS(finalTotal)}
+                          {formatARS(baseTotal)}
                         </span>
-                        {selectedCuotas && cuotaSeleccionada && (
-                          <p className="text-[10px] sm:text-xs text-zinc-400 mt-0.5 sm:mt-1">
-                            {cuotaSeleccionada.cuotas}x {cuotaSeleccionada.formatted.precioCuota}
-                          </p>
-                        )}
                       </div>
                     </div>
 

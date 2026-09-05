@@ -3,7 +3,6 @@
 
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import React, { useCallback, useRef, useEffect } from 'react'
-import { useDebouncedCallback } from 'use-debounce'
 
 interface StickyBarProps {
   productsRef: React.RefObject<HTMLDivElement>
@@ -30,12 +29,7 @@ export default function StickyBar({
 }: StickyBarProps) {
   
   const searchInputRef = useRef<HTMLInputElement>(null)
-  
-  // ⚡ Performance: Debounce search
-  const debouncedSearch = useDebouncedCallback((value: string) => {
-    setSearchTerm(value)
-  }, 300)
-  
+
   // 🎯 Accesibilidad: Focus en búsqueda con Cmd+K / Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -52,17 +46,15 @@ export default function StickyBar({
   // 📊 Analytics: Track search
   const handleSearchChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
-    debouncedSearch(value)
-    
+    setSearchTerm(value)
+
     // 📊 Google Analytics
-    if (value.length > 2) {
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'search', {
-          search_term: value
-        })
-      }
+    if (value.length > 2 && typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'search', {
+        search_term: value
+      })
     }
-  }, [debouncedSearch])
+  }, [setSearchTerm])
   
   // 📊 Analytics: Track sort
   const handleSortChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -79,7 +71,7 @@ export default function StickyBar({
   return (
     <div 
       ref={productsRef}
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur-lg border-b border-gray-200/50 shadow-sm"
+      className="sticky top-0 z-40 bg-zinc-900/95 backdrop-blur-lg border-b border-zinc-800/50 shadow-sm"
       role="search"
       aria-label="Búsqueda y filtros de productos"
     >
@@ -110,7 +102,7 @@ export default function StickyBar({
               Buscar productos
             </label>
             <Search 
-              className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 md:w-5 h-4 md:h-5 text-gray-400 pointer-events-none" 
+              className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 w-4 md:w-5 h-4 md:h-5 text-zinc-500 pointer-events-none" 
               aria-hidden="true"
             />
             <input
@@ -123,16 +115,16 @@ export default function StickyBar({
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck="false"
-              defaultValue={searchTerm}
+              value={searchTerm}
               onChange={handleSearchChange}
               placeholder="Buscar colchones..."
               aria-label="Buscar productos"
               aria-describedby="search-results-count"
-              className="w-full pl-9 md:pl-12 pr-3 md:pr-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all text-sm md:text-base text-gray-900 placeholder:text-gray-400 font-medium"
+              className="w-full pl-9 md:pl-12 pr-3 md:pr-4 py-2.5 md:py-3 border-2 border-zinc-700 rounded-xl bg-zinc-800 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-sm md:text-base text-white placeholder:text-zinc-500 font-medium"
             />
             
             {/* Hint de keyboard shortcut */}
-            <kbd className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-gray-100 border border-gray-300 rounded text-xs text-gray-500 font-mono items-center gap-1">
+            <kbd className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 bg-zinc-800 border border-zinc-700 rounded text-xs text-zinc-500 font-mono items-center gap-1">
               <span className="text-[10px]">⌘</span>K
             </kbd>
           </div>
@@ -145,7 +137,7 @@ export default function StickyBar({
             id="sort-select"
             value={sortBy}
             onChange={handleSortChange}
-            className="hidden lg:block px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 text-sm text-gray-700 bg-white cursor-pointer font-medium hover:border-gray-300 transition-colors"
+            className="hidden lg:block px-4 py-3 border-2 border-zinc-800 rounded-xl focus:outline-none focus:border-indigo-500 text-sm text-zinc-200 bg-zinc-900 cursor-pointer font-medium hover:border-zinc-700 transition-colors"
             aria-label="Ordenar productos"
           >
             <option value="featured">Destacados</option>
@@ -160,12 +152,12 @@ export default function StickyBar({
         <div className="flex items-center justify-between mt-3 text-sm">
           <span 
             id="search-results-count"
-            className="text-gray-600"
+            className="text-zinc-400"
             role="status"
             aria-live="polite"
             aria-atomic="true"
           >
-            <span className="font-bold text-gray-900">{filteredProductsLength}</span>{' '}
+            <span className="font-bold text-white">{filteredProductsLength}</span>{' '}
             {filteredProductsLength === 1 ? 'producto encontrado' : 'productos encontrados'}
           </span>
           

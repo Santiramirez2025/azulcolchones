@@ -12,7 +12,7 @@ import { Brain, Sparkles, AlertTriangle } from 'lucide-react'
 // ============================================================================
 export const metadata: Metadata = {
   title: 'Simulador IA de Colchones | Encontrá tu Colchón Perfecto en 2 Min | Azul Colchones Villa María',
-  description: 'Test inteligente de sueño en 2 minutos. Nuestro algoritmo de IA analiza tu perfil (peso, postura, dolor) y te recomienda el colchón ideal. Envío gratis Villa María, Córdoba. 3 cuotas.',
+  description: 'Test inteligente de sueño en 2 minutos. Nuestro algoritmo de IA analiza tu perfil (peso, postura, dolor) y te recomienda el colchón ideal. Envío gratis Villa María, Córdoba. Hasta 12 cuotas.',
   keywords: [
     'simulador colchones IA',
     'test colchón perfecto',

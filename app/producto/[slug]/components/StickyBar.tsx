@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingCart, Check, Minus, Plus } from 'lucide-react'
+import { ShoppingCart, Check, Minus, Plus, MessageCircle } from 'lucide-react'
 import { formatARS } from '@/lib/utils/currency'
 import Image from 'next/image'
 
@@ -31,6 +31,20 @@ export default function StickyBar({
 }: StickyBarProps) {
   const [addedToCart, setAddedToCart] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
+  // Visibilidad basada en un flag de montaje (NO en `typeof window` durante el
+  // render): en server y primer render de cliente `mounted=false` → no se emite
+  // nada, idéntico en ambos lados. Así se evita el mismatch de hidratación
+  // (React #418) que rompía la ficha en mobile. La barra aparece tras montar.
+  const [mounted, setMounted] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+    const check = () => setIsMobile(window.innerWidth < 1024)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
 
   const handleAddWithFeedback = () => {
     handleAddToCart()
@@ -38,13 +52,15 @@ export default function StickyBar({
     setTimeout(() => setAddedToCart(false), 2000)
   }
 
+  // CTA de WhatsApp (flujo principal para ticket alto). Mensaje pre-cargado con
+  // el producto y el precio actual. Consistente con "Reservar por WhatsApp" de ProductInfo.
+  const waUrl = `https://wa.me/5493534096566?text=${encodeURIComponent(
+    `¡Hola! 👋 Quiero consultar por:\n🛏️ *${product.name}*\n💰 ${formatARS(currentPrice)}${quantity > 1 ? ` × ${quantity}` : ''}\n¿Me confirmás disponibilidad y entrega? (Villa María)`
+  )}`
+
   // ✅ MOBILE: Siempre visible (no depende de scroll)
   // ✅ DESKTOP: Solo visible cuando hace scroll (comportamiento original)
-  const shouldShow = typeof window !== 'undefined' 
-    ? window.innerWidth < 1024 // Mobile: siempre
-      ? true 
-      : show // Desktop: solo al hacer scroll
-    : false
+  const shouldShow = mounted && (isMobile || show)
 
   return (
     <>
@@ -148,49 +164,33 @@ export default function StickyBar({
                       </div>
                     </div>
 
-                    {/* CTA Button */}
-                    <motion.button
-                      whileTap={{ scale: isOutOfStock ? 1 : 0.95 }}
-                      onClick={handleAddWithFeedback}
-                      disabled={isOutOfStock || addedToCart}
-                      className="relative overflow-hidden flex-shrink-0 px-5 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-sm rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed min-w-[120px] min-h-[48px] flex items-center justify-center"
-                    >
-                      <AnimatePresence mode="wait">
-                        {addedToCart ? (
-                          <motion.div
-                            key="added"
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            exit={{ scale: 0 }}
-                            className="flex items-center gap-1.5"
-                          >
-                            <Check className="w-4 h-4" />
-                            <span>Listo</span>
-                          </motion.div>
-                        ) : (
-                          <motion.div
-                            key="add"
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            exit={{ scale: 0 }}
-                            className="flex items-center gap-1.5"
-                          >
-                            <ShoppingCart className="w-4 h-4" />
-                            <span>{isOutOfStock ? 'Agotado' : 'Comprar'}</span>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-
-                      {/* Shine effect */}
-                      {!isOutOfStock && !addedToCart && (
+                    {/* CTA: WhatsApp (principal, verde) + carrito (secundario) */}
+                    <div className="flex flex-shrink-0 items-center gap-2">
+                      <motion.button
+                        whileTap={{ scale: isOutOfStock ? 1 : 0.95 }}
+                        onClick={handleAddWithFeedback}
+                        disabled={isOutOfStock || addedToCart}
+                        aria-label="Agregar al carrito"
+                        className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-800 text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {addedToCart ? <Check className="h-5 w-5 text-emerald-400" /> : <ShoppingCart className="h-5 w-5" />}
+                      </motion.button>
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="relative flex min-h-[48px] items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        <span>{isOutOfStock ? 'Consultar' : 'Reservar'}</span>
                         <motion.div
                           initial={{ x: '-100%' }}
                           animate={{ x: '100%' }}
                           transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
                           className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
                         />
-                      )}
-                    </motion.button>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -263,47 +263,39 @@ export default function StickyBar({
                     </button>
                   </div>
 
-                  {/* CTA */}
+                  {/* CTA: WhatsApp (principal, verde) + carrito (secundario) */}
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative flex min-h-[56px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-7 py-4 text-base font-bold text-white shadow-lg"
+                  >
+                    <MessageCircle className="h-5 w-5" />
+                    <span>{isOutOfStock ? 'Consultar por WhatsApp' : 'Reservar por WhatsApp'}</span>
+                    <motion.div
+                      initial={{ x: '-100%' }}
+                      animate={{ x: '100%' }}
+                      transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                    />
+                  </a>
                   <motion.button
                     whileHover={{ scale: isOutOfStock ? 1 : 1.02 }}
                     whileTap={{ scale: isOutOfStock ? 1 : 0.98 }}
                     onClick={handleAddWithFeedback}
                     disabled={isOutOfStock || addedToCart}
-                    className="relative overflow-hidden px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-base rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed min-h-[56px] min-w-[180px]"
+                    className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800 px-6 py-4 text-base font-bold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <AnimatePresence mode="wait">
-                      {addedToCart ? (
-                        <motion.div
-                          key="added"
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          exit={{ scale: 0 }}
-                          className="flex items-center justify-center gap-2"
-                        >
-                          <Check className="w-5 h-5" />
-                          <span>Agregado</span>
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="add"
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          exit={{ scale: 0 }}
-                          className="flex items-center justify-center gap-2"
-                        >
-                          <ShoppingCart className="w-5 h-5" />
-                          <span>{isOutOfStock ? 'Agotado' : 'Comprar ahora'}</span>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {!isOutOfStock && !addedToCart && (
-                      <motion.div
-                        initial={{ x: '-100%' }}
-                        animate={{ x: '100%' }}
-                        transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      />
+                    {addedToCart ? (
+                      <>
+                        <Check className="h-5 w-5 text-emerald-400" />
+                        <span>Agregado</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart className="h-5 w-5" />
+                        <span>{isOutOfStock ? 'Agotado' : 'Comprar'}</span>
+                      </>
                     )}
                   </motion.button>
                 </div>

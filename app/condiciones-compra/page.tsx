@@ -101,7 +101,7 @@ const conditionsStructuredData = {
     {
       '@type': 'Thing',
       name: 'Métodos de Pago',
-      description: 'Hasta 3 cuotas'
+      description: 'Hasta 12 cuotas con tarjeta a través de Mercado Pago'
     }
   ],
   publisher: {

@@ -2,6 +2,7 @@
 import { prisma } from '@/lib/prisma'
 import { getPaymentClient } from './client'
 import { sendOrderConfirmationEmail } from './email'
+import { sendServerConversions } from '@/lib/analytics/server-conversions'
 import { logger } from '@/lib/logger'
 
 export type ConfirmResult = {
@@ -61,6 +62,11 @@ export async function confirmPaymentById(paymentId: string): Promise<ConfirmResu
     // Email best-effort: no bloquea ni falla la confirmación.
     void sendOrderConfirmationEmail(updated.id).catch((e) =>
       logger.error('Email de confirmación falló', { orderId: updated.id, error: String(e) }),
+    )
+    // Conversiones server-side (GA4 + Meta CAPI + TikTok). A prueba de ad-blockers.
+    // Corre una sola vez (el guard de idempotencia de arriba evita repetidos).
+    void sendServerConversions(updated.id).catch((e) =>
+      logger.error('Conversiones server-side fallaron', { orderId: updated.id, error: String(e) }),
     )
   }
 
