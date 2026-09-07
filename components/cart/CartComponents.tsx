@@ -185,20 +185,20 @@ export const ShippingProgress = memo(function ShippingProgress({
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-br from-blue-500/10 via-cyan-500/5 to-blue-500/10 border border-blue-500/20 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 mb-4 sm:mb-6"
+      className="bg-brand-soft border border-line rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 mb-4 sm:mb-6"
       role="region"
       aria-label="Progreso hacia envío gratis"
     >
       <div className="flex items-center justify-between mb-2 sm:mb-3">
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <div 
-            className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 bg-blue-500/20 border border-blue-500/30 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0"
+          <div
+            className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 bg-brand-soft border border-line rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0"
             aria-hidden="true"
           >
-            <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
+            <Truck className="w-4 h-4 sm:w-5 sm:h-5 text-brand" />
           </div>
           <div className="flex-1 min-w-0">
-            <span className="font-bold text-white text-xs sm:text-sm md:text-base block">
+            <span className="font-bold text-ink text-xs sm:text-sm md:text-base block">
               {isUnlocked ? (
                 '¡Envío gratis desbloqueado! 🎉'
               ) : (
@@ -206,7 +206,7 @@ export const ShippingProgress = memo(function ShippingProgress({
               )}
             </span>
             {!isUnlocked && (
-              <span className="text-[10px] sm:text-xs text-zinc-400">
+              <span className="text-[10px] sm:text-xs text-ink-muted">
                 Te faltan {formatARS(remaining)}
               </span>
             )}
@@ -215,7 +215,7 @@ export const ShippingProgress = memo(function ShippingProgress({
       </div>
       
       <div 
-        className="relative h-2 sm:h-2.5 bg-zinc-800 rounded-full overflow-hidden border border-white/10"
+        className="relative h-2 sm:h-2.5 bg-surface-softer rounded-full overflow-hidden border border-line"
         role="progressbar"
         aria-valuenow={Math.round(percentage)}
         aria-valuemin={0}
@@ -226,7 +226,7 @@ export const ShippingProgress = memo(function ShippingProgress({
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="absolute inset-y-0 left-0 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-400 rounded-full shadow-lg shadow-blue-500/50"
+          className="absolute inset-y-0 left-0 bg-brand rounded-full shadow-card"
         />
       </div>
       
@@ -251,36 +251,36 @@ export const TrustBadges = memo(function TrustBadges() {
       title: '5 Años',
       titleFull: '5 Años Garantía',
       description: 'Piero Argentina',
-      color: 'text-blue-400',
-      bg: 'from-blue-500/10 to-blue-600/5',
-      border: 'border-blue-500/20'
+      color: 'text-brand',
+      bg: 'bg-surface-soft',
+      border: 'border-line'
     },
     {
       icon: RotateCcw,
       title: '100 Noches',
       titleFull: '100 Noches de prueba',
       description: 'Prueba gratis',
-      color: 'text-emerald-400',
-      bg: 'from-emerald-500/10 to-emerald-600/5',
-      border: 'border-emerald-500/20'
+      color: 'text-wa',
+      bg: 'bg-surface-soft',
+      border: 'border-line'
     },
     {
       icon: CreditCard,
       title: 'Pago Seguro',
       titleFull: 'Pago 100% Seguro',
       description: 'SSL 256 bits',
-      color: 'text-cyan-400',
-      bg: 'from-cyan-500/10 to-cyan-600/5',
-      border: 'border-cyan-500/20'
+      color: 'text-brand',
+      bg: 'bg-surface-soft',
+      border: 'border-line'
     },
     {
       icon: Truck,
       title: 'Envío Gratis',
       titleFull: 'Envío Gratis',
       description: 'Villa María',
-      color: 'text-violet-400',
-      bg: 'from-violet-500/10 to-violet-600/5',
-      border: 'border-violet-500/20'
+      color: 'text-brand',
+      bg: 'bg-surface-soft',
+      border: 'border-line'
     }
   ], [])
   
@@ -323,12 +323,12 @@ export const TrustBadges = memo(function TrustBadges() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-blue-500/20 mb-4 sm:mb-6"
+        className="bg-surface rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-line shadow-card mb-4 sm:mb-6"
         role="region"
         aria-label="Beneficios de compra"
       >
-        <h4 className="text-xs sm:text-sm font-bold text-white mb-3 sm:mb-4 flex items-center gap-1.5 sm:gap-2">
-          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 flex-shrink-0" aria-hidden="true" />
+        <h4 className="text-xs sm:text-sm font-bold text-ink mb-3 sm:mb-4 flex items-center gap-1.5 sm:gap-2">
+          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand flex-shrink-0" aria-hidden="true" />
           Comprá con confianza
         </h4>
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
@@ -341,14 +341,14 @@ export const TrustBadges = memo(function TrustBadges() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.1 + index * 0.05 }}
                 whileHover={{ scale: 1.02, y: -2 }}
-                className={`bg-gradient-to-br ${badge.bg} rounded-lg sm:rounded-xl p-2.5 sm:p-3 border ${badge.border} transition-all duration-300`}
+                className={`${badge.bg} rounded-lg sm:rounded-xl p-2.5 sm:p-3 border ${badge.border} transition-all duration-300`}
               >
                 <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${badge.color} mb-1.5 sm:mb-2`} aria-hidden="true" />
-                <div className="text-[10px] sm:text-xs font-bold text-white leading-tight">
+                <div className="text-[10px] sm:text-xs font-bold text-ink leading-tight">
                   <span className="hidden sm:inline">{badge.titleFull}</span>
                   <span className="sm:hidden">{badge.title}</span>
                 </div>
-                <div className="text-[9px] sm:text-[10px] text-zinc-400 leading-tight">{badge.description}</div>
+                <div className="text-[9px] sm:text-[10px] text-ink-muted leading-tight">{badge.description}</div>
               </motion.div>
             )
           })}
@@ -532,15 +532,15 @@ export const Upsell = memo(function Upsell({ onAdd }: UpsellProps) {
   if (isLoading) {
     return (
       <div 
-        className="animate-pulse bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 rounded-lg sm:rounded-xl p-3 sm:p-4 border border-blue-500/20"
+        className="animate-pulse bg-surface-soft rounded-lg sm:rounded-xl p-3 sm:p-4 border border-line"
         role="status"
         aria-label="Cargando recomendaciones"
       >
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-zinc-700/50 rounded-lg flex-shrink-0" />
+          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-surface-softer rounded-lg flex-shrink-0" />
           <div className="flex-1 space-y-2">
-            <div className="h-3 sm:h-4 bg-zinc-700/50 rounded w-2/3" />
-            <div className="h-2.5 sm:h-3 bg-zinc-700/50 rounded w-1/2" />
+            <div className="h-3 sm:h-4 bg-surface-softer rounded w-2/3" />
+            <div className="h-2.5 sm:h-3 bg-surface-softer rounded w-1/2" />
           </div>
         </div>
       </div>
@@ -569,16 +569,16 @@ export const Upsell = memo(function Upsell({ onAdd }: UpsellProps) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.4 }}
-      className="relative bg-gradient-to-br from-blue-500/10 via-cyan-500/5 to-blue-500/10 border border-blue-500/30 rounded-xl sm:rounded-2xl p-3 sm:p-4 overflow-hidden"
+      className="relative bg-brand-soft border border-line rounded-xl sm:rounded-2xl p-3 sm:p-4 overflow-hidden"
     >
       {hasDiscount && (
-        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-[10px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-lg">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 bg-red-600 text-white text-[10px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-lg">
           -{discountPercent}%
         </div>
       )}
 
       <div className="flex items-center gap-3 sm:gap-4">
-        <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-zinc-800 rounded-lg sm:rounded-xl flex-shrink-0 overflow-hidden border border-blue-500/20">
+        <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-surface-softer rounded-lg sm:rounded-xl flex-shrink-0 overflow-hidden border border-line">
           <Image
             src={productImage}
             alt={topper.name}
@@ -597,7 +597,7 @@ export const Upsell = memo(function Upsell({ onAdd }: UpsellProps) {
         </div>
 
         <div className="flex-1 min-w-0">
-          <h4 className="font-black text-white text-xs sm:text-sm mb-0.5 sm:mb-1 flex items-center gap-1.5 sm:gap-2 leading-tight">
+          <h4 className="font-black text-ink text-xs sm:text-sm mb-0.5 sm:mb-1 flex items-center gap-1.5 sm:gap-2 leading-tight">
             <span className="line-clamp-1">{topper.name}</span>
             {topper.rating && topper.rating >= 4.5 && (
               <div className="flex items-center gap-0.5 flex-shrink-0" aria-label={`${topper.rating} estrellas`}>
@@ -609,11 +609,11 @@ export const Upsell = memo(function Upsell({ onAdd }: UpsellProps) {
           
           <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
             {hasDiscount && (
-              <span className="text-zinc-500 line-through text-[10px] sm:text-xs">
+              <span className="text-ink-subtle line-through text-[10px] sm:text-xs">
                 {formatARS(selectedVariant.originalPrice!)}
               </span>
             )}
-            <span className="text-blue-400 font-black text-sm sm:text-base">
+            <span className="text-brand font-black text-sm sm:text-base">
               {formatARS(selectedVariant.price)}
             </span>
           </div>
@@ -624,10 +624,10 @@ export const Upsell = memo(function Upsell({ onAdd }: UpsellProps) {
           whileTap={{ scale: 0.95 }}
           onClick={handleAddToCart}
           disabled={addedToCart || isInCart}
-          className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm transition-all shadow-lg flex items-center gap-1.5 sm:gap-2 flex-shrink-0 ${
+          className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm transition-all shadow-card flex items-center gap-1.5 sm:gap-2 flex-shrink-0 ${
             addedToCart || isInCart
-              ? 'bg-emerald-500 text-white'
-              : 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
+              ? 'bg-wa text-white'
+              : 'bg-brand hover:bg-brand-strong text-white'
           }`}
           aria-label={addedToCart || isInCart ? 'Añadido' : 'Añadir'}
         >
@@ -673,8 +673,8 @@ export const CheckoutSteps = memo(function CheckoutSteps({ currentStep }: Checko
                   transition={{ delay: index * 0.1 }}
                   className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm mb-1.5 sm:mb-2 ${
                     step.number <= currentStep
-                      ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg'
-                      : 'bg-zinc-800 border border-zinc-700 text-zinc-500'
+                      ? 'bg-brand text-white shadow-card'
+                      : 'bg-surface-softer border border-line text-ink-subtle'
                   }`}
                   aria-current={isActive ? 'step' : undefined}
                 >
@@ -685,7 +685,7 @@ export const CheckoutSteps = memo(function CheckoutSteps({ currentStep }: Checko
                   )}
                 </motion.div>
                 <span className={`text-[10px] sm:text-xs font-medium ${
-                  step.number <= currentStep ? 'text-white' : 'text-zinc-500'
+                  step.number <= currentStep ? 'text-ink' : 'text-ink-subtle'
                 }`}>
                   <span className="hidden xs:inline">{step.label}</span>
                   <span className="xs:hidden">{step.labelShort}</span>
@@ -694,12 +694,12 @@ export const CheckoutSteps = memo(function CheckoutSteps({ currentStep }: Checko
               
               {index < steps.length - 1 && (
                 <div className="flex-1 h-0.5 mx-1 sm:mx-2 relative">
-                  <div className="absolute inset-0 bg-zinc-800" />
+                  <div className="absolute inset-0 bg-surface-softer" />
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: step.number < currentStep ? 1 : 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 origin-left"
+                    className="absolute inset-0 bg-brand origin-left"
                   />
                 </div>
               )}
@@ -720,22 +720,22 @@ export const EmptyCart = memo(function EmptyCart() {
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-12 text-center shadow-2xl border border-blue-500/20"
+      className="bg-surface rounded-2xl sm:rounded-3xl p-8 sm:p-10 md:p-12 text-center shadow-card border border-line"
     >
-      <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full flex items-center justify-center border border-blue-500/30">
+      <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 bg-brand-soft rounded-full flex items-center justify-center border border-line">
         <span className="text-4xl sm:text-5xl">🛒</span>
       </div>
-      <h3 className="text-xl sm:text-2xl font-black text-white mb-2 sm:mb-3">
+      <h3 className="text-xl sm:text-2xl font-black text-ink mb-2 sm:mb-3">
         Tu carrito está vacío
       </h3>
-      <p className="text-sm sm:text-base text-zinc-400 mb-6 sm:mb-8 max-w-md mx-auto">
+      <p className="text-sm sm:text-base text-ink-muted mb-6 sm:mb-8 max-w-md mx-auto">
         Explorá nuestro catálogo y encontrá tu colchón perfecto
       </p>
       <Link href="/catalogo">
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl font-bold inline-flex items-center gap-2 shadow-2xl text-sm sm:text-base"
+          className="px-6 sm:px-8 py-3 sm:py-4 bg-brand hover:bg-brand-strong text-white rounded-xl font-bold inline-flex items-center gap-2 shadow-card text-sm sm:text-base"
         >
           <span>Explorar productos</span>
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -807,8 +807,8 @@ export const PaymentMethods = memo(function PaymentMethods({
             whileTap={{ scale: 0.99 }}
             className={`w-full p-3 sm:p-4 rounded-lg sm:rounded-xl border-2 transition-all text-left ${
               isSelected
-                ? 'border-blue-500 bg-blue-500/20'
-                : 'border-zinc-800 hover:border-blue-500/50 bg-zinc-900/50'
+                ? 'border-brand bg-brand-soft'
+                : 'border-line hover:border-brand bg-surface-soft'
             }`}
             role="radio"
             aria-checked={isSelected}
@@ -817,15 +817,15 @@ export const PaymentMethods = memo(function PaymentMethods({
               <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
                 <span className="text-xl sm:text-2xl flex-shrink-0">{method.icon}</span>
                 <div className="flex-1 min-w-0">
-                  <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <div className="font-bold text-ink text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 flex-wrap">
                     <span className="truncate">{method.name}</span>
                     {method.recommended && (
-                      <span className="text-[8px] sm:text-[9px] px-1 sm:px-1.5 py-0.5 bg-blue-500/20 text-blue-400 rounded flex-shrink-0">
+                      <span className="text-[8px] sm:text-[9px] px-1 sm:px-1.5 py-0.5 bg-brand-soft text-brand rounded flex-shrink-0">
                         TOP
                       </span>
                     )}
                   </div>
-                  <div className="text-[10px] sm:text-xs text-zinc-400 truncate">{method.description}</div>
+                  <div className="text-[10px] sm:text-xs text-ink-muted truncate">{method.description}</div>
                 </div>
               </div>
               
@@ -833,7 +833,7 @@ export const PaymentMethods = memo(function PaymentMethods({
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-500 flex items-center justify-center flex-shrink-0 ml-2"
+                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand flex items-center justify-center flex-shrink-0 ml-2"
                 >
                   <Check className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                 </motion.div>

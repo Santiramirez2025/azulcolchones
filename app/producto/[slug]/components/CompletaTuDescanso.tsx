@@ -16,19 +16,19 @@ export interface OfficialSommier {
 export default function CompletaTuDescanso({ sommier }: { sommier: OfficialSommier }) {
   return (
     <section className="max-w-screen-2xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 pb-12 sm:pb-16 relative z-10">
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6">
+      <div className="rounded-2xl border border-line bg-surface p-4 sm:p-6">
         <div className="mb-4">
-          <h2 className="text-lg sm:text-xl font-black text-white">Completá tu descanso</h2>
-          <p className="text-sm text-zinc-400">
+          <h2 className="text-lg sm:text-xl font-black text-ink">Completá tu descanso</h2>
+          <p className="text-sm text-ink-muted">
             Sommier oficial recomendado por Piero para este colchón.
           </p>
         </div>
 
         <Link
           href={`/producto/${sommier.slug}`}
-          className="group flex items-center gap-4 rounded-xl border border-zinc-800 bg-zinc-950/40 p-3 sm:p-4 transition-colors hover:border-blue-500/40 hover:bg-zinc-900"
+          className="group flex items-center gap-4 rounded-xl border border-line bg-white p-3 sm:p-4 transition-colors hover:border-brand/40 hover:bg-surface-soft"
         >
-          <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-lg bg-zinc-800">
+          <div className="relative h-20 w-20 sm:h-24 sm:w-24 flex-shrink-0 overflow-hidden rounded-lg bg-surface-softer">
             {sommier.image ? (
               <Image
                 src={sommier.image}
@@ -43,16 +43,16 @@ export default function CompletaTuDescanso({ sommier }: { sommier: OfficialSommi
           </div>
 
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-bold text-white">{sommier.name}</h3>
-            <p className="mt-0.5 text-sm text-zinc-400">
-              Desde <span className="font-semibold text-white">{formatARS(sommier.price)}</span>
+            <h3 className="truncate font-bold text-ink">{sommier.name}</h3>
+            <p className="mt-0.5 text-sm text-ink-muted">
+              Desde <span className="font-semibold text-ink">{formatARS(sommier.price)}</span>
             </p>
             {sommier.bajoPedido && (
               <p className="mt-0.5 text-xs text-amber-400">Bajo pedido · consultá stock</p>
             )}
           </div>
 
-          <span className="flex-shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-blue-500">
+          <span className="flex-shrink-0 rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-brand-strong">
             Ver sommier →
           </span>
         </Link>

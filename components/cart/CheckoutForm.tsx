@@ -98,9 +98,9 @@ export default function CheckoutForm({ step, total, onBack, onNext }: CheckoutFo
   }, [step, total, trackStep])
 
   return (
-    <div className="min-h-screen pt-20 sm:pt-24 pb-12 sm:pb-16 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 overflow-x-hidden">
-      <div className="hidden md:block fixed inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-transparent pointer-events-none" />
-      <div className="hidden md:block fixed inset-0 bg-[linear-gradient(rgba(59,130,246,.02)_1.5px,transparent_1.5px),linear-gradient(90deg,rgba(59,130,246,.02)_1.5px,transparent_1.5px)] bg-[size:64px_64px] pointer-events-none" />
+    <div className="min-h-screen pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white overflow-x-hidden">
+      <div className="hidden" />
+      <div className="hidden" />
       
       <div className="container mx-auto px-3 sm:px-4 md:px-6 relative z-10">
         <CheckoutSteps currentStep={step} />
@@ -112,17 +112,17 @@ export default function CheckoutForm({ step, total, onBack, onNext }: CheckoutFo
         >
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 sm:gap-2 text-zinc-400 hover:text-white mb-3 sm:mb-4 transition-colors"
+            className="inline-flex items-center gap-1.5 sm:gap-2 text-ink-muted hover:text-ink mb-3 sm:mb-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             <span className="text-sm sm:text-base font-semibold">Volver</span>
           </button>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white mb-2 sm:mb-3">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-ink mb-2 sm:mb-3">
             {step === 2 && 'Tus datos'}
             {step === 3 && 'Confirmar pedido'}
           </h1>
-          <p className="text-sm sm:text-base md:text-lg text-zinc-400">
+          <p className="text-sm sm:text-base md:text-lg text-ink-muted">
             {step === 2 && 'Completá tus datos de contacto'}
             {step === 3 && 'Revisá y confirmá tu pedido'}
           </p>
@@ -181,129 +181,129 @@ function ShippingForm({ onNext }: { onNext: () => void }) {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       onSubmit={handleSubmit}
-      className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl border border-blue-500/20"
+      className="bg-surface rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 shadow-card border border-line"
       noValidate
     >
       <div className="mb-6 sm:mb-8">
-        <h3 className="text-lg sm:text-xl font-black text-white mb-3 sm:mb-4 flex items-center gap-2">
-          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 flex items-center justify-center text-sm font-bold">1</span>
+        <h3 className="text-lg sm:text-xl font-black text-ink mb-3 sm:mb-4 flex items-center gap-2">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-soft border border-line text-brand flex items-center justify-center text-sm font-bold">1</span>
           <span>Contacto</span>
         </h3>
 
         <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
           <div>
-            <label htmlFor="firstName" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">Nombre *</label>
+            <label htmlFor="firstName" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">Nombre *</label>
             <input
               id="firstName"
               type="text"
               value={formData.firstName}
               onChange={(e) => handleChange('firstName', e.target.value)}
               onBlur={() => handleBlur('firstName')}
-              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-white ${
-                touched.firstName && errors.firstName ? 'border-red-500' : 'border-zinc-700 focus:border-blue-500'
+              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-ink placeholder:text-ink-subtle ${
+                touched.firstName && errors.firstName ? 'border-red-500' : 'border-line focus:border-brand'
               }`}
               placeholder="Juan"
             />
-            {touched.firstName && errors.firstName && <p className="text-xs text-red-400 mt-1">{errors.firstName}</p>}
+            {touched.firstName && errors.firstName && <p className="text-xs text-red-600 mt-1">{errors.firstName}</p>}
           </div>
 
           <div>
-            <label htmlFor="lastName" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">Apellido *</label>
+            <label htmlFor="lastName" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">Apellido *</label>
             <input
               id="lastName"
               type="text"
               value={formData.lastName}
               onChange={(e) => handleChange('lastName', e.target.value)}
               onBlur={() => handleBlur('lastName')}
-              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-white ${
-                touched.lastName && errors.lastName ? 'border-red-500' : 'border-zinc-700 focus:border-blue-500'
+              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-ink placeholder:text-ink-subtle ${
+                touched.lastName && errors.lastName ? 'border-red-500' : 'border-line focus:border-brand'
               }`}
               placeholder="Pérez"
             />
-            {touched.lastName && errors.lastName && <p className="text-xs text-red-400 mt-1">{errors.lastName}</p>}
+            {touched.lastName && errors.lastName && <p className="text-xs text-red-600 mt-1">{errors.lastName}</p>}
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">Email *</label>
+            <label htmlFor="email" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">Email *</label>
             <input
               id="email"
               type="email"
               value={formData.email}
               onChange={(e) => handleChange('email', e.target.value)}
               onBlur={() => handleBlur('email')}
-              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-white ${
-                touched.email && errors.email ? 'border-red-500' : 'border-zinc-700 focus:border-blue-500'
+              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-ink placeholder:text-ink-subtle ${
+                touched.email && errors.email ? 'border-red-500' : 'border-line focus:border-brand'
               }`}
               placeholder="juan@ejemplo.com"
             />
-            {touched.email && errors.email && <p className="text-xs text-red-400 mt-1">{errors.email}</p>}
+            {touched.email && errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">WhatsApp *</label>
+            <label htmlFor="phone" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">WhatsApp *</label>
             <input
               id="phone"
               type="tel"
               value={formData.phone}
               onChange={(e) => handleChange('phone', e.target.value)}
               onBlur={() => handleBlur('phone')}
-              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-white ${
-                touched.phone && errors.phone ? 'border-red-500' : 'border-zinc-700 focus:border-blue-500'
+              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-ink placeholder:text-ink-subtle ${
+                touched.phone && errors.phone ? 'border-red-500' : 'border-line focus:border-brand'
               }`}
               placeholder="353 123 4567"
             />
-            {touched.phone && errors.phone && <p className="text-xs text-red-400 mt-1">{errors.phone}</p>}
+            {touched.phone && errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
           </div>
         </div>
       </div>
 
       <div className="mb-6 sm:mb-8">
-        <h3 className="text-lg sm:text-xl font-black text-white mb-3 sm:mb-4 flex items-center gap-2">
-          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400 flex items-center justify-center text-sm font-bold">2</span>
+        <h3 className="text-lg sm:text-xl font-black text-ink mb-3 sm:mb-4 flex items-center gap-2">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-soft border border-line text-brand flex items-center justify-center text-sm font-bold">2</span>
           <span>Dirección</span>
         </h3>
 
         <div className="space-y-3 sm:space-y-4">
           <div>
-            <label htmlFor="address" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">Dirección *</label>
+            <label htmlFor="address" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">Dirección *</label>
             <input
               id="address"
               type="text"
               value={formData.address}
               onChange={(e) => handleChange('address', e.target.value)}
               onBlur={() => handleBlur('address')}
-              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-white ${
-                touched.address && errors.address ? 'border-red-500' : 'border-zinc-700 focus:border-blue-500'
+              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-ink placeholder:text-ink-subtle ${
+                touched.address && errors.address ? 'border-red-500' : 'border-line focus:border-brand'
               }`}
               placeholder="Av. Libertador 1234"
             />
-            {touched.address && errors.address && <p className="text-xs text-red-400 mt-1">{errors.address}</p>}
+            {touched.address && errors.address && <p className="text-xs text-red-600 mt-1">{errors.address}</p>}
           </div>
 
           <div>
-            <label htmlFor="city" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">Ciudad *</label>
+            <label htmlFor="city" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">Ciudad *</label>
             <input
               id="city"
               type="text"
               value={formData.city}
               onChange={(e) => handleChange('city', e.target.value)}
               onBlur={() => handleBlur('city')}
-              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-white ${
-                touched.city && errors.city ? 'border-red-500' : 'border-zinc-700 focus:border-blue-500'
+              className={`w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 rounded-lg sm:rounded-xl focus:outline-none transition-colors text-ink placeholder:text-ink-subtle ${
+                touched.city && errors.city ? 'border-red-500' : 'border-line focus:border-brand'
               }`}
               placeholder="Villa María"
             />
-            {touched.city && errors.city && <p className="text-xs text-red-400 mt-1">{errors.city}</p>}
+            {touched.city && errors.city && <p className="text-xs text-red-600 mt-1">{errors.city}</p>}
           </div>
 
           <div>
-            <label htmlFor="notes" className="block text-xs sm:text-sm font-semibold text-white mb-1.5 sm:mb-2">Notas (opcional)</label>
+            <label htmlFor="notes" className="block text-xs sm:text-sm font-semibold text-ink mb-1.5 sm:mb-2">Notas (opcional)</label>
             <textarea
               id="notes"
               value={formData.notes}
               onChange={(e) => handleChange('notes', e.target.value)}
               rows={2}
-              className="w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-zinc-800 border-2 border-zinc-700 rounded-lg sm:rounded-xl focus:outline-none focus:border-blue-500 transition-colors resize-none text-white placeholder-zinc-500"
+              className="w-full px-3 py-2.5 sm:px-4 sm:py-3 bg-white border-2 border-line rounded-lg sm:rounded-xl focus:outline-none focus:border-brand transition-colors resize-none text-ink placeholder:text-ink-subtle"
               placeholder="Piso, depto, referencias..."
             />
           </div>
@@ -314,7 +314,7 @@ function ShippingForm({ onNext }: { onNext: () => void }) {
         type="submit"
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
-        className="w-full py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white rounded-xl font-bold text-base sm:text-lg shadow-2xl shadow-blue-500/30 transition-all"
+        className="w-full py-4 sm:py-5 bg-brand hover:bg-brand-strong text-white rounded-xl font-bold text-base sm:text-lg shadow-card transition-all"
       >
         Continuar
       </motion.button>
@@ -435,25 +435,25 @@ function ReservaForm({ total }: { total: number }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl border border-emerald-500/20"
+      className="bg-surface rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 shadow-card border border-line"
     >
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         {/* Header */}
-        <div className="text-center pb-4 sm:pb-6 border-b border-zinc-800">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 bg-[#3483FA] rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+        <div className="text-center pb-4 sm:pb-6 border-b border-line">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 bg-[#3483FA] rounded-2xl flex items-center justify-center shadow-card">
             <CreditCard className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-white mb-1 sm:mb-2">Pagar con Mercado Pago</h3>
-          <p className="text-sm sm:text-base text-zinc-400">Vas a ser redirigido a Mercado Pago para pagar de forma segura</p>
+          <h3 className="text-xl sm:text-2xl font-black text-ink mb-1 sm:mb-2">Pagar con Mercado Pago</h3>
+          <p className="text-sm sm:text-base text-ink-muted">Vas a ser redirigido a Mercado Pago para pagar de forma segura</p>
         </div>
 
         {/* Cómo funciona */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 rounded-lg sm:rounded-xl">
-          <p className="text-xs sm:text-sm text-emerald-300 font-semibold mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+        <div className="p-4 sm:p-6 bg-wa-soft border border-line rounded-lg sm:rounded-xl">
+          <p className="text-xs sm:text-sm text-wa-strong font-semibold mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
             <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             ¿Cómo funciona?
           </p>
-          <ol className="text-xs sm:text-sm text-zinc-300 space-y-1.5 sm:space-y-2 list-decimal list-inside leading-tight">
+          <ol className="text-xs sm:text-sm text-ink-muted space-y-1.5 sm:space-y-2 list-decimal list-inside leading-tight">
             <li>Confirmás tu pedido</li>
             <li>Te llevamos a Mercado Pago</li>
             <li>Pagás con tarjeta, débito o efectivo</li>
@@ -465,20 +465,20 @@ function ReservaForm({ total }: { total: number }) {
         <MercadoPagoTrust />
 
         {/* Total */}
-        <div className="p-4 sm:p-6 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 rounded-lg sm:rounded-xl">
+        <div className="p-4 sm:p-6 bg-wa-soft border border-line rounded-lg sm:rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-sm sm:text-base font-semibold text-emerald-400">Total a pagar:</span>
-            <span className="text-2xl sm:text-3xl font-black text-emerald-400">{formatARS(total)}</span>
+            <span className="text-sm sm:text-base font-semibold text-wa-strong">Total a pagar:</span>
+            <span className="text-2xl sm:text-3xl font-black text-wa-strong">{formatARS(total)}</span>
           </div>
         </div>
 
         {/* Terms */}
-        <div className="p-3 sm:p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-lg sm:rounded-xl">
-          <p className="text-xs sm:text-sm text-zinc-400 leading-tight flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+        <div className="p-3 sm:p-4 bg-wa-soft border border-line rounded-lg sm:rounded-xl">
+          <p className="text-xs sm:text-sm text-ink-muted leading-tight flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-wa flex-shrink-0" />
             <span>
               Al confirmar aceptás nuestros{' '}
-              <Link href="/terminos" className="text-emerald-400 hover:underline font-semibold">
+              <Link href="/terminos" className="text-wa-strong hover:underline font-semibold">
                 términos y condiciones
               </Link>
             </span>
@@ -492,7 +492,7 @@ function ReservaForm({ total }: { total: number }) {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="p-3 sm:p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-lg sm:rounded-xl text-xs sm:text-sm flex items-start gap-2 sm:gap-3"
+              className="p-3 sm:p-4 bg-red-50 border border-line text-red-600 rounded-lg sm:rounded-xl text-xs sm:text-sm flex items-start gap-2 sm:gap-3"
             >
               <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 mt-0.5" />
               <p>{errorMessage}</p>
@@ -506,7 +506,7 @@ function ReservaForm({ total }: { total: number }) {
           disabled={isProcessing}
           whileHover={{ scale: isProcessing ? 1 : 1.01 }}
           whileTap={{ scale: isProcessing ? 1 : 0.99 }}
-          className="w-full py-4 sm:py-5 bg-[#3483FA] hover:bg-[#2968c8] text-white rounded-xl font-bold text-base sm:text-lg shadow-2xl shadow-blue-500/30 transition-all disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2 sm:gap-3"
+          className="w-full py-4 sm:py-5 bg-[#3483FA] hover:bg-[#2968c8] text-white rounded-xl font-bold text-base sm:text-lg shadow-card transition-all disabled:opacity-75 disabled:cursor-wait flex items-center justify-center gap-2 sm:gap-3"
         >
           {isProcessing ? (
             <>
@@ -530,8 +530,8 @@ function ReservaForm({ total }: { total: number }) {
               exit={{ opacity: 0, height: 0 }}
               className="space-y-3"
             >
-              <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-xl">
-                <p className="text-sm text-blue-400 mb-3 flex items-start gap-2">
+              <div className="p-4 bg-brand-soft border border-line rounded-xl">
+                <p className="text-sm text-brand mb-3 flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
                   <span>Si WhatsApp no se abrió automáticamente:</span>
                 </p>
@@ -542,7 +542,7 @@ function ReservaForm({ total }: { total: number }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => console.log('🔗 [CLICK] Link manual de WhatsApp clickeado')}
-                    className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3 px-4 bg-wa hover:bg-wa-strong text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Abrir WhatsApp manualmente</span>
@@ -551,7 +551,7 @@ function ReservaForm({ total }: { total: number }) {
                   <button
                     type="button"
                     onClick={copyToClipboard}
-                    className="w-full py-3 px-4 bg-zinc-700 hover:bg-zinc-600 text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-3 px-4 bg-surface-soft hover:bg-surface-softer text-ink rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-all"
                   >
                     📋 Copiar link de WhatsApp
                   </button>
@@ -561,7 +561,7 @@ function ReservaForm({ total }: { total: number }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => console.log('📞 [CLICK] Contacto directo clickeado')}
-                    className="w-full py-3 px-4 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-zinc-700"
+                    className="w-full py-3 px-4 bg-surface-soft hover:bg-surface-softer text-ink-muted rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-all border border-line"
                   >
                     💬 Contactar directamente (+54 9 3534 09-6566
                   </a>
@@ -589,47 +589,47 @@ function OrderSummary({ total }: { total: number }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sticky top-20 sm:top-24 bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-2xl border border-blue-500/20"
+      className="sticky top-20 sm:top-24 bg-surface rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-card border border-line"
     >
-      <h3 className="text-lg sm:text-xl font-black text-white mb-4 sm:mb-6">Resumen</h3>
+      <h3 className="text-lg sm:text-xl font-black text-ink mb-4 sm:mb-6">Resumen</h3>
 
-      <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-blue-500/20">
+      <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-line">
         {items.map((item) => (
           <div key={item.id} className="flex gap-2 sm:gap-3">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-zinc-800 rounded-lg overflow-hidden">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-surface-softer rounded-lg overflow-hidden">
               {item.image && <img src={item.image} alt={item.name} className="w-full h-full object-cover" />}
             </div>
             <div className="flex-1 min-w-0">
-              <h4 className="font-semibold text-xs sm:text-sm text-white truncate">{item.name}</h4>
-              <p className="text-[10px] sm:text-xs text-zinc-400">x{item.quantity} • {item.size}</p>
-              <p className="text-xs sm:text-sm font-bold text-white mt-0.5">{formatARS(item.price * item.quantity)}</p>
+              <h4 className="font-semibold text-xs sm:text-sm text-ink truncate">{item.name}</h4>
+              <p className="text-[10px] sm:text-xs text-ink-muted">x{item.quantity} • {item.size}</p>
+              <p className="text-xs sm:text-sm font-bold text-ink mt-0.5">{formatARS(item.price * item.quantity)}</p>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-blue-500/20">
-        <div className="flex justify-between text-zinc-400 text-xs sm:text-sm">
+      <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-line">
+        <div className="flex justify-between text-ink-muted text-xs sm:text-sm">
           <span>Subtotal</span>
-          <span className="font-semibold text-white">{formatARS(getSubtotal())}</span>
+          <span className="font-semibold text-ink">{formatARS(getSubtotal())}</span>
         </div>
 
         {getDiscount() > 0 && (
-          <div className="flex justify-between text-emerald-400 text-xs sm:text-sm">
+          <div className="flex justify-between text-wa text-xs sm:text-sm">
             <span>Descuento</span>
             <span className="font-semibold">-{formatARS(getDiscount())}</span>
           </div>
         )}
 
-        <div className="flex justify-between text-zinc-400 text-xs sm:text-sm">
+        <div className="flex justify-between text-ink-muted text-xs sm:text-sm">
           <span>Envío</span>
-          <span className="font-semibold">{getShipping() === 0 ? <span className="text-emerald-400">GRATIS</span> : formatARS(getShipping())}</span>
+          <span className="font-semibold">{getShipping() === 0 ? <span className="text-wa">GRATIS</span> : formatARS(getShipping())}</span>
         </div>
       </div>
 
       <div className="flex justify-between items-center mb-4 sm:mb-6">
-        <span className="text-base sm:text-lg font-bold text-white">Total</span>
-        <span className="text-xl sm:text-2xl font-black bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+        <span className="text-base sm:text-lg font-bold text-ink">Total</span>
+        <span className="text-xl sm:text-2xl font-black text-ink">
           {formatARS(total)}
         </span>
       </div>

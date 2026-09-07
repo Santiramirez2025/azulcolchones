@@ -3,20 +3,20 @@
 
 import { memo } from 'react'
 import Link from 'next/link'
-import { 
-  Heart, Shield, Truck, Users, Award, Target, 
-  CheckCircle, Star, MapPin, Calendar, Home 
+import {
+  Heart, Shield, Truck, Users, Award, Target,
+  CheckCircle, Star, MapPin, Calendar, Home
 } from 'lucide-react'
 
 // ============================================================================
 // MEMOIZED ICON WRAPPER - Prevents re-renders
 // ============================================================================
-const IconWrapper = memo(({ 
-  Icon, 
-  className = "w-5 h-5" 
-}: { 
-  Icon: any; 
-  className?: string 
+const IconWrapper = memo(({
+  Icon,
+  className = "w-5 h-5"
+}: {
+  Icon: any;
+  className?: string
 }) => <Icon className={className} aria-hidden="true" />)
 IconWrapper.displayName = 'IconWrapper'
 
@@ -25,14 +25,14 @@ IconWrapper.displayName = 'IconWrapper'
 // ============================================================================
 const HeroSection = memo(() => (
   <header className="text-center mb-20">
-    <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-2xl mb-6 border border-violet-500/30">
-      <Heart className="w-10 h-10 text-violet-400" aria-hidden="true" />
+    <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-soft rounded-2xl mb-6 border border-line">
+      <Heart className="w-10 h-10 text-brand" aria-hidden="true" />
     </div>
-    <h1 className="text-4xl md:text-6xl font-black text-white mb-6 bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+    <h1 className="text-4xl md:text-6xl font-black text-ink mb-6">
       Sobre Nosotros
     </h1>
-    <p className="text-zinc-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-      Somos un comercio familiar de Villa María con más de <span className="text-white font-bold">35 años de trayectoria</span> en la venta de colchones. 
+    <p className="text-ink-muted text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+      Somos un comercio familiar de Villa María con más de <span className="text-ink font-bold">35 años de trayectoria</span> en la venta de colchones.
       Tres generaciones dedicadas a brindarte el mejor descanso.
     </p>
   </header>
@@ -43,27 +43,27 @@ HeroSection.displayName = 'HeroSection'
 // HISTORIA SECTION - Memoized
 // ============================================================================
 const HistoriaSection = memo(() => (
-  <article className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-3xl p-8 md:p-12 mb-16">
+  <article className="bg-surface border border-line rounded-3xl p-8 md:p-12 mb-16 shadow-card">
     <div className="flex items-start gap-6">
-      <div className="w-16 h-16 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-violet-500/30">
-        <Target className="w-8 h-8 text-violet-400" aria-hidden="true" />
+      <div className="w-16 h-16 bg-brand-soft rounded-2xl flex items-center justify-center flex-shrink-0 border border-line">
+        <Target className="w-8 h-8 text-brand" aria-hidden="true" />
       </div>
       <div>
-        <h2 className="text-3xl font-bold text-white mb-4">Nuestra historia</h2>
-        <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-          Desde 1989, Azul Colchones es sinónimo de confianza y calidad en Villa María. 
-          Comenzamos como un pequeño negocio familiar con el sueño de ayudar a las personas 
+        <h2 className="text-3xl font-bold text-ink mb-4">Nuestra historia</h2>
+        <p className="text-ink-muted text-lg leading-relaxed mb-4">
+          Desde 1989, Azul Colchones es sinónimo de confianza y calidad en Villa María.
+          Comenzamos como un pequeño negocio familiar con el sueño de ayudar a las personas
           a descansar mejor, y hoy somos referentes en la región.
         </p>
-        <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-          Lo que empezó como un emprendimiento familiar se convirtió en una tradición que 
-          pasa de generación en generación. Nuestro compromiso sigue siendo el mismo: 
-          ofrecerte colchones de primera calidad con el respaldo de nuestra experiencia y 
+        <p className="text-ink-muted text-lg leading-relaxed mb-4">
+          Lo que empezó como un emprendimiento familiar se convirtió en una tradición que
+          pasa de generación en generación. Nuestro compromiso sigue siendo el mismo:
+          ofrecerte colchones de primera calidad con el respaldo de nuestra experiencia y
           el calor de un negocio familiar.
         </p>
-        <p className="text-zinc-300 text-lg leading-relaxed">
-          Hoy, con más de tres décadas en el mercado, seguimos creciendo sin perder nuestra esencia: 
-          la atención personalizada, el asesoramiento honesto y el compromiso con cada cliente 
+        <p className="text-ink-muted text-lg leading-relaxed">
+          Hoy, con más de tres décadas en el mercado, seguimos creciendo sin perder nuestra esencia:
+          la atención personalizada, el asesoramiento honesto y el compromiso con cada cliente
           que nos elige.
         </p>
       </div>
@@ -86,14 +86,14 @@ const StatsSection = memo(() => {
   return (
     <section className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16" aria-label="Estadísticas">
       {stats.map((stat, index) => (
-        <article 
+        <article
           key={index}
-          className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl p-6 text-center hover:border-violet-500/30 transition-all hover:scale-105 will-change-transform"
+          className="bg-surface border border-line rounded-2xl p-6 text-center hover:border-line-strong transition-all hover:scale-105 will-change-transform shadow-card"
         >
-          <div className="text-3xl md:text-4xl font-black text-transparent bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text mb-2">
+          <div className="text-3xl md:text-4xl font-black text-brand mb-2">
             {stat.number}
           </div>
-          <div className="text-zinc-400 text-sm font-semibold">
+          <div className="text-ink-muted text-sm font-semibold">
             {stat.label}
           </div>
         </article>
@@ -107,28 +107,28 @@ StatsSection.displayName = 'StatsSection'
 // SHOWROOM LOCATION - Memoized
 // ============================================================================
 const ShowroomSection = memo(() => (
-  <section 
-    className="bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 border border-violet-500/30 rounded-3xl p-8 md:p-12 mb-16"
+  <section
+    className="bg-brand-soft border border-line rounded-3xl p-8 md:p-12 mb-16"
     aria-labelledby="showroom-heading"
   >
     <div className="flex flex-col md:flex-row items-center gap-8">
-      <div className="w-20 h-20 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-violet-500/30">
-        <MapPin className="w-10 h-10 text-violet-400" aria-hidden="true" />
+      <div className="w-20 h-20 bg-surface rounded-2xl flex items-center justify-center flex-shrink-0 border border-line">
+        <MapPin className="w-10 h-10 text-brand" aria-hidden="true" />
       </div>
       <div className="flex-1 text-center md:text-left">
-        <h2 id="showroom-heading" className="text-3xl font-bold text-white mb-3">
+        <h2 id="showroom-heading" className="text-3xl font-bold text-ink mb-3">
           Visitá nuestro showroom
         </h2>
-        <p className="text-zinc-300 text-lg mb-4">
+        <p className="text-ink-muted text-lg mb-4">
           Te esperamos en nuestro local para que puedas probar y ver todos nuestros colchones
         </p>
-        <address className="not-italic flex flex-col gap-2 text-zinc-300">
+        <address className="not-italic flex flex-col gap-2 text-ink-muted">
           <div className="flex items-center gap-2 justify-center md:justify-start">
-            <MapPin className="w-5 h-5 text-violet-400" aria-hidden="true" />
+            <MapPin className="w-5 h-5 text-brand" aria-hidden="true" />
             <span className="font-semibold">Balerdi 855, Villa María, Córdoba</span>
           </div>
           <div className="flex items-center gap-2 justify-center md:justify-start">
-            <Calendar className="w-5 h-5 text-violet-400" aria-hidden="true" />
+            <Calendar className="w-5 h-5 text-brand" aria-hidden="true" />
             <span>Lunes a Viernes: 9:00 - 19:00 | Sábados: 9:00 - 13:00</span>
           </div>
         </address>
@@ -137,7 +137,7 @@ const ShowroomSection = memo(() => (
         href="https://maps.google.com/?q=Balerdi+855+Villa+María+Córdoba"
         target="_blank"
         rel="noopener noreferrer"
-        className="px-6 py-3 bg-white text-violet-600 rounded-xl font-bold hover:scale-105 transition-all shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white will-change-transform"
+        className="px-6 py-3 bg-brand text-white rounded-xl font-bold hover:bg-brand-strong hover:scale-105 transition-all shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand will-change-transform"
         aria-label="Ver ubicación en Google Maps"
       >
         Ver en el mapa
@@ -188,22 +188,22 @@ const ValoresSection = memo(() => {
 
   return (
     <section className="mb-16" aria-labelledby="valores-heading">
-      <h2 id="valores-heading" className="text-3xl font-bold text-white text-center mb-12">
+      <h2 id="valores-heading" className="text-3xl font-bold text-ink text-center mb-12">
         Nuestros valores
       </h2>
       <div className="grid md:grid-cols-2 gap-6">
         {valores.map((valor, index) => (
-          <article 
+          <article
             key={index}
-            className={`bg-gradient-to-br ${valor.color} border ${valor.borderColor} rounded-2xl p-8 hover:scale-[1.02] transition-all will-change-transform`}
+            className="bg-surface border border-line rounded-2xl p-8 hover:scale-[1.02] transition-all will-change-transform shadow-card"
           >
-            <div className={`w-14 h-14 bg-gradient-to-br ${valor.color} rounded-xl flex items-center justify-center mb-4 border ${valor.borderColor}`}>
-              <valor.icon className={`w-7 h-7 ${valor.iconColor}`} aria-hidden="true" />
+            <div className="w-14 h-14 bg-brand-soft rounded-xl flex items-center justify-center mb-4 border border-line">
+              <valor.icon className="w-7 h-7 text-brand" aria-hidden="true" />
             </div>
-            <h3 className="text-xl font-bold text-white mb-3">
+            <h3 className="text-xl font-bold text-ink mb-3">
               {valor.title}
             </h3>
-            <p className="text-zinc-300 leading-relaxed">
+            <p className="text-ink-muted leading-relaxed">
               {valor.description}
             </p>
           </article>
@@ -242,28 +242,28 @@ const TimelineSection = memo(() => {
   ]
 
   return (
-    <section 
-      className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-3xl p-8 md:p-12 mb-16"
+    <section
+      className="bg-surface border border-line rounded-3xl p-8 md:p-12 mb-16 shadow-card"
       aria-labelledby="timeline-heading"
     >
-      <h2 id="timeline-heading" className="text-3xl font-bold text-white text-center mb-12">
+      <h2 id="timeline-heading" className="text-3xl font-bold text-ink text-center mb-12">
         Nuestra trayectoria
       </h2>
       <div className="space-y-8" role="list">
         {hitos.map((hito, index) => (
           <article key={index} className="flex gap-6 items-start" role="listitem">
             <div className="flex-shrink-0">
-              <div className="w-20 h-20 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 border border-violet-500/30 rounded-xl flex items-center justify-center">
-                <time className="text-violet-400 font-black text-lg" dateTime={hito.year}>
+              <div className="w-20 h-20 bg-brand-soft border border-line rounded-xl flex items-center justify-center">
+                <time className="text-brand font-black text-lg" dateTime={hito.year}>
                   {hito.year}
                 </time>
               </div>
             </div>
             <div className="flex-1 pt-2">
-              <h3 className="text-xl font-bold text-white mb-2">
+              <h3 className="text-xl font-bold text-ink mb-2">
                 {hito.title}
               </h3>
-              <p className="text-zinc-400 leading-relaxed">
+              <p className="text-ink-muted leading-relaxed">
                 {hito.description}
               </p>
             </div>
@@ -291,30 +291,30 @@ const WhyChooseUsSection = memo(() => {
   ]
 
   return (
-    <section 
-      className="bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 border border-violet-500/30 rounded-3xl p-8 md:p-12"
+    <section
+      className="bg-brand-soft border border-line rounded-3xl p-8 md:p-12"
       aria-labelledby="why-heading"
     >
       <div className="flex items-start gap-6 mb-8">
-        <div className="w-16 h-16 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-violet-500/30">
-          <Award className="w-8 h-8 text-violet-400" aria-hidden="true" />
+        <div className="w-16 h-16 bg-surface rounded-2xl flex items-center justify-center flex-shrink-0 border border-line">
+          <Award className="w-8 h-8 text-brand" aria-hidden="true" />
         </div>
         <div>
-          <h2 id="why-heading" className="text-3xl font-bold text-white mb-4">
+          <h2 id="why-heading" className="text-3xl font-bold text-ink mb-4">
             ¿Por qué elegirnos?
           </h2>
-          <p className="text-zinc-300 text-lg">
-            Somos más que una tienda. Somos tu familia en el descanso, con la experiencia 
+          <p className="text-ink-muted text-lg">
+            Somos más que una tienda. Somos tu familia en el descanso, con la experiencia
             de más de 35 años cuidando el sueño de los vecinos de Villa María.
           </p>
         </div>
       </div>
-      
+
       <ul className="grid md:grid-cols-2 gap-4">
         {benefits.map((item, index) => (
           <li key={index} className="flex items-center gap-3">
-            <CheckCircle className="w-5 h-5 text-violet-400 flex-shrink-0" aria-hidden="true" />
-            <span className="text-zinc-300">{item}</span>
+            <CheckCircle className="w-5 h-5 text-brand flex-shrink-0" aria-hidden="true" />
+            <span className="text-ink-muted">{item}</span>
           </li>
         ))}
       </ul>
@@ -328,20 +328,20 @@ WhyChooseUsSection.displayName = 'WhyChooseUsSection'
 // ============================================================================
 const CTASection = memo(() => (
   <footer className="text-center mt-16">
-    <p className="text-zinc-400 text-lg mb-6">
+    <p className="text-ink-muted text-lg mb-6">
       ¿Querés conocernos mejor? Te esperamos en nuestro showroom
     </p>
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
       <Link
         href="/contacto"
-        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-violet-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 will-change-transform"
+        className="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-strong text-white px-8 py-4 rounded-xl font-bold transition-all shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand will-change-transform"
       >
         Contactanos
         <Star className="w-5 h-5" aria-hidden="true" />
       </Link>
       <Link
         href="/productos"
-        className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-xl font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+        className="inline-flex items-center justify-center gap-2 bg-surface hover:bg-surface-softer border border-line text-ink px-8 py-4 rounded-xl font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         Ver catálogo
       </Link>
@@ -355,7 +355,7 @@ CTASection.displayName = 'CTASection'
 // ============================================================================
 export function SobreNosotrosClient() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 pt-32 pb-20">
+    <main className="min-h-screen bg-white pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-6xl">
         <HeroSection />
         <HistoriaSection />

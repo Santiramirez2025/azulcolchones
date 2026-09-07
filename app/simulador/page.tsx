@@ -227,23 +227,23 @@ function isValidProduct(product: any): boolean {
 // ============================================================================
 function SimuladorLoading() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-purple-950 to-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center max-w-sm mx-auto">
         {/* Animated Badge */}
-        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/20 px-5 py-2.5 rounded-full mb-8 animate-pulse">
-          <Brain className="w-4 h-4 text-cyan-400" aria-hidden="true" />
-          <span className="text-white font-semibold text-sm">Cargando simulador IA</span>
+        <div className="inline-flex items-center gap-2 bg-surface border border-line px-5 py-2.5 rounded-full mb-8 animate-pulse">
+          <Brain className="w-4 h-4 text-brand" aria-hidden="true" />
+          <span className="text-ink font-semibold text-sm">Cargando simulador IA</span>
         </div>
-        
+
         {/* Spinner */}
         <div className="relative w-20 h-20 mx-auto mb-6">
-          <div className="absolute inset-0 border-4 border-violet-500/20 rounded-full" />
-          <div className="absolute inset-0 border-4 border-transparent border-t-violet-500 rounded-full animate-spin" />
-          <Sparkles className="absolute inset-0 m-auto w-8 h-8 text-violet-400" aria-hidden="true" />
+          <div className="absolute inset-0 border-4 border-line rounded-full" />
+          <div className="absolute inset-0 border-4 border-transparent border-t-brand rounded-full animate-spin" />
+          <Sparkles className="absolute inset-0 m-auto w-8 h-8 text-brand" aria-hidden="true" />
         </div>
-        
+
         {/* Loading Text */}
-        <p className="text-zinc-400 text-base">
+        <p className="text-ink-muted text-base">
           Preparando tu experiencia personalizada
         </p>
         <span className="sr-only">Cargando simulador de colchones con inteligencia artificial</span>
@@ -257,28 +257,28 @@ function SimuladorLoading() {
 // ============================================================================
 function EmptyState() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-purple-950 to-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center max-w-md mx-auto">
         {/* Icon Container */}
-        <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500 to-fuchsia-600 mb-6 shadow-2xl shadow-violet-500/20">
+        <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-brand mb-6 shadow-card">
           <Brain className="w-12 h-12 text-white" aria-hidden="true" />
         </div>
-        
+
         {/* Title */}
-        <h1 className="text-3xl md:text-4xl font-black text-white mb-3 leading-tight">
+        <h1 className="text-3xl md:text-4xl font-black text-ink mb-3 leading-tight">
           Simulador en construcción
         </h1>
-        
+
         {/* Description */}
-        <p className="text-zinc-400 text-base md:text-lg mb-8">
+        <p className="text-ink-muted text-base md:text-lg mb-8">
           Estamos calibrando nuestro algoritmo de IA. Volvé pronto.
         </p>
-        
+
         {/* Dev Info Card */}
         {IS_DEBUG && (
-          <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-left">
-            <p className="text-zinc-400 text-sm mb-3">💡 Desarrolladores: Ejecutá el seed</p>
-            <code className="block text-violet-400 font-mono text-xs md:text-sm bg-black/30 px-4 py-3 rounded-lg">
+          <div className="bg-surface border border-line rounded-2xl p-6 text-left">
+            <p className="text-ink-muted text-sm mb-3">💡 Desarrolladores: Ejecutá el seed</p>
+            <code className="block text-brand font-mono text-xs md:text-sm bg-surface-soft px-4 py-3 rounded-lg">
               npm run db:seed
             </code>
           </div>
@@ -305,54 +305,54 @@ function NoValidProductsState({
   inStockCount: number
 }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-purple-950 to-zinc-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center max-w-md mx-auto">
         {/* Warning Icon */}
-        <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-red-500 to-orange-600 mb-6 shadow-2xl shadow-red-500/20">
+        <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-red-600 mb-6 shadow-card">
           <AlertTriangle className="w-12 h-12 text-white" aria-hidden="true" />
         </div>
-        
+
         {/* Title */}
-        <h1 className="text-3xl md:text-4xl font-black text-white mb-3 leading-tight">
+        <h1 className="text-3xl md:text-4xl font-black text-ink mb-3 leading-tight">
           Sin productos válidos
         </h1>
-        
+
         {/* Description */}
-        <p className="text-zinc-400 text-base md:text-lg mb-8">
+        <p className="text-ink-muted text-base md:text-lg mb-8">
           No encontramos productos con imágenes válidas para el simulador.
         </p>
-        
+
         {/* Stats Card */}
         {IS_DEBUG && (
-          <div className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-left">
-            <p className="text-zinc-300 text-sm font-semibold mb-4">🔍 Productos procesados:</p>
+          <div className="bg-surface border border-line rounded-2xl p-6 text-left">
+            <p className="text-ink text-sm font-semibold mb-4">🔍 Productos procesados:</p>
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-zinc-500">Total cargados</span>
-                <span className="text-white font-semibold">{rawCount}</span>
+                <span className="text-ink-subtle">Total cargados</span>
+                <span className="text-ink font-semibold">{rawCount}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-zinc-500">Procesados</span>
-                <span className="text-white font-semibold">{processedCount}</span>
+                <span className="text-ink-subtle">Procesados</span>
+                <span className="text-ink font-semibold">{processedCount}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-zinc-500">Con imágenes</span>
-                <span className={withImagesCount > 0 ? 'text-emerald-400 font-semibold' : 'text-red-400 font-semibold'}>
+                <span className="text-ink-subtle">Con imágenes</span>
+                <span className={withImagesCount > 0 ? 'text-wa-strong font-semibold' : 'text-red-700 font-semibold'}>
                   {withImagesCount}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-zinc-500">Activos</span>
-                <span className="text-white font-semibold">{activeCount}</span>
+                <span className="text-ink-subtle">Activos</span>
+                <span className="text-ink font-semibold">{activeCount}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-zinc-500">En stock</span>
-                <span className="text-white font-semibold">{inStockCount}</span>
+                <span className="text-ink-subtle">En stock</span>
+                <span className="text-ink font-semibold">{inStockCount}</span>
               </div>
             </div>
-            
-            <div className="mt-6 pt-6 border-t border-white/5">
-              <p className="text-violet-400 text-xs leading-relaxed">
+
+            <div className="mt-6 pt-6 border-t border-line">
+              <p className="text-brand text-xs leading-relaxed">
                 💡 Verificá que los productos en la DB tengan el campo 'images' correctamente guardado como JSON array.
               </p>
             </div>

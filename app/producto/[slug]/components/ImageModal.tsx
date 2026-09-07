@@ -197,9 +197,9 @@ export default function ImageModal({
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="hidden md:block px-4 py-2 bg-violet-500/20 backdrop-blur-xl rounded-xl border border-violet-500/30"
+                  className="hidden md:block px-4 py-2 bg-white/15 backdrop-blur-xl rounded-xl border border-white/20"
                 >
-                  <p className="text-violet-300 font-semibold text-sm">
+                  <p className="text-white font-semibold text-sm">
                     {productName}
                   </p>
                 </motion.div>
@@ -217,7 +217,7 @@ export default function ImageModal({
                     }}
                     className={`p-2 sm:p-3 rounded-lg sm:rounded-xl backdrop-blur-xl border transition-all ${
                       showThumbnails 
-                        ? 'bg-violet-500/30 border-violet-500/50' 
+                        ? 'bg-white/25 border-white/40' 
                         : 'bg-white/10 border-white/20 hover:bg-white/20'
                     }`}
                     aria-label={showThumbnails ? 'Ocultar miniaturas' : 'Mostrar miniaturas'}
@@ -286,7 +286,7 @@ export default function ImageModal({
                     className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 md:p-4 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-xl border border-white/20 transition-all group z-10 disabled:cursor-not-allowed"
                     aria-label="Imagen anterior"
                   >
-                    <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 text-white group-hover:text-violet-400 transition-colors" />
+                    <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 text-white group-hover:text-white transition-colors" />
                   </motion.button>
 
                   <motion.button
@@ -303,7 +303,7 @@ export default function ImageModal({
                     className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 md:p-4 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-xl border border-white/20 transition-all group z-10 disabled:cursor-not-allowed"
                     aria-label="Siguiente imagen"
                   >
-                    <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-white group-hover:text-violet-400 transition-colors" />
+                    <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-white group-hover:text-white transition-colors" />
                   </motion.button>
                 </>
               )}
@@ -333,7 +333,7 @@ export default function ImageModal({
                   className="relative z-20 mt-3 sm:mt-4 p-3 sm:p-4 bg-zinc-900/80 backdrop-blur-xl rounded-xl sm:rounded-2xl border border-white/10"
                 >
                   <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                    <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-violet-400" />
+                    <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
                     <p className="text-white font-bold text-xs sm:text-sm">Todas las imágenes</p>
                   </div>
                   
@@ -349,7 +349,7 @@ export default function ImageModal({
                         }}
                         className={`relative aspect-square rounded-lg overflow-hidden border-2 transition-all ${
                           currentSlide === index
-                            ? 'border-violet-500 ring-2 ring-violet-500/50'
+                            ? 'border-white ring-2 ring-white/60'
                             : 'border-white/20 hover:border-white/40'
                         }`}
                         aria-label={`Ver imagen ${index + 1}`}
@@ -365,7 +365,7 @@ export default function ImageModal({
                         {currentSlide === index && (
                           <motion.div
                             layoutId="thumbnail-highlight"
-                            className="absolute inset-0 bg-violet-500/20 pointer-events-none" // ✅ pointer-events-none
+                            className="absolute inset-0 bg-white/15 pointer-events-none" // ✅ pointer-events-none
                             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                           />
                         )}

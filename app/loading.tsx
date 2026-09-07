@@ -64,14 +64,14 @@ export default function Loading() {
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-white"
       role="status"
       aria-live="polite"
       aria-label="Cargando contenido"
     >
       {/* Background subtle glow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-surface-soft rounded-full blur-3xl" />
       </div>
 
       {/* Main content */}
@@ -81,13 +81,13 @@ export default function Loading() {
         <div className="relative mb-8">
           {/* Glow effect */}
           <div className="absolute inset-0 blur-2xl opacity-40">
-            <div className="w-20 h-20 md:w-24 md:h-24 bg-blue-500 rounded-2xl" />
+            <div className="w-20 h-20 md:w-24 md:h-24 bg-brand rounded-2xl" />
           </div>
           
           {/* Spinning ring */}
           <div className="absolute inset-0 flex items-center justify-center">
             <div 
-              className="w-24 h-24 md:w-28 md:h-28 border-2 border-blue-500/20 border-t-blue-500 rounded-full"
+              className="w-24 h-24 md:w-28 md:h-28 border-2 border-line border-t-brand rounded-full"
               style={{ animation: 'spin 1.5s linear infinite' }}
             />
           </div>
@@ -100,24 +100,24 @@ export default function Loading() {
 
         {/* Brand name */}
         <div className="flex items-baseline gap-1 mb-2">
-          <span className="text-2xl md:text-3xl font-black text-white">
+          <span className="text-2xl md:text-3xl font-black text-ink">
             AZUL
           </span>
-          <span className="text-2xl md:text-3xl font-light text-blue-400">
+          <span className="text-2xl md:text-3xl font-light text-brand">
             colchones
           </span>
         </div>
 
         {/* Tagline */}
-        <p className="text-sm text-zinc-500 mb-8">
+        <p className="text-sm text-ink-subtle mb-8">
           Villa María · Desde 1991
         </p>
 
         {/* Progress bar */}
         <div className="w-48 md:w-64 mb-4">
-          <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
-            <div 
-              className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-300 ease-out"
+          <div className="h-1 bg-surface-soft rounded-full overflow-hidden">
+            <div
+              className="h-full bg-brand rounded-full transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -126,20 +126,20 @@ export default function Loading() {
         {/* Loading text */}
         <div className="flex items-center gap-2">
           <div className="flex gap-1">
-            <span 
-              className="w-1.5 h-1.5 bg-blue-500 rounded-full"
+            <span
+              className="w-1.5 h-1.5 bg-brand rounded-full"
               style={{ animation: 'bounce 1s ease-in-out infinite' }}
             />
-            <span 
-              className="w-1.5 h-1.5 bg-blue-400 rounded-full"
+            <span
+              className="w-1.5 h-1.5 bg-brand rounded-full"
               style={{ animation: 'bounce 1s ease-in-out 0.1s infinite' }}
             />
-            <span 
-              className="w-1.5 h-1.5 bg-cyan-400 rounded-full"
+            <span
+              className="w-1.5 h-1.5 bg-brand rounded-full"
               style={{ animation: 'bounce 1s ease-in-out 0.2s infinite' }}
             />
           </div>
-          <span className="text-xs text-zinc-500">
+          <span className="text-xs text-ink-subtle">
             Cargando
           </span>
         </div>

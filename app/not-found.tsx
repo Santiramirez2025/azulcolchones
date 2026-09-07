@@ -34,10 +34,10 @@ export default function NotFound() {
   ]
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-white relative overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-900/20 via-transparent to-transparent" />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(139,92,246,.02)_1.5px,transparent_1.5px),linear-gradient(90deg,rgba(139,92,246,.02)_1.5px,transparent_1.5px)] bg-[size:64px_64px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-soft via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,.03)_1.5px,transparent_1.5px),linear-gradient(90deg,rgba(0,0,0,.03)_1.5px,transparent_1.5px)] bg-[size:64px_64px]" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-4xl mx-auto">
@@ -65,18 +65,18 @@ export default function NotFound() {
             
             {/* Código 404 */}
             <h1 className="text-8xl md:text-9xl font-black mb-6">
-              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+              <span className="text-brand">
                 404
               </span>
             </h1>
             
             {/* Título */}
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-bold text-ink mb-6 leading-tight">
               ¡Ups! Esta página está durmiendo
             </h2>
-            
+
             {/* Descripción */}
-            <p className="text-xl text-zinc-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl text-ink-muted mb-12 max-w-2xl mx-auto leading-relaxed">
               Parece que la página que buscas no existe o ha sido movida. 
               Pero no te preocupes, ¡podemos ayudarte a encontrar lo que necesitas!
             </p>
@@ -98,8 +98,8 @@ export default function NotFound() {
                     whileTap={prefersReducedMotion ? {} : { scale: 0.95 }}
                     className={
                       link.variant === 'primary'
-                        ? 'group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-2xl shadow-violet-500/50 transition-all duration-300 hover:shadow-violet-500/75'
-                        : 'group inline-flex items-center justify-center gap-3 bg-white/5 backdrop-blur-xl border-2 border-white/10 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-white/10 hover:border-white/20 transition-all duration-300'
+                        ? 'group inline-flex items-center justify-center gap-3 bg-brand hover:bg-brand-strong text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-card transition-all duration-300'
+                        : 'group inline-flex items-center justify-center gap-3 bg-surface border-2 border-line text-ink px-8 py-4 rounded-2xl font-bold text-lg hover:bg-surface-soft hover:border-line-strong transition-all duration-300'
                     }
                   >
                     <link.icon className="w-5 h-5" aria-hidden="true" />
@@ -110,8 +110,8 @@ export default function NotFound() {
             </div>
 
             {/* Enlaces útiles */}
-            <div className="border-t border-white/10 pt-12">
-              <h3 className="text-white font-bold text-lg mb-6">
+            <div className="border-t border-line pt-12">
+              <h3 className="text-ink font-bold text-lg mb-6">
                 ¿Buscabas algo específico?
               </h3>
               <div 
@@ -129,12 +129,12 @@ export default function NotFound() {
                   >
                     <Link
                       href={link.href}
-                      className="group block p-6 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl hover:bg-white/10 hover:border-violet-500/30 transition-all duration-300"
+                      className="group block p-6 bg-surface border border-line rounded-2xl hover:bg-surface-soft hover:border-brand transition-all duration-300"
                     >
                       <div className="text-3xl mb-3" role="img" aria-label={link.label}>
                         {link.emoji}
                       </div>
-                      <div className="text-white text-sm font-semibold group-hover:text-violet-400 transition-colors">
+                      <div className="text-ink text-sm font-semibold group-hover:text-brand transition-colors">
                         {link.label}
                       </div>
                     </Link>
@@ -148,24 +148,24 @@ export default function NotFound() {
               initial={prefersReducedMotion ? {} : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: prefersReducedMotion ? 0 : 0.8 }}
-              className="mt-12 pt-8 border-t border-white/10"
+              className="mt-12 pt-8 border-t border-line"
             >
-              <p className="text-zinc-400 mb-4">
+              <p className="text-ink-muted mb-4">
                 ¿Necesitas ayuda adicional?
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <a 
                   href={`tel:${SITE_CONFIG.phone.number}`}
-                  className="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors font-semibold"
+                  className="inline-flex items-center gap-2 text-brand hover:text-brand-strong transition-colors font-semibold"
                   aria-label={`Llamar al ${SITE_CONFIG.phone.display}`}
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   <span>{SITE_CONFIG.phone.display}</span>
                 </a>
-                <span className="hidden sm:block text-zinc-700">•</span>
+                <span className="hidden sm:block text-ink-subtle">•</span>
                 <Link
                   href="/contacto"
-                  className="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors font-semibold"
+                  className="inline-flex items-center gap-2 text-brand hover:text-brand-strong transition-colors font-semibold"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Enviar mensaje</span>

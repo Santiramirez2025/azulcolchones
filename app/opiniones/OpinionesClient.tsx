@@ -37,7 +37,7 @@ interface Stats {
 // ============================================================================
 const StarIcon = memo(({ filled, size = "w-6 h-6" }: { filled: boolean; size?: string }) => (
   <Star
-    className={`${size} ${filled ? 'fill-amber-400 text-amber-400' : 'text-zinc-700'}`}
+    className={`${size} ${filled ? 'fill-amber-400 text-amber-400' : 'text-line-strong'}`}
     aria-hidden="true"
   />
 ))
@@ -60,16 +60,16 @@ RatingStars.displayName = 'RatingStars'
 // ============================================================================
 const HeaderSection = memo(({ stats }: { stats: Stats }) => (
   <header className="text-center mb-16">
-    <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-2xl mb-6 border border-amber-500/30">
-      <Star className="w-10 h-10 text-amber-400" aria-hidden="true" />
+    <div className="inline-flex items-center justify-center w-20 h-20 bg-surface-soft rounded-2xl mb-6 border border-line">
+      <Star className="w-10 h-10 text-amber-500" aria-hidden="true" />
     </div>
-    <h1 className="text-4xl md:text-6xl font-black text-white mb-4 bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+    <h1 className="text-4xl md:text-6xl font-black text-ink mb-4">
       Opiniones de Clientes
     </h1>
-    <p className="text-zinc-400 text-lg">
+    <p className="text-ink-muted text-lg">
       {stats.total.toLocaleString('es-AR')} opiniones reales de clientes verificados
     </p>
-    <p className="text-zinc-500 text-sm mt-2">
+    <p className="text-ink-subtle text-sm mt-2">
       Más de 35 años cuidando el descanso de Villa María y la región
     </p>
   </header>
@@ -79,35 +79,35 @@ HeaderSection.displayName = 'HeaderSection'
 // ============================================================================
 // OVERALL RATING SECTION - Memoized
 // ============================================================================
-const OverallRatingSection = memo(({ 
-  stats, 
-  filterStars, 
-  onFilterChange 
-}: { 
-  stats: Stats; 
-  filterStars: number | null; 
-  onFilterChange: (stars: number | null) => void 
+const OverallRatingSection = memo(({
+  stats,
+  filterStars,
+  onFilterChange
+}: {
+  stats: Stats;
+  filterStars: number | null;
+  onFilterChange: (stars: number | null) => void
 }) => {
-  const getPercentage = useCallback((count: number) => 
+  const getPercentage = useCallback((count: number) =>
     ((count / stats.total) * 100).toFixed(1), [stats.total])
 
   return (
-    <section 
-      className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl p-8 mb-12"
+    <section
+      className="bg-surface border border-line rounded-2xl p-8 mb-12 shadow-card"
       aria-labelledby="rating-heading"
     >
       <div className="grid md:grid-cols-3 gap-8 items-center">
         {/* Score */}
-        <div className="text-center md:border-r border-white/10">
-          <div 
-            className="text-7xl font-black bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent mb-4"
+        <div className="text-center md:border-r border-line">
+          <div
+            className="text-7xl font-black text-amber-500 mb-4"
             aria-label={`Calificación promedio: ${stats.average} de 5`}
           >
             {stats.average}
           </div>
           <RatingStars rating={Math.floor(stats.average)} />
-          <p className="text-zinc-400 text-sm mt-3">
-            Basado en <span className="font-bold text-white">{stats.total.toLocaleString('es-AR')}</span> opiniones
+          <p className="text-ink-muted text-sm mt-3">
+            Basado en <span className="font-bold text-ink">{stats.total.toLocaleString('es-AR')}</span> opiniones
           </p>
         </div>
 
@@ -117,15 +117,15 @@ const OverallRatingSection = memo(({
             <button
               key={stars}
               onClick={() => onFilterChange(filterStars === stars ? null : stars)}
-              className={`w-full flex items-center gap-3 hover:bg-white/5 p-2 rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                filterStars === stars ? 'bg-white/5' : ''
+              className={`w-full flex items-center gap-3 hover:bg-surface-softer p-2 rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                filterStars === stars ? 'bg-surface-softer' : ''
               }`}
               aria-label={`Filtrar por ${stars} estrellas`}
             >
-              <span className="text-sm text-zinc-400 w-12">{stars} ★</span>
-              <div className="flex-1 h-3 bg-zinc-800 rounded-full overflow-hidden">
+              <span className="text-sm text-ink-muted w-12">{stars} ★</span>
+              <div className="flex-1 h-3 bg-surface-softer rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-amber-400 to-orange-400"
+                  className="h-full bg-amber-400"
                   style={{ width: `${getPercentage(stats.distribution[stars as keyof typeof stats.distribution])}%` }}
                   role="progressbar"
                   aria-valuenow={parseFloat(getPercentage(stats.distribution[stars as keyof typeof stats.distribution]))}
@@ -133,10 +133,10 @@ const OverallRatingSection = memo(({
                   aria-valuemax={100}
                 />
               </div>
-              <span className="text-sm text-zinc-400 w-16 text-right">
+              <span className="text-sm text-ink-muted w-16 text-right">
                 {getPercentage(stats.distribution[stars as keyof typeof stats.distribution])}%
               </span>
-              <span className="text-sm font-semibold text-white w-16 text-right">
+              <span className="text-sm font-semibold text-ink w-16 text-right">
                 {stats.distribution[stars as keyof typeof stats.distribution].toLocaleString('es-AR')}
               </span>
             </button>
@@ -152,27 +152,27 @@ OverallRatingSection.displayName = 'OverallRatingSection'
 // REVIEW CARD - Memoized
 // ============================================================================
 const ReviewCard = memo(({ review }: { review: Review }) => (
-  <article className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl p-6 hover:border-amber-500/30 transition-all hover:scale-[1.02] will-change-transform">
+  <article className="bg-surface border border-line rounded-2xl p-6 hover:border-line-strong transition-all hover:scale-[1.02] will-change-transform shadow-card">
     {/* Header */}
     <div className="flex items-start justify-between mb-4">
       <div className="flex items-center gap-3">
-        <div 
-          className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-white font-bold text-lg"
+        <div
+          className="w-12 h-12 rounded-full bg-brand flex items-center justify-center text-white font-bold text-lg"
           aria-label={`Avatar de ${review.name}`}
         >
           {review.name.charAt(0)}
         </div>
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-bold text-white">{review.name}</h3>
+            <h3 className="font-bold text-ink">{review.name}</h3>
             {review.verified && (
-              <div className="flex items-center gap-1 bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-lg border border-emerald-500/30">
+              <div className="flex items-center gap-1 bg-wa-soft text-wa-strong px-2 py-0.5 rounded-lg border border-line">
                 <CheckCircle className="w-3 h-3" aria-hidden="true" />
                 <span className="text-xs font-bold">Verificado</span>
               </div>
             )}
           </div>
-          <div className="flex items-center gap-2 text-xs text-zinc-500">
+          <div className="flex items-center gap-2 text-xs text-ink-subtle">
             <MapPin className="w-3 h-3" aria-hidden="true" />
             <span>{review.location}</span>
           </div>
@@ -183,32 +183,32 @@ const ReviewCard = memo(({ review }: { review: Review }) => (
     {/* Rating */}
     <div className="flex items-center gap-1 mb-3">
       <RatingStars rating={review.rating} size="w-4 h-4" />
-      <time 
-        className="text-xs text-zinc-500 ml-2"
+      <time
+        className="text-xs text-ink-subtle ml-2"
         dateTime={review.date}
       >
-        {new Date(review.date).toLocaleDateString('es-AR', { 
-          year: 'numeric', 
-          month: 'short', 
-          day: 'numeric' 
+        {new Date(review.date).toLocaleDateString('es-AR', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
         })}
       </time>
     </div>
 
     {/* Product */}
-    <p className="text-xs text-violet-400 mb-3 font-semibold">
+    <p className="text-xs text-brand mb-3 font-semibold">
       {review.product}
     </p>
 
     {/* Comment */}
-    <p className="text-zinc-300 leading-relaxed mb-4 text-sm">
+    <p className="text-ink-muted leading-relaxed mb-4 text-sm">
       {review.comment}
     </p>
 
     {/* Footer */}
-    <footer className="flex items-center justify-between pt-4 border-t border-white/10">
-      <button 
-        className="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded px-2 py-1"
+    <footer className="flex items-center justify-between pt-4 border-t border-line">
+      <button
+        className="flex items-center gap-2 text-sm text-ink-muted hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded px-2 py-1"
         aria-label={`Marcar como útil (${review.helpful} personas)`}
       >
         <ThumbsUp className="w-4 h-4" aria-hidden="true" />
@@ -224,17 +224,17 @@ ReviewCard.displayName = 'ReviewCard'
 // ============================================================================
 const TrustBadges = memo(() => (
   <section className="grid md:grid-cols-3 gap-6 mb-12" aria-label="Indicadores de confianza">
-    <div className="bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/30 rounded-xl p-6 text-center">
-      <div className="text-3xl font-black text-emerald-400 mb-2">+35 años</div>
-      <div className="text-sm text-zinc-300 font-semibold">De trayectoria familiar</div>
+    <div className="bg-surface border border-line rounded-xl p-6 text-center shadow-card">
+      <div className="text-3xl font-black text-wa-strong mb-2">+35 años</div>
+      <div className="text-sm text-ink-muted font-semibold">De trayectoria familiar</div>
     </div>
-    <div className="bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 border border-violet-500/30 rounded-xl p-6 text-center">
-      <div className="text-3xl font-black text-violet-400 mb-2">4.9/5</div>
-      <div className="text-sm text-zinc-300 font-semibold">Calificación promedio</div>
+    <div className="bg-surface border border-line rounded-xl p-6 text-center shadow-card">
+      <div className="text-3xl font-black text-amber-500 mb-2">4.9/5</div>
+      <div className="text-sm text-ink-muted font-semibold">Calificación promedio</div>
     </div>
-    <div className="bg-gradient-to-br from-amber-500/10 to-orange-500/10 border border-amber-500/30 rounded-xl p-6 text-center">
-      <div className="text-3xl font-black text-amber-400 mb-2">89%</div>
-      <div className="text-sm text-zinc-300 font-semibold">Opiniones 5 estrellas</div>
+    <div className="bg-surface border border-line rounded-xl p-6 text-center shadow-card">
+      <div className="text-3xl font-black text-brand mb-2">89%</div>
+      <div className="text-sm text-ink-muted font-semibold">Opiniones 5 estrellas</div>
     </div>
   </section>
 ))
@@ -244,14 +244,14 @@ TrustBadges.displayName = 'TrustBadges'
 // CTA SECTION - Memoized
 // ============================================================================
 const CTASection = memo(() => (
-  <section className="bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 border border-violet-500/20 rounded-2xl p-8 text-center">
-    <h2 className="text-2xl font-bold text-white mb-3">¿Ya compraste tu colchón?</h2>
-    <p className="text-zinc-300 mb-6">
+  <section className="bg-brand-soft border border-line rounded-2xl p-8 text-center">
+    <h2 className="text-2xl font-bold text-ink mb-3">¿Ya compraste tu colchón?</h2>
+    <p className="text-ink-muted mb-6">
       Compartí tu experiencia y ayudá a otros clientes a elegir mejor
     </p>
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-      <button 
-        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-violet-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 will-change-transform"
+      <button
+        className="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-strong text-white px-8 py-4 rounded-xl font-bold transition-all shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand will-change-transform"
         aria-label="Escribir una opinión"
       >
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
@@ -259,7 +259,7 @@ const CTASection = memo(() => (
       </button>
       <Link
         href="/productos"
-        className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-xl font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+        className="inline-flex items-center justify-center gap-2 bg-surface hover:bg-surface-softer border border-line text-ink px-8 py-4 rounded-xl font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         Ver catálogo
       </Link>
@@ -380,7 +380,7 @@ export function OpinionesClient() {
   ], [])
 
   // Filtered reviews - memoized
-  const filteredReviews = useMemo(() => 
+  const filteredReviews = useMemo(() =>
     filterStars ? reviews.filter(r => r.rating === filterStars) : reviews,
     [reviews, filterStars]
   )
@@ -391,31 +391,31 @@ export function OpinionesClient() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 pt-32 pb-20">
+    <main className="min-h-screen bg-white pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-6xl">
         <HeaderSection stats={stats} />
-        
-        <OverallRatingSection 
-          stats={stats} 
-          filterStars={filterStars} 
-          onFilterChange={handleFilterChange} 
+
+        <OverallRatingSection
+          stats={stats}
+          filterStars={filterStars}
+          onFilterChange={handleFilterChange}
         />
 
         {/* Filter Info */}
         {filterStars && (
-          <div 
-            className="mb-6 bg-violet-500/10 border border-violet-500/30 rounded-xl p-4 flex items-center justify-between"
+          <div
+            className="mb-6 bg-brand-soft border border-line rounded-xl p-4 flex items-center justify-between"
             role="status"
           >
             <div className="flex items-center gap-3">
-              <Filter className="w-5 h-5 text-violet-400" aria-hidden="true" />
-              <span className="text-white font-semibold">
+              <Filter className="w-5 h-5 text-brand" aria-hidden="true" />
+              <span className="text-ink font-semibold">
                 Mostrando opiniones de {filterStars} estrellas ({filteredReviews.length})
               </span>
             </div>
             <button
               onClick={() => setFilterStars(null)}
-              className="text-violet-400 hover:text-violet-300 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded px-2 py-1"
+              className="text-brand hover:text-brand-strong text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded px-2 py-1"
             >
               Limpiar filtro
             </button>
@@ -423,7 +423,7 @@ export function OpinionesClient() {
         )}
 
         {/* Reviews Grid */}
-        <section 
+        <section
           className="grid md:grid-cols-2 gap-6 mb-12"
           aria-label="Opiniones de clientes"
         >
@@ -437,10 +437,10 @@ export function OpinionesClient() {
 
         {/* Footer Note */}
         <footer className="mt-12 text-center space-y-2">
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-ink-subtle">
             Todas las opiniones son de clientes verificados que compraron en Azul Colchones
           </p>
-          <address className="text-xs text-zinc-600 not-italic">
+          <address className="text-xs text-ink-subtle not-italic">
             Showroom: Balerdi 855, Villa María, Córdoba
           </address>
         </footer>

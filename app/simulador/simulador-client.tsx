@@ -146,20 +146,20 @@ export default function SimuladorClient({ products }: SimulatorClientProps) {
   // Validación de productos
   if (!mattressProducts || mattressProducts.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 flex items-center justify-center px-4">
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-red-500 to-orange-600 flex items-center justify-center shadow-2xl shadow-red-500/50">
+          <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-red-600 flex items-center justify-center shadow-card">
             <Brain className="w-10 h-10 text-white" />
           </div>
-          <h2 className="text-3xl md:text-4xl font-black text-white mb-3">
+          <h2 className="text-3xl md:text-4xl font-black text-ink mb-3">
             No hay colchones disponibles
           </h2>
-          <p className="text-zinc-400 text-base mb-4">
+          <p className="text-ink-muted text-base mb-4">
             No se encontraron colchones en stock para recomendar
           </p>
           <Link
             href="/catalogo"
-            className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors"
+            className="inline-block px-6 py-3 bg-brand hover:bg-brand-strong text-white rounded-xl font-semibold transition-colors"
           >
             Ver catálogo completo
           </Link>
@@ -285,25 +285,25 @@ export default function SimuladorClient({ products }: SimulatorClientProps) {
 // ============================================================================
 function AnalyzingScreen() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 flex items-center justify-center px-4 py-8 relative overflow-hidden">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4 py-8 relative overflow-hidden">
       <div className="absolute inset-0 opacity-20">
         <motion.div
-          animate={{ 
+          animate={{
             scale: [1, 1.2, 1],
             x: [0, 50, 0],
             y: [0, 30, 0]
           }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-20 left-10 md:left-20 w-64 md:w-96 h-64 md:h-96 bg-blue-500 rounded-full blur-3xl"
+          className="absolute top-20 left-10 md:left-20 w-64 md:w-96 h-64 md:h-96 bg-brand-soft rounded-full blur-3xl"
         />
         <motion.div
-          animate={{ 
+          animate={{
             scale: [1.2, 1, 1.2],
             x: [0, -50, 0],
             y: [0, -30, 0]
           }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-20 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-cyan-500 rounded-full blur-3xl"
+          className="absolute bottom-20 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-brand-soft rounded-full blur-3xl"
         />
       </div>
 
@@ -317,10 +317,10 @@ function AnalyzingScreen() {
           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
           className="w-20 h-20 md:w-24 md:h-24 mx-auto mb-6 md:mb-8"
         >
-          <Brain className="w-full h-full text-cyan-400 drop-shadow-2xl" />
+          <Brain className="w-full h-full text-brand drop-shadow-2xl" />
         </motion.div>
-        
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 md:mb-8 leading-tight">
+
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-ink mb-6 md:mb-8 leading-tight">
           Analizando con IA
         </h2>
         
@@ -335,9 +335,9 @@ function AnalyzingScreen() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: step.delay }}
-              className="flex items-center justify-center gap-3 text-cyan-300 text-base md:text-lg"
+              className="flex items-center justify-center gap-3 text-brand text-base md:text-lg"
             >
-              <div className="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-500/50 flex items-center justify-center flex-shrink-0">
+              <div className="w-6 h-6 rounded-full bg-brand-soft border border-line flex items-center justify-center flex-shrink-0">
                 <Check className="w-4 h-4" />
               </div>
               <span>{step.text}</span>
@@ -349,7 +349,7 @@ function AnalyzingScreen() {
           initial={{ width: 0 }}
           animate={{ width: "100%" }}
           transition={{ duration: 2.5, ease: "easeInOut" }}
-          className="h-2 bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-400 rounded-full max-w-md mx-auto shadow-lg shadow-blue-500/50"
+          className="h-2 bg-brand rounded-full max-w-md mx-auto shadow-card"
         />
       </motion.div>
     </div>
@@ -393,10 +393,10 @@ function ResultsScreen({ recommendations, onRestart }: any) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 py-8 md:py-12 px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-white py-8 md:py-12 px-4 relative overflow-hidden">
       <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-0 left-0 w-72 md:w-96 h-72 md:h-96 bg-blue-500 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-72 md:w-96 h-72 md:h-96 bg-cyan-500 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-0 left-0 w-72 md:w-96 h-72 md:h-96 bg-brand-soft rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-0 right-0 w-72 md:w-96 h-72 md:h-96 bg-brand-soft rounded-full blur-3xl animate-pulse" />
       </div>
 
       <div className="max-w-5xl mx-auto relative z-10">
@@ -409,17 +409,17 @@ function ResultsScreen({ recommendations, onRestart }: any) {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-            className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl md:rounded-3xl mb-4 md:mb-6 shadow-2xl shadow-emerald-500/50"
+            className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-wa rounded-2xl md:rounded-3xl mb-4 md:mb-6 shadow-card"
           >
             <Check className="w-8 h-8 md:w-10 md:h-10 text-white" />
           </motion.div>
-          
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-3 md:mb-4 leading-tight px-4">
+
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-ink mb-3 md:mb-4 leading-tight px-4">
             ¡Tu match perfecto!
           </h2>
-          <p className="text-lg md:text-xl text-zinc-300">
+          <p className="text-lg md:text-xl text-ink-muted">
             Compatibilidad del{' '}
-            <span className="text-cyan-400 font-black text-2xl md:text-3xl">
+            <span className="text-brand font-black text-2xl md:text-3xl">
               {topMatch.matchPercentage || 95}%
             </span>
             {' '}basado en IA
@@ -430,17 +430,17 @@ function ResultsScreen({ recommendations, onRestart }: any) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-gradient-to-br from-zinc-900 to-zinc-950 backdrop-blur-xl border border-blue-500/20 rounded-2xl md:rounded-3xl p-6 md:p-10 mb-6 md:mb-8 relative overflow-hidden shadow-2xl"
+          className="bg-surface border border-line rounded-2xl md:rounded-3xl p-6 md:p-10 mb-6 md:mb-8 relative overflow-hidden shadow-card"
         >
-          <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full blur-3xl" />
-          
+          <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-brand-soft rounded-full blur-3xl" />
+
           <div className="relative">
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-bold mb-4 md:mb-6 shadow-lg">
+            <div className="inline-flex items-center gap-2 bg-brand text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-bold mb-4 md:mb-6 shadow-card">
               <Sparkles className="w-3 h-3 md:w-4 md:h-4" />
               MEJOR MATCH
             </div>
 
-            <div className="relative w-full aspect-[4/3] md:aspect-[16/9] rounded-xl md:rounded-2xl overflow-hidden mb-6 bg-white/5 border border-blue-500/20">
+            <div className="relative w-full aspect-[4/3] md:aspect-[16/9] rounded-xl md:rounded-2xl overflow-hidden mb-6 bg-surface-soft border border-line">
               <Image
                 src={getProductImage(topMatch)}
                 alt={topMatch.name}
@@ -451,7 +451,7 @@ function ResultsScreen({ recommendations, onRestart }: any) {
               />
               
               <div className="absolute top-3 left-3">
-                <div className="bg-emerald-500/90 backdrop-blur-sm text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1 shadow-lg">
+                <div className="bg-wa text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1 shadow-card">
                   <CreditCard className="w-3 h-3 md:w-4 md:h-4" />
                   Hasta 12 cuotas
                 </div>
@@ -460,7 +460,7 @@ function ResultsScreen({ recommendations, onRestart }: any) {
 
             <div className="space-y-4 md:space-y-6">
               <div>
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 md:mb-4 leading-tight">
+                <h3 className="text-3xl md:text-4xl lg:text-5xl font-black text-ink mb-3 md:mb-4 leading-tight">
                   {topMatch.name}
                 </h3>
                 
@@ -473,36 +473,36 @@ function ResultsScreen({ recommendations, onRestart }: any) {
                       />
                     ))}
                   </div>
-                  <span className="text-white font-bold text-base md:text-lg">
+                  <span className="text-ink font-bold text-base md:text-lg">
                     {(topMatch.rating || 4.8).toFixed(1)}
                   </span>
-                  <span className="text-zinc-400 text-sm md:text-base">
+                  <span className="text-ink-muted text-sm md:text-base">
                     ({topMatch.reviewCount || 0} opiniones)
                   </span>
                 </div>
 
-                <div className="inline-block bg-blue-500/20 border border-blue-500/30 px-3 py-1.5 md:px-4 md:py-2 rounded-full text-blue-300 font-semibold text-sm md:text-base mb-4 md:mb-6">
+                <div className="inline-block bg-brand-soft border border-line px-3 py-1.5 md:px-4 md:py-2 rounded-full text-brand-ink font-semibold text-sm md:text-base mb-4 md:mb-6">
                   Firmeza: {topMatch.firmness || 'Media'}
                 </div>
 
                 <div className="space-y-3 mb-6 md:mb-8">
                   <div className="flex items-baseline gap-2 md:gap-3 flex-wrap">
-                    <span className="text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                    <span className="text-4xl md:text-5xl lg:text-6xl font-black text-brand">
                       {formatARS(topMatch.price)}
                     </span>
                     {topMatch.originalPrice && topMatch.originalPrice > topMatch.price && (
                       <>
-                        <span className="text-xl md:text-2xl text-zinc-500 line-through">
+                        <span className="text-xl md:text-2xl text-ink-subtle line-through">
                           {formatARS(topMatch.originalPrice)}
                         </span>
-                        <span className="px-2 py-1 md:px-3 md:py-1 bg-emerald-500 text-white rounded-full text-xs md:text-sm font-bold">
+                        <span className="px-2 py-1 md:px-3 md:py-1 bg-red-50 text-red-700 rounded-full text-xs md:text-sm font-bold">
                           -{Math.round((1 - topMatch.price / topMatch.originalPrice) * 100)}%
                         </span>
                       </>
                     )}
                   </div>
-                  
-                  <div className="inline-block bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 px-4 py-2 rounded-xl font-bold text-sm md:text-base">
+
+                  <div className="inline-block bg-wa-soft border border-line text-wa-strong px-4 py-2 rounded-xl font-bold text-sm md:text-base">
                     {TEXTO_CUOTAS}
                   </div>
                 </div>
@@ -515,12 +515,12 @@ function ResultsScreen({ recommendations, onRestart }: any) {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.5 + i * 0.1 }}
-                    className="flex items-start gap-3 bg-white/5 border border-blue-500/20 rounded-xl md:rounded-2xl p-3 md:p-4"
+                    className="flex items-start gap-3 bg-surface-soft border border-line rounded-xl md:rounded-2xl p-3 md:p-4"
                   >
-                    <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-brand flex items-center justify-center flex-shrink-0">
                       <Check className="w-4 h-4 md:w-5 md:h-5 text-white" />
                     </div>
-                    <span className="text-white font-medium text-sm md:text-base leading-relaxed">
+                    <span className="text-ink font-medium text-sm md:text-base leading-relaxed">
                       {feature}
                     </span>
                   </motion.div>
@@ -541,15 +541,15 @@ function ResultsScreen({ recommendations, onRestart }: any) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 + i * 0.1 }}
-              className="bg-gradient-to-br from-zinc-900 to-zinc-950 backdrop-blur-xl border border-blue-500/20 rounded-xl md:rounded-2xl p-4 md:p-6 text-center hover:bg-blue-500/5 transition-all"
+              className="bg-surface border border-line rounded-xl md:rounded-2xl p-4 md:p-6 text-center hover:bg-brand-soft transition-all"
             >
-              <div className="w-10 h-10 md:w-14 md:h-14 mx-auto mb-2 md:mb-4 rounded-lg md:rounded-xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+              <div className="w-10 h-10 md:w-14 md:h-14 mx-auto mb-2 md:mb-4 rounded-lg md:rounded-xl bg-brand flex items-center justify-center shadow-card">
                 <benefit.icon className="w-5 h-5 md:w-7 md:h-7 text-white" />
               </div>
-              <h4 className="text-white font-bold text-sm md:text-lg mb-1">
+              <h4 className="text-ink font-bold text-sm md:text-lg mb-1">
                 {benefit.title}
               </h4>
-              <p className="text-zinc-400 text-xs md:text-sm">
+              <p className="text-ink-muted text-xs md:text-sm">
                 {benefit.desc}
               </p>
             </motion.div>
@@ -564,7 +564,7 @@ function ResultsScreen({ recommendations, onRestart }: any) {
         >
           <Link
             href={`/producto/${topMatch.slug}`}
-            className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white px-6 md:px-8 py-4 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg shadow-2xl shadow-blue-500/30 transition-all hover:scale-105 active:scale-95"
+            className="flex items-center justify-center gap-2 bg-brand hover:bg-brand-strong text-white px-6 md:px-8 py-4 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg shadow-card transition-all hover:scale-105 active:scale-95"
           >
             Ver {topMatch.name}
             <ArrowRight className="w-5 h-5" />
@@ -572,7 +572,7 @@ function ResultsScreen({ recommendations, onRestart }: any) {
 
           <button
             onClick={onRestart}
-            className="flex items-center justify-center gap-2 bg-white/5 border-2 border-white/20 text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl font-semibold text-base md:text-lg hover:bg-white/10 transition-all active:scale-95"
+            className="flex items-center justify-center gap-2 bg-surface border-2 border-line text-ink px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl font-semibold text-base md:text-lg hover:bg-surface-soft transition-all active:scale-95"
           >
             <ArrowLeft className="w-5 h-5" />
             Hacer otro test
@@ -585,9 +585,9 @@ function ResultsScreen({ recommendations, onRestart }: any) {
           transition={{ delay: 1.2 }}
           className="text-center mt-6"
         >
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 px-4 py-2 rounded-full text-sm text-zinc-400">
-            <MapPin className="w-4 h-4 text-blue-400" />
-            <span>Villa María, Córdoba • <span className="text-white font-semibold">Envío gratis</span></span>
+          <div className="inline-flex items-center gap-2 bg-brand-soft border border-line px-4 py-2 rounded-full text-sm text-ink-muted">
+            <MapPin className="w-4 h-4 text-brand" />
+            <span>Villa María, Córdoba • <span className="text-ink font-semibold">Envío gratis</span></span>
           </div>
         </motion.div>
       </div>
@@ -602,10 +602,10 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
   const currentStepData = SIMULATOR_STEPS[currentStep]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 py-8 md:py-12 px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-white py-8 md:py-12 px-4 relative overflow-hidden">
       <div className="absolute inset-0 opacity-20 pointer-events-none">
-        <div className="absolute top-10 md:top-20 left-10 md:left-20 w-64 md:w-96 h-64 md:h-96 bg-blue-500 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 md:bottom-20 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-cyan-500 rounded-full blur-3xl" />
+        <div className="absolute top-10 md:top-20 left-10 md:left-20 w-64 md:w-96 h-64 md:h-96 bg-brand-soft rounded-full blur-3xl" />
+        <div className="absolute bottom-10 md:bottom-20 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-brand-soft rounded-full blur-3xl" />
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10">
@@ -614,16 +614,16 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8 md:mb-12"
         >
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 backdrop-blur-xl border border-blue-500/20 px-4 py-2 md:px-5 md:py-3 rounded-full mb-4 md:mb-6 shadow-lg shadow-blue-500/20">
-            <Brain className="w-4 h-4 md:w-5 md:h-5 text-cyan-400" />
-            <span className="text-white font-semibold text-sm md:text-base">
+          <div className="inline-flex items-center gap-2 bg-brand-soft border border-line px-4 py-2 md:px-5 md:py-3 rounded-full mb-4 md:mb-6 shadow-card">
+            <Brain className="w-4 h-4 md:w-5 md:h-5 text-brand" />
+            <span className="text-ink font-semibold text-sm md:text-base">
               Test IA Personalizado • Villa María
             </span>
           </div>
-          <h1 className="text-3xl md:text-5xl lg:text-7xl font-black text-white mb-3 md:mb-4 leading-tight px-4">
+          <h1 className="text-3xl md:text-5xl lg:text-7xl font-black text-ink mb-3 md:mb-4 leading-tight px-4">
             Encontrá tu colchón ideal
           </h1>
-          <p className="text-base md:text-xl text-zinc-300">
+          <p className="text-base md:text-xl text-ink-muted">
             {SIMULATOR_STEPS.length} preguntas • 2 minutos • Precisión del 96%
           </p>
         </motion.div>
@@ -631,19 +631,19 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="mb-6 md:mb-8 bg-gradient-to-br from-zinc-900 to-zinc-950 backdrop-blur-xl border border-blue-500/20 rounded-xl md:rounded-2xl p-4 md:p-6 shadow-xl"
+          className="mb-6 md:mb-8 bg-surface border border-line rounded-xl md:rounded-2xl p-4 md:p-6 shadow-card"
         >
           <div className="flex justify-between items-center mb-3">
-            <span className="text-white font-semibold text-sm md:text-base">
+            <span className="text-ink font-semibold text-sm md:text-base">
               Pregunta {currentStep + 1} de {SIMULATOR_STEPS.length}
             </span>
-            <span className="text-cyan-400 font-bold text-base md:text-lg">
+            <span className="text-brand font-bold text-base md:text-lg">
               {Math.round(progress)}%
             </span>
           </div>
-          <div className="h-2.5 md:h-3 bg-white/10 rounded-full overflow-hidden">
+          <div className="h-2.5 md:h-3 bg-surface-soft rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-400 rounded-full shadow-lg shadow-blue-500/50"
+              className="h-full bg-brand rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.5, ease: "easeOut" }}
@@ -659,12 +659,12 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="bg-gradient-to-br from-zinc-900 to-zinc-950 backdrop-blur-xl border border-blue-500/20 rounded-2xl md:rounded-3xl p-6 md:p-10 mb-6 shadow-2xl scroll-mt-24"
+            className="bg-surface border border-line rounded-2xl md:rounded-3xl p-6 md:p-10 mb-6 shadow-card scroll-mt-24"
           >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white mb-2 md:mb-3 text-center leading-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-ink mb-2 md:mb-3 text-center leading-tight">
               {currentStepData.title}
             </h2>
-            <p className="text-zinc-300 text-center mb-6 md:mb-10 text-sm md:text-lg leading-relaxed">
+            <p className="text-ink-muted text-center mb-6 md:mb-10 text-sm md:text-lg leading-relaxed">
               {currentStepData.subtitle}
             </p>
 
@@ -679,21 +679,21 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.08 }}
                     onClick={() => onSelect(option.value)}
-                    className={`group relative bg-white/5 hover:bg-white/10 border-2 rounded-xl md:rounded-2xl p-4 md:p-6 transition-all duration-300 hover:scale-105 active:scale-95 ${
-                      isSelected 
-                        ? 'border-cyan-400 bg-cyan-500/10 shadow-lg shadow-cyan-500/30' 
-                        : 'border-blue-500/20 hover:border-blue-500/40'
+                    className={`group relative bg-surface hover:bg-surface-soft border-2 rounded-xl md:rounded-2xl p-4 md:p-6 transition-all duration-300 hover:scale-105 active:scale-95 ${
+                      isSelected
+                        ? 'border-brand bg-brand-soft shadow-card'
+                        : 'border-line hover:border-brand'
                     }`}
                   >
                     <div className={`w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 md:mb-4 rounded-xl bg-gradient-to-br ${option.gradient} flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg`}>
                       <option.icon className="w-6 h-6 md:w-7 md:h-7 text-white" />
                     </div>
                     
-                    <div className="font-bold text-lg md:text-xl text-white mb-1.5 md:mb-2">
+                    <div className="font-bold text-lg md:text-xl text-ink mb-1.5 md:mb-2">
                       {option.label}
                     </div>
-                    
-                    <div className="text-xs md:text-sm text-zinc-400 leading-relaxed">
+
+                    <div className="text-xs md:text-sm text-ink-muted leading-relaxed">
                       {option.desc}
                     </div>
 
@@ -701,7 +701,7 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
                       <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="absolute top-2 right-2 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center shadow-lg"
+                        className="absolute top-2 right-2 w-6 h-6 bg-brand rounded-full flex items-center justify-center shadow-card"
                       >
                         <Check className="w-4 h-4 text-white" />
                       </motion.div>
@@ -718,7 +718,7 @@ function QuestionsScreen({ currentStep, progress, data, onSelect, onBack, questi
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onClick={onBack}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white mx-auto transition-colors text-sm md:text-base active:scale-95"
+            className="flex items-center gap-2 text-ink-muted hover:text-ink mx-auto transition-colors text-sm md:text-base active:scale-95"
           >
             <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
             Volver atrás

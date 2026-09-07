@@ -26,11 +26,11 @@ export default async function ArmaTuComboPage() {
   const data = await getComboBuilderData()
 
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-10 text-white sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-white px-4 py-10 text-ink sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="mb-8 text-center sm:text-left">
           <h1 className="text-2xl font-black sm:text-3xl">Armá tu combo</h1>
-          <p className="mt-2 max-w-2xl text-zinc-400">
+          <p className="mt-2 max-w-2xl text-ink-muted">
             Combiná tu colchón con su sommier oficial Piero y sumá almohada o protector. El total es
             el precio real directo de fábrica — sin descuentos inventados.
           </p>

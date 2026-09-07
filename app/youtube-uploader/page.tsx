@@ -15,27 +15,27 @@ export const metadata: Metadata = {
 
 export default function YouTubeUploaderPage() {
   return (
-    <main className="bg-zinc-950 text-zinc-100">
+    <main className="bg-white text-ink">
       <div className="mx-auto max-w-3xl px-6 py-16">
-        <p className="text-sm font-semibold uppercase tracking-wider text-red-500">
+        <p className="text-sm font-semibold uppercase tracking-wider text-brand">
           Azul Colchones
         </p>
-        <h1 className="mt-2 text-3xl font-black text-white sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-black text-ink sm:text-4xl">
           Azul Colchones YouTube Uploader
         </h1>
 
-        <p className="mt-6 text-base leading-relaxed text-zinc-300">
+        <p className="mt-6 text-base leading-relaxed text-ink-muted">
           Herramienta de <strong>Azul Colchones</strong> para subir y administrar videos de
           YouTube mediante la cuenta de YouTube autorizada por el usuario. La aplicación utiliza la
           API de YouTube para permitir la carga y gestión de contenido de video.
         </p>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">¿A quién pertenece esta aplicación?</h2>
-          <p className="mt-3 text-base leading-relaxed text-zinc-300">
+          <h2 className="text-xl font-bold text-ink">¿A quién pertenece esta aplicación?</h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">
             Esta aplicación pertenece y es operada por <strong>Azul Colchones</strong>, distribuidor
             oficial Piero en Villa María, Córdoba (Argentina). El sitio web oficial de la marca es{' '}
-            <a href={SITE} className="text-red-400 underline underline-offset-2 hover:text-red-300">
+            <a href={SITE} className="text-brand underline underline-offset-2 hover:text-brand-strong">
               www.azulcolchones.com
             </a>
             . La aplicación OAuth registrada ante Google se denomina <strong>«Azul Colchones»</strong>{' '}
@@ -44,8 +44,8 @@ export default function YouTubeUploaderPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">Propósito de la aplicación</h2>
-          <p className="mt-3 text-base leading-relaxed text-zinc-300">
+          <h2 className="text-xl font-bold text-ink">Propósito de la aplicación</h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">
             «Azul Colchones YouTube Uploader» permite al equipo de Azul Colchones publicar y
             organizar el material audiovisual de la marca (por ejemplo, videos de productos,
             catálogos y contenido promocional) directamente en su canal de YouTube. Su único
@@ -54,8 +54,8 @@ export default function YouTubeUploaderPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">¿Cómo usa la API de YouTube?</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-zinc-300">
+          <h2 className="text-xl font-bold text-ink">¿Cómo usa la API de YouTube?</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-muted">
             <li>
               El usuario autoriza el acceso a su propia cuenta de YouTube mediante el inicio de
               sesión seguro de Google (OAuth). La aplicación nunca solicita ni almacena la
@@ -74,13 +74,13 @@ export default function YouTubeUploaderPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">Privacidad</h2>
-          <p className="mt-3 text-base leading-relaxed text-zinc-300">
+          <h2 className="text-xl font-bold text-ink">Privacidad</h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">
             El uso y la transferencia de la información recibida de las API de Google se ajustan a
             la{' '}
             <a
               href="https://developers.google.com/terms/api-services-user-data-policy"
-              className="text-red-400 underline underline-offset-2 hover:text-red-300"
+              className="text-brand underline underline-offset-2 hover:text-brand-strong"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -89,7 +89,7 @@ export default function YouTubeUploaderPage() {
             , incluidos los requisitos de uso limitado. Podés consultar nuestra{' '}
             <Link
               href="/privacidad"
-              className="text-red-400 underline underline-offset-2 hover:text-red-300"
+              className="text-brand underline underline-offset-2 hover:text-brand-strong"
             >
               política de privacidad
             </Link>{' '}
@@ -98,14 +98,14 @@ export default function YouTubeUploaderPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-bold text-white">Contacto</h2>
-          <p className="mt-3 text-base leading-relaxed text-zinc-300">
+          <h2 className="text-xl font-bold text-ink">Contacto</h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-muted">
             Azul Colchones — Balerdi 855, Villa María, Córdoba (5900), Argentina.
             <br />
             WhatsApp:{' '}
             <a
               href="https://wa.me/5493534096566"
-              className="text-red-400 underline underline-offset-2 hover:text-red-300"
+              className="text-brand underline underline-offset-2 hover:text-brand-strong"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -114,10 +114,10 @@ export default function YouTubeUploaderPage() {
           </p>
         </section>
 
-        <div className="mt-12 border-t border-zinc-800 pt-6">
+        <div className="mt-12 border-t border-line pt-6">
           <Link
             href="/"
-            className="text-sm text-zinc-400 underline underline-offset-2 hover:text-white"
+            className="text-sm text-ink-muted underline underline-offset-2 hover:text-ink"
           >
             ← Volver a azulcolchones.com
           </Link>

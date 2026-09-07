@@ -99,7 +99,7 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
   )
 
   if (!mattress || !mVariant) {
-    return <p className="text-zinc-400">No hay productos disponibles para armar el combo.</p>
+    return <p className="text-ink-muted">No hay productos disponibles para armar el combo.</p>
   }
 
   const lineItems = [
@@ -119,7 +119,7 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
       <div className="space-y-6">
         {/* Colchón */}
         <section>
-          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-ink-muted">
             1 · Elegí el colchón
           </h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -134,10 +134,10 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
                     if (!stillThere) setMeasure(m.variants[0]?.measure ?? '')
                   }}
                   className={`flex items-center gap-2 rounded-xl border p-2 text-left text-sm transition-colors ${
-                    sel ? 'border-blue-500 bg-blue-500/10 text-white' : 'border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:border-blue-500/40'
+                    sel ? 'border-brand bg-brand-soft text-ink' : 'border-line bg-surface text-ink-muted hover:border-brand'
                   }`}
                 >
-                  <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-md bg-zinc-800">
+                  <span className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-md bg-surface-soft">
                     {m.image && <Image src={m.image} alt={m.name} fill sizes="40px" className="object-cover" />}
                   </span>
                   <span className="leading-tight">{m.name}</span>
@@ -149,7 +149,7 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
 
         {/* Medida */}
         <section>
-          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-zinc-400">2 · Medida</h2>
+          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-ink-muted">2 · Medida</h2>
           <div className="flex flex-wrap gap-2">
             {mattress.variants.map((v) => {
               const sel = v.measure === activeMeasure
@@ -158,11 +158,11 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
                   key={v.id}
                   onClick={() => setMeasure(v.measure)}
                   className={`rounded-xl border px-3 py-2 text-sm transition-colors ${
-                    sel ? 'border-blue-500 bg-blue-500/10 text-white' : 'border-zinc-800 bg-zinc-900/50 text-zinc-300 hover:border-blue-500/40'
+                    sel ? 'border-brand bg-brand-soft text-ink' : 'border-line bg-surface text-ink-muted hover:border-brand'
                   }`}
                 >
                   <span className="font-semibold">{v.measure}</span>
-                  {v.plaza && <span className="ml-1 text-xs text-zinc-500">· {v.plaza}</span>}
+                  {v.plaza && <span className="ml-1 text-xs text-ink-subtle">· {v.plaza}</span>}
                 </button>
               )
             })}
@@ -171,51 +171,51 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
 
         {/* Sommier oficial */}
         <section>
-          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-ink-muted">
             3 · Sommier oficial
           </h2>
           {mattress.sommier ? (
             sommierVariant || mattress.sommier.variants.length > 0 ? (
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/50 p-3">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-line bg-surface p-3">
                 <span className="flex items-center gap-3">
                   <input
                     type="checkbox"
                     checked={includeSommier}
                     onChange={(e) => setIncludeSommier(e.target.checked)}
-                    className="h-5 w-5 accent-blue-600"
+                    className="h-5 w-5 accent-brand"
                   />
-                  <span className="text-white">{mattress.sommier.name}</span>
+                  <span className="text-ink">{mattress.sommier.name}</span>
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-ink-muted">
                   {sommierVariant ? formatARS(sommierVariant.price) : 'Consultar medida'}
                 </span>
               </label>
             ) : (
-              <p className="text-sm text-zinc-500">Consultá disponibilidad del sommier por WhatsApp.</p>
+              <p className="text-sm text-ink-subtle">Consultá disponibilidad del sommier por WhatsApp.</p>
             )
           ) : (
-            <p className="text-sm text-zinc-500">Este modelo no tiene sommier de combo asignado.</p>
+            <p className="text-sm text-ink-subtle">Este modelo no tiene sommier de combo asignado.</p>
           )}
         </section>
 
         {/* Extras */}
         <section>
-          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-zinc-400">
+          <h2 className="mb-3 text-sm font-black uppercase tracking-wider text-ink-muted">
             4 · Sumá extras (opcional)
           </h2>
           <div className="space-y-2">
             {protectorProduct && (
-              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-zinc-800 bg-zinc-900/50 p-3">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-line bg-surface p-3">
                 <span className="flex items-center gap-3">
                   <input
                     type="checkbox"
                     checked={includeProtector}
                     onChange={(e) => setIncludeProtector(e.target.checked)}
-                    className="h-5 w-5 accent-blue-600"
+                    className="h-5 w-5 accent-brand"
                   />
-                  <span className="text-white">{protectorProduct.name}</span>
+                  <span className="text-ink">{protectorProduct.name}</span>
                 </span>
-                <span className="text-zinc-300">
+                <span className="text-ink-muted">
                   {protectorVariant
                     ? formatARS(protectorVariant.price)
                     : variantByMeasure(protectorProduct, activeMeasure)
@@ -224,15 +224,15 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
                 </span>
               </label>
             )}
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-3">
-              <label htmlFor="pillow" className="mb-2 block text-sm text-white">
+            <div className="rounded-xl border border-line bg-surface p-3">
+              <label htmlFor="pillow" className="mb-2 block text-sm text-ink">
                 Almohada
               </label>
               <select
                 id="pillow"
                 value={pillowId}
                 onChange={(e) => setPillowId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white"
+                className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"
               >
                 <option value="">Sin almohada</option>
                 {pillows.map((p) => (
@@ -247,43 +247,43 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
       </div>
 
       {/* Resumen */}
-      <aside className="lg:sticky lg:top-24 h-fit rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-5">
-        <h2 className="mb-3 text-lg font-black text-white">Tu combo</h2>
+      <aside className="lg:sticky lg:top-24 h-fit rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5">
+        <h2 className="mb-3 text-lg font-black text-ink">Tu combo</h2>
         <ul className="space-y-2 text-sm">
           {lineItems.map((li, i) => (
             <li key={i} className="flex justify-between gap-3">
-              <span className="text-zinc-300">
+              <span className="text-ink-muted">
                 {li.label}
-                <span className="block text-xs text-zinc-500">{li.sub}</span>
+                <span className="block text-xs text-ink-subtle">{li.sub}</span>
               </span>
-              <span className="text-white">{formatARS(li.price)}</span>
+              <span className="text-ink">{formatARS(li.price)}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-3 border-t border-zinc-800 pt-3">
+        <div className="mt-3 border-t border-line pt-3">
           {saving > 0 && (
             <div className="mb-1 flex items-center justify-between text-sm">
-              <span className="text-zinc-500">Precio sugerido</span>
-              <span className="text-zinc-500 line-through">{formatARS(totalList)}</span>
+              <span className="text-ink-subtle">Precio sugerido</span>
+              <span className="text-ink-subtle line-through">{formatARS(totalList)}</span>
             </div>
           )}
           <div className="flex items-baseline justify-between">
-            <span className="font-bold text-white">Total combo</span>
-            <span className="text-2xl font-black text-white">{formatARS(total)}</span>
+            <span className="font-bold text-ink">Total combo</span>
+            <span className="text-2xl font-black text-ink">{formatARS(total)}</span>
           </div>
           {saving > 0 && (
-            <p className="mt-1 text-right text-sm font-semibold text-emerald-400">
+            <p className="mt-1 text-right text-sm font-semibold text-wa-strong">
               Ahorrás {formatARS(saving)} ({savingPct}%)
             </p>
           )}
         </div>
-        <p className="mt-1 text-xs text-zinc-400">
+        <p className="mt-1 text-xs text-ink-muted">
           Hasta 12 cuotas con tarjeta · directo de fábrica
         </p>
 
         <button
           onClick={handleAddCombo}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 font-bold text-white transition-colors hover:bg-blue-500"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3 font-bold text-white transition-colors hover:bg-brand-strong"
         >
           {added ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
           {added ? 'Agregado al carrito' : 'Agregar combo al carrito'}
@@ -292,11 +292,11 @@ export default function ComboBuilder({ data }: { data: ComboBuilderData }) {
           href={`https://wa.me/${WHATSAPP}?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 py-3 font-semibold text-white transition-colors hover:bg-zinc-800"
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-wa py-3 font-semibold text-white transition-colors hover:bg-wa-strong"
         >
           <MessageCircle className="h-5 w-5" /> Consultar por WhatsApp
         </a>
-        <p className="mt-3 text-center text-xs text-zinc-500">
+        <p className="mt-3 text-center text-xs text-ink-subtle">
           Entrega inmediata con stock en Villa María y Villa Nueva · sin stock, 24-72 hs
         </p>
       </aside>

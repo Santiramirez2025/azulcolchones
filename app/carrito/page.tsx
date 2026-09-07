@@ -117,10 +117,10 @@ const Icons = {
 
 // ✅ LOADING SKELETON
 const LoadingSkeleton = () => (
-  <div className="min-h-screen pt-20 sm:pt-24 pb-12 sm:pb-16 bg-zinc-950 flex items-center justify-center">
+  <div className="min-h-screen pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white flex items-center justify-center">
     <div className="animate-pulse space-y-4">
-      <div className="h-8 w-48 bg-zinc-800 rounded-lg" />
-      <div className="h-4 w-32 bg-zinc-800 rounded-lg" />
+      <div className="h-8 w-48 bg-surface-softer rounded-lg" />
+      <div className="h-4 w-32 bg-surface-softer rounded-lg" />
     </div>
   </div>
 )
@@ -244,10 +244,10 @@ export default function CarritoPage() {
         }}
       />
 
-      <div className="min-h-screen pt-20 sm:pt-24 pb-12 sm:pb-16 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 relative overflow-x-hidden">
+      <div className="min-h-screen pt-20 sm:pt-24 pb-12 sm:pb-16 bg-white relative overflow-x-hidden">
         {/* Background effects - SOLO DESKTOP */}
-        <div className="hidden md:block fixed inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
-        <div className="hidden md:block fixed inset-0 bg-[linear-gradient(rgba(59,130,246,.02)_1.5px,transparent_1.5px),linear-gradient(90deg,rgba(59,130,246,.02)_1.5px,transparent_1.5px)] bg-[size:64px_64px] pointer-events-none" aria-hidden="true" />
+        <div className="hidden" aria-hidden="true" />
+        <div className="hidden" aria-hidden="true" />
 
         <div className="container relative z-10 mx-auto px-3 sm:px-4">
           {/* Checkout Steps */}
@@ -260,14 +260,14 @@ export default function CarritoPage() {
             className="mb-6 sm:mb-8 md:mb-12"
           >
             <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-cyan-500 flex items-center justify-center shadow-xl shadow-blue-500/30 flex-shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-xl sm:rounded-2xl bg-brand flex items-center justify-center shadow-card flex-shrink-0">
                 <Icons.ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-white" />
               </div>
               <div className="flex-1 min-w-0">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-ink leading-tight">
                   Tu carrito
                 </h1>
-                <p className="text-sm sm:text-base md:text-lg text-zinc-400 mt-0.5 sm:mt-1">
+                <p className="text-sm sm:text-base md:text-lg text-ink-muted mt-0.5 sm:mt-1">
                   {itemCount} {itemCount === 1 ? 'producto' : 'productos'} seleccionado{itemCount !== 1 ? 's' : ''}
                 </p>
               </div>
@@ -275,15 +275,15 @@ export default function CarritoPage() {
             
             {/* Trust indicators - MOBILE STACK */}
             <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-4 md:gap-6 text-xs sm:text-sm">
-              <div className="flex items-center gap-1.5 sm:gap-2 text-emerald-400">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-wa">
                 <Icons.CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                 <span className="font-semibold">Envío gratis Villa María</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 text-blue-400">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-brand">
                 <Icons.Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                 <span className="font-semibold">Pago 100% seguro</span>
               </div>
-              <div className="flex items-center gap-1.5 sm:gap-2 text-cyan-400">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-brand">
                 <Icons.CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
                 <span className="font-semibold">Hasta 12 cuotas</span>
               </div>
@@ -319,11 +319,11 @@ export default function CarritoPage() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 20, height: 0 }}
                         transition={{ delay: index * 0.05 }}
-                        className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-xl sm:rounded-2xl md:rounded-3xl p-3 sm:p-4 md:p-6 border border-blue-500/20 hover:border-blue-400/40 transition-all duration-300 shadow-xl backdrop-blur-sm"
+                        className="bg-surface rounded-xl sm:rounded-2xl md:rounded-3xl p-3 sm:p-4 md:p-6 border border-line hover:border-line-strong transition-all duration-300 shadow-card"
                       >
                         <div className="flex gap-3 sm:gap-4 md:gap-6">
                           {/* Image - MOBILE OPTIMIZED */}
-                          <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 bg-zinc-800 rounded-lg sm:rounded-xl md:rounded-2xl flex-shrink-0 overflow-hidden">
+                          <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 bg-surface-softer rounded-lg sm:rounded-xl md:rounded-2xl flex-shrink-0 overflow-hidden">
                             <Image
                               src={productImage}
                               alt={item.name}
@@ -335,13 +335,13 @@ export default function CarritoPage() {
                             
                             {/* Discount badge */}
                             {hasDiscount && (
-                              <div className="absolute top-1 right-1 sm:top-2 sm:right-2 bg-gradient-to-r from-yellow-500 to-orange-500 text-black text-[9px] sm:text-[10px] md:text-xs font-black px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-lg">
+                              <div className="absolute top-1 right-1 sm:top-2 sm:right-2 bg-red-600 text-white text-[9px] sm:text-[10px] md:text-xs font-black px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-lg">
                                 -{discountPercent}%
                               </div>
                             )}
-                            
+
                             {/* Stock badge */}
-                            <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-emerald-500/90 backdrop-blur-sm text-white text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md flex items-center gap-0.5 sm:gap-1">
+                            <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 bg-wa backdrop-blur-sm text-white text-[8px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md flex items-center gap-0.5 sm:gap-1">
                               <Icons.Package className="w-2 h-2 sm:w-2.5 sm:h-2.5" />
                               Stock
                             </div>
@@ -351,16 +351,16 @@ export default function CarritoPage() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-start justify-between mb-2 sm:mb-3 md:mb-4">
                               <div className="flex-1 min-w-0 pr-2">
-                                <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-black text-white mb-1 sm:mb-2 line-clamp-2">
+                                <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-black text-ink mb-1 sm:mb-2 line-clamp-2">
                                   {item.name}
                                 </h3>
                                 <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs md:text-sm">
-                                  <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 bg-blue-500/20 text-blue-300 rounded-md sm:rounded-lg font-semibold">
+                                  <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 bg-brand-soft text-brand rounded-md sm:rounded-lg font-semibold">
                                     <Icons.TrendingUp className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                                     {item.size}
                                   </span>
                                   {item.variant && (
-                                    <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 bg-cyan-500/20 text-cyan-300 rounded-md sm:rounded-lg font-semibold">
+                                    <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 bg-brand-soft text-brand rounded-md sm:rounded-lg font-semibold">
                                       {item.variant}
                                     </span>
                                   )}
@@ -371,7 +371,7 @@ export default function CarritoPage() {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={() => removeItem(item.id)}
-                                className="p-1.5 sm:p-2 text-zinc-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors flex-shrink-0"
+                                className="p-1.5 sm:p-2 text-ink-muted hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0"
                                 aria-label="Eliminar producto"
                               >
                                 <Icons.Trash2 className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -385,22 +385,22 @@ export default function CarritoPage() {
                                   whileHover={{ scale: 1.1 }}
                                   whileTap={{ scale: 0.9 }}
                                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                  className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 border-2 border-blue-500/20 rounded-lg flex items-center justify-center hover:border-blue-500 hover:bg-blue-500/20 transition-all text-white"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 border-2 border-line rounded-lg flex items-center justify-center hover:border-brand hover:bg-brand-soft transition-all text-ink"
                                   disabled={item.quantity <= 1}
                                   aria-label="Disminuir cantidad"
                                 >
                                   <Icons.Minus className="w-3 h-3 sm:w-4 sm:h-4" />
                                 </motion.button>
                                 
-                                <span className="font-black text-white w-6 sm:w-8 md:w-10 text-center text-sm sm:text-base md:text-lg tabular-nums">
+                                <span className="font-black text-ink w-6 sm:w-8 md:w-10 text-center text-sm sm:text-base md:text-lg tabular-nums">
                                   {item.quantity}
                                 </span>
-                                
+
                                 <motion.button
                                   whileHover={{ scale: 1.1 }}
                                   whileTap={{ scale: 0.9 }}
                                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                  className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 border-2 border-blue-500/20 rounded-lg flex items-center justify-center hover:border-blue-500 hover:bg-blue-500/20 transition-all text-white"
+                                  className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 border-2 border-line rounded-lg flex items-center justify-center hover:border-brand hover:bg-brand-soft transition-all text-ink"
                                   aria-label="Aumentar cantidad"
                                 >
                                   <Icons.Plus className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -410,11 +410,11 @@ export default function CarritoPage() {
                               {/* Price - MOBILE OPTIMIZED */}
                               <div className="text-right">
                                 {hasDiscount && (
-                                  <p className="text-[10px] sm:text-xs md:text-sm text-zinc-500 line-through mb-0.5 sm:mb-1">
+                                  <p className="text-[10px] sm:text-xs md:text-sm text-ink-subtle line-through mb-0.5 sm:mb-1">
                                     {formatARS(item.originalPrice! * item.quantity)}
                                   </p>
                                 )}
-                                <p className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 bg-clip-text text-transparent">
+                                <p className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-ink">
                                   {formatARS(item.price * item.quantity)}
                                 </p>
                               </div>
@@ -435,17 +435,17 @@ export default function CarritoPage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 border border-blue-500/20 shadow-2xl backdrop-blur-sm"
+                    className="bg-surface rounded-xl sm:rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 border border-line shadow-card"
                   >
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
-                      <Icons.Package className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-black text-ink mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+                      <Icons.Package className="w-5 h-5 sm:w-6 sm:h-6 text-brand" />
                       Resumen
                     </h3>
 
                     {/* Coupon Input - MOBILE OPTIMIZED */}
-                    <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-white/5 rounded-lg sm:rounded-xl border border-blue-500/20">
-                      <label className="block text-xs sm:text-sm font-bold text-white mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
-                        <Icons.Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400" />
+                    <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-surface-soft rounded-lg sm:rounded-xl border border-line">
+                      <label className="block text-xs sm:text-sm font-bold text-ink mb-2 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+                        <Icons.Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand" />
                         ¿Tenés un cupón?
                       </label>
                       <div className="flex gap-2">
@@ -459,7 +459,7 @@ export default function CarritoPage() {
                             }}
                             onKeyPress={(e) => e.key === 'Enter' && handleApplyCoupon()}
                             placeholder="CÓDIGO"
-                            className="w-full px-3 sm:px-4 py-2 sm:py-2.5 md:py-3 bg-zinc-800 border-2 border-blue-500/20 rounded-lg sm:rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all uppercase font-mono text-xs sm:text-sm text-white placeholder-zinc-500"
+                            className="w-full px-3 sm:px-4 py-2 sm:py-2.5 md:py-3 bg-white border-2 border-line rounded-lg sm:rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 transition-all uppercase font-mono text-xs sm:text-sm text-ink placeholder:text-ink-subtle"
                             disabled={!!coupon}
                           />
                         </div>
@@ -470,7 +470,7 @@ export default function CarritoPage() {
                             whileTap={{ scale: 0.98 }}
                             onClick={handleApplyCoupon}
                             disabled={isApplyingCoupon || !couponCode.trim()}
-                            className="px-4 sm:px-6 py-2 sm:py-2.5 md:py-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm hover:from-blue-500 hover:to-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-blue-500/30 disabled:shadow-none"
+                            className="px-4 sm:px-6 py-2 sm:py-2.5 md:py-3 bg-brand hover:bg-brand-strong text-white rounded-lg sm:rounded-xl font-bold text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-card disabled:shadow-none"
                           >
                             {isApplyingCoupon ? '...' : 'OK'}
                           </motion.button>
@@ -479,7 +479,7 @@ export default function CarritoPage() {
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                             onClick={removeCoupon}
-                            className="px-3 sm:px-4 py-2 sm:py-2.5 md:py-3 bg-red-500 text-white rounded-lg sm:rounded-xl font-bold hover:bg-red-600 transition-all flex items-center shadow-lg"
+                            className="px-3 sm:px-4 py-2 sm:py-2.5 md:py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg sm:rounded-xl font-bold transition-all flex items-center shadow-card"
                             aria-label="Eliminar cupón"
                           >
                             <Icons.X className="w-4 h-4" />
@@ -491,7 +491,7 @@ export default function CarritoPage() {
                         <motion.p
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="text-xs text-red-400 mt-2 flex items-center gap-1"
+                          className="text-xs text-red-600 mt-2 flex items-center gap-1"
                         >
                           <Icons.X className="w-3 h-3" />
                           {couponError}
@@ -502,7 +502,7 @@ export default function CarritoPage() {
                         <motion.div
                           initial={{ opacity: 0, scale: 0.9 }}
                           animate={{ opacity: 1, scale: 1 }}
-                          className="mt-2 sm:mt-3 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-bold"
+                          className="mt-2 sm:mt-3 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-wa-soft border border-line text-wa-strong rounded-lg text-xs font-bold"
                         >
                           <Icons.CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                           Cupón {coupon.code} aplicado
@@ -511,19 +511,19 @@ export default function CarritoPage() {
                     </div>
 
                     {/* Price Breakdown - MOBILE OPTIMIZED */}
-                    <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-blue-500/20">
-                      <div className="flex justify-between text-zinc-400">
+                    <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-line">
+                      <div className="flex justify-between text-ink-muted">
                         <span className="text-xs sm:text-sm md:text-base">Subtotal</span>
-                        <span className="font-bold text-white text-xs sm:text-sm md:text-base">
+                        <span className="font-bold text-ink text-xs sm:text-sm md:text-base">
                           {formatARS(subtotal)}
                         </span>
                       </div>
-                      
+
                       {discount > 0 && (
                         <motion.div
                           initial={{ opacity: 0, y: -5 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="flex justify-between text-emerald-400"
+                          className="flex justify-between text-wa"
                         >
                           <span className="text-xs sm:text-sm md:text-base flex items-center gap-1.5 sm:gap-2">
                             <Icons.Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -535,30 +535,30 @@ export default function CarritoPage() {
                         </motion.div>
                       )}
                       
-                      <div className="flex justify-between text-zinc-400">
+                      <div className="flex justify-between text-ink-muted">
                         <span className="text-xs sm:text-sm md:text-base flex items-center gap-1.5 sm:gap-2">
                           <Icons.Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                           Envío
                         </span>
                         <span className="font-bold text-xs sm:text-sm md:text-base">
                           {shipping === 0 ? (
-                            <span className="text-emerald-400 font-black">GRATIS</span>
+                            <span className="text-wa font-black">GRATIS</span>
                           ) : (
-                            <span className="text-white">{formatARS(shipping)}</span>
+                            <span className="text-ink">{formatARS(shipping)}</span>
                           )}
                         </span>
                       </div>
                     </div>
 
                     {/* INFO DE CUOTAS - HONESTO (sin montos ni %) */}
-                    <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-blue-500/20">
-                      <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg sm:rounded-xl">
-                        <Icons.CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+                    <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-line">
+                      <div className="flex items-start gap-2 sm:gap-3 p-3 sm:p-4 bg-brand-soft border border-line rounded-lg sm:rounded-xl">
+                        <Icons.CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-brand flex-shrink-0 mt-0.5" />
                         <div>
-                          <span className="text-white font-bold block text-xs sm:text-sm">
+                          <span className="text-ink font-bold block text-xs sm:text-sm">
                             {TEXTO_CUOTAS}
                           </span>
-                          <span className="text-[10px] sm:text-xs text-zinc-400">
+                          <span className="text-[10px] sm:text-xs text-ink-muted">
                             El interés lo define Mercado Pago en el checkout
                           </span>
                         </div>
@@ -566,15 +566,15 @@ export default function CarritoPage() {
                     </div>
 
                     {/* Total a pagar (precio de contado) */}
-                    <div className="flex justify-between items-center mb-4 sm:mb-6 p-3 sm:p-4 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-lg sm:rounded-xl border border-blue-500/20">
+                    <div className="flex justify-between items-center mb-4 sm:mb-6 p-3 sm:p-4 bg-brand-soft rounded-lg sm:rounded-xl border border-line">
                       <div>
-                        <span className="text-xs sm:text-sm text-zinc-400 block mb-0.5 sm:mb-1">
+                        <span className="text-xs sm:text-sm text-ink-muted block mb-0.5 sm:mb-1">
                           Total a pagar
                         </span>
-                        <span className="text-base sm:text-lg md:text-xl font-bold text-white">Total</span>
+                        <span className="text-base sm:text-lg md:text-xl font-bold text-ink">Total</span>
                       </div>
                       <div className="text-right">
-                        <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 bg-clip-text text-transparent">
+                        <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black text-ink">
                           {formatARS(baseTotal)}
                         </span>
                       </div>
@@ -585,30 +585,30 @@ export default function CarritoPage() {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setCheckoutStep(2)}
-                      className="w-full py-3.5 sm:py-4 md:py-5 bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 bg-[length:200%_100%] hover:bg-[position:100%_0] text-white rounded-xl sm:rounded-2xl font-black text-sm sm:text-base md:text-lg shadow-2xl shadow-blue-500/50 transition-all duration-500 flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4"
+                      className="w-full py-3.5 sm:py-4 md:py-5 bg-brand hover:bg-brand-strong text-white rounded-xl sm:rounded-2xl font-black text-sm sm:text-base md:text-lg shadow-card transition-all duration-500 flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4"
                     >
                       <span>Finalizar compra</span>
                       <Icons.ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                     </motion.button>
 
                     <Link href="/catalogo">
-                      <button className="w-full py-3 sm:py-4 bg-white/5 hover:bg-white/10 border border-blue-500/20 text-white rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all">
+                      <button className="w-full py-3 sm:py-4 bg-surface-soft hover:bg-surface-softer border border-line text-ink rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all">
                         Seguir comprando
                       </button>
                     </Link>
 
                     {/* Security badges - MOBILE OPTIMIZED */}
-                    <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-blue-500/20 space-y-2 sm:space-y-3">
-                      <div className="flex items-center gap-2 sm:gap-3 text-zinc-400 text-xs sm:text-sm">
-                        <Icons.Shield className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 flex-shrink-0" />
+                    <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-line space-y-2 sm:space-y-3">
+                      <div className="flex items-center gap-2 sm:gap-3 text-ink-muted text-xs sm:text-sm">
+                        <Icons.Shield className="w-4 h-4 sm:w-5 sm:h-5 text-wa flex-shrink-0" />
                         <span>Pago 100% seguro con MercadoPago</span>
                       </div>
-                      <div className="flex items-center gap-2 sm:gap-3 text-zinc-400 text-xs sm:text-sm">
-                        <Icons.Clock className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0" />
+                      <div className="flex items-center gap-2 sm:gap-3 text-ink-muted text-xs sm:text-sm">
+                        <Icons.Clock className="w-4 h-4 sm:w-5 sm:h-5 text-brand flex-shrink-0" />
                         <span>Entrega en 3 a 6 días hábiles</span>
                       </div>
-                      <div className="flex items-center gap-2 sm:gap-3 text-zinc-400 text-xs sm:text-sm">
-                        <Icons.Package className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 flex-shrink-0" />
+                      <div className="flex items-center gap-2 sm:gap-3 text-ink-muted text-xs sm:text-sm">
+                        <Icons.Package className="w-4 h-4 sm:w-5 sm:h-5 text-brand flex-shrink-0" />
                         <span>Devolución gratuita 100 noches</span>
                       </div>
                     </div>

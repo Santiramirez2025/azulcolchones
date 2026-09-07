@@ -410,17 +410,17 @@ function generateOrganizationSchema() {
 // ============================================================================
 function ProductPageSkeleton() {
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950">
+    <div className="min-h-screen w-full bg-white">
       {/* Background - Desktop only */}
-      <div className="hidden md:block fixed inset-0 bg-gradient-to-b from-violet-500/5 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
+      <div className="hidden md:block fixed inset-0 bg-transparent pointer-events-none" aria-hidden="true" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 md:py-8">
         {/* Breadcrumbs */}
         <div className="py-3 sm:py-4 mb-4 sm:mb-6">
           <div className="flex items-center gap-2 animate-pulse">
-            <div className="h-4 w-16 bg-violet-500/20 rounded" />
-            <div className="h-4 w-4 bg-violet-500/10 rounded" />
-            <div className="h-4 w-24 bg-violet-500/20 rounded" />
+            <div className="h-4 w-16 bg-surface-softer rounded" />
+            <div className="h-4 w-4 bg-surface-soft rounded" />
+            <div className="h-4 w-24 bg-surface-softer rounded" />
           </div>
         </div>
 
@@ -428,29 +428,29 @@ function ProductPageSkeleton() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 animate-pulse">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className="aspect-square w-full bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 rounded-2xl border border-violet-500/20" />
+            <div className="aspect-square w-full bg-surface-soft rounded-2xl border border-line" />
             <div className="grid grid-cols-4 gap-3">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="aspect-square bg-violet-500/10 border border-violet-500/20 rounded-lg" />
+                <div key={i} className="aspect-square bg-surface-soft border border-line rounded-lg" />
               ))}
             </div>
           </div>
 
           {/* Product Info */}
           <div className="space-y-6">
-            <div className="h-8 bg-violet-500/20 rounded-lg w-3/4" />
-            <div className="h-6 bg-violet-500/10 rounded w-1/2" />
+            <div className="h-8 bg-surface-softer rounded-lg w-3/4" />
+            <div className="h-6 bg-surface-soft rounded w-1/2" />
             
             {/* Price Box */}
-            <div className="p-6 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 border border-violet-500/20 rounded-2xl space-y-3">
-              <div className="h-12 bg-violet-500/20 rounded-lg w-2/3" />
-              <div className="h-4 bg-violet-500/10 rounded w-1/2" />
+            <div className="p-6 bg-surface-soft border border-line rounded-2xl space-y-3">
+              <div className="h-12 bg-surface-softer rounded-lg w-2/3" />
+              <div className="h-4 bg-surface-soft rounded w-1/2" />
             </div>
             
             {/* Buttons */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="h-14 bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 rounded-xl" />
-              <div className="h-14 bg-violet-500/10 rounded-xl" />
+              <div className="h-14 bg-surface-softer rounded-xl" />
+              <div className="h-14 bg-surface-soft rounded-xl" />
             </div>
           </div>
         </div>

@@ -24,14 +24,14 @@ interface Section {
 
 const HeaderSection = memo(() => (
   <header className="text-center mb-16">
-    <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl mb-6 border border-cyan-500/30">
-      <FileText className="w-10 h-10 text-cyan-400" aria-hidden="true" />
+    <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-soft rounded-2xl mb-6 border border-line">
+      <FileText className="w-10 h-10 text-brand" aria-hidden="true" />
     </div>
-    <h1 className="text-4xl md:text-6xl font-black text-white mb-4 bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+    <h1 className="text-4xl md:text-6xl font-black text-ink mb-4">
       Términos y Condiciones
     </h1>
-    <p className="text-zinc-400 text-lg mb-2">Azul Colchones - Villa María, Córdoba</p>
-    <p className="text-zinc-500 text-sm">
+    <p className="text-ink-muted text-lg mb-2">Azul Colchones - Villa María, Córdoba</p>
+    <p className="text-ink-subtle text-sm">
       Última actualización: <time dateTime="2024-11-01">Noviembre 2024</time>
     </p>
   </header>
@@ -39,17 +39,17 @@ const HeaderSection = memo(() => (
 HeaderSection.displayName = 'HeaderSection'
 
 const ImportantNotice = memo(() => (
-  <div className="bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border-2 border-blue-500/30 rounded-2xl p-6 mb-12">
+  <div className="bg-brand-soft border-2 border-line rounded-2xl p-6 mb-12">
     <div className="flex items-start gap-4">
-      <div className="flex-shrink-0 w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
-        <Shield className="w-6 h-6 text-blue-400" aria-hidden="true" />
+      <div className="flex-shrink-0 w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center">
+        <Shield className="w-6 h-6 text-brand" aria-hidden="true" />
       </div>
       <div>
-        <h3 className="text-lg font-bold text-white mb-2">Protección al Consumidor Argentino</h3>
-        <p className="text-sm text-zinc-300 leading-relaxed">
+        <h3 className="text-lg font-bold text-ink mb-2">Protección al Consumidor Argentino</h3>
+        <p className="text-sm text-ink-muted leading-relaxed">
           Todos nuestros términos y condiciones están elaborados en conformidad con la 
-          <strong className="text-blue-400"> Ley 24.240 de Defensa del Consumidor</strong>, 
-          <strong className="text-blue-400"> Ley 25.326 de Protección de Datos Personales</strong> y demás 
+          <strong className="text-brand"> Ley 24.240 de Defensa del Consumidor</strong>, 
+          <strong className="text-brand"> Ley 25.326 de Protección de Datos Personales</strong> y demás 
           normativas vigentes en la República Argentina. Tus derechos como consumidor están plenamente garantizados.
         </p>
       </div>
@@ -59,25 +59,25 @@ const ImportantNotice = memo(() => (
 ImportantNotice.displayName = 'ImportantNotice'
 
 const SectionCard = memo(({ section }: { section: Section }) => (
-  <article className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl p-6 hover:border-cyan-500/30 transition-all">
+  <article className="bg-surface border border-line rounded-2xl p-6 hover:border-brand transition-all">
     <div className="flex items-center gap-3 mb-4">
-      <div className="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
-        <section.icon className="w-6 h-6 text-cyan-400" aria-hidden="true" />
+      <div className="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center flex-shrink-0">
+        <section.icon className="w-6 h-6 text-brand" aria-hidden="true" />
       </div>
-      <h2 className="text-xl font-bold text-white">{section.title}</h2>
+      <h2 className="text-xl font-bold text-ink">{section.title}</h2>
     </div>
     
     {section.items ? (
       <ul className="space-y-2" role="list">
         {section.items.map((item, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm text-zinc-300">
-            <span className="text-cyan-400 mt-1 flex-shrink-0" aria-hidden="true">•</span>
+          <li key={i} className="flex items-start gap-2 text-sm text-ink-muted">
+            <span className="text-brand mt-1 flex-shrink-0" aria-hidden="true">•</span>
             <span>{item}</span>
           </li>
         ))}
       </ul>
     ) : (
-      <p className="text-sm text-zinc-300 leading-relaxed">
+      <p className="text-sm text-ink-muted leading-relaxed">
         {section.content}
       </p>
     )}
@@ -87,28 +87,28 @@ SectionCard.displayName = 'SectionCard'
 
 const ContactSection = memo(() => (
   <section 
-    className="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 rounded-2xl p-8 mb-8"
+    className="bg-brand-soft border border-line rounded-2xl p-8 mb-8"
     aria-labelledby="contact-heading"
   >
     <div className="text-center mb-6">
-      <h2 id="contact-heading" className="text-2xl font-bold text-white mb-2">
+      <h2 id="contact-heading" className="text-2xl font-bold text-ink mb-2">
         ¿Preguntas sobre los términos?
       </h2>
-      <p className="text-zinc-300">Estamos en Villa María para ayudarte</p>
+      <p className="text-ink-muted">Estamos en Villa María para ayudarte</p>
     </div>
     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
       <a 
         href="https://wa.me/5493534096566"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-lg shadow-emerald-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        className="inline-flex items-center gap-2 bg-wa hover:bg-wa-strong text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-wa"
       >
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
         WhatsApp: +54 9 3534 09-6566
       </a>
       <a 
         href="mailto:info@azulcolchones.com.ar"
-        className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-xl font-semibold transition-all border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        className="inline-flex items-center gap-2 bg-brand hover:bg-brand-strong text-white px-6 py-3 rounded-xl font-semibold transition-all border border-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <Mail className="w-5 h-5" aria-hidden="true" />
         info@azulcolchones.com.ar
@@ -124,48 +124,48 @@ const LegalLinks = memo(() => (
       href="https://www.argentina.gob.ar/defensadelconsumidor"
       target="_blank"
       rel="noopener noreferrer"
-      className="bg-zinc-900 border border-white/10 rounded-xl p-4 hover:border-blue-500/30 transition-all text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className="bg-surface border border-line rounded-xl p-4 hover:border-brand transition-all text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
-      <Shield className="w-8 h-8 text-blue-400 mx-auto mb-2" aria-hidden="true" />
-      <p className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+      <Shield className="w-8 h-8 text-brand mx-auto mb-2" aria-hidden="true" />
+      <p className="text-sm font-semibold text-ink group-hover:text-brand transition-colors">
         Defensa del Consumidor
       </p>
-      <p className="text-xs text-zinc-500 mt-1">Conocé tus derechos</p>
+      <p className="text-xs text-ink-subtle mt-1">Conocé tus derechos</p>
     </a>
     <Link 
       href="/privacidad"
-      className="bg-zinc-900 border border-white/10 rounded-xl p-4 hover:border-blue-500/30 transition-all text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+      className="bg-surface border border-line rounded-xl p-4 hover:border-brand transition-all text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
-      <Scale className="w-8 h-8 text-cyan-400 mx-auto mb-2" aria-hidden="true" />
-      <p className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors">
+      <Scale className="w-8 h-8 text-brand mx-auto mb-2" aria-hidden="true" />
+      <p className="text-sm font-semibold text-ink group-hover:text-brand transition-colors">
         Política de Privacidad
       </p>
-      <p className="text-xs text-zinc-500 mt-1">Protección de datos</p>
+      <p className="text-xs text-ink-subtle mt-1">Protección de datos</p>
     </Link>
     <Link 
       href="/preguntas-frecuentes"
-      className="bg-zinc-900 border border-white/10 rounded-xl p-4 hover:border-blue-500/30 transition-all text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+      className="bg-surface border border-line rounded-xl p-4 hover:border-brand transition-all text-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
     >
-      <FileText className="w-8 h-8 text-violet-400 mx-auto mb-2" aria-hidden="true" />
-      <p className="text-sm font-semibold text-white group-hover:text-violet-400 transition-colors">
+      <FileText className="w-8 h-8 text-brand mx-auto mb-2" aria-hidden="true" />
+      <p className="text-sm font-semibold text-ink group-hover:text-brand transition-colors">
         Preguntas Frecuentes
       </p>
-      <p className="text-xs text-zinc-500 mt-1">Resolvé tus dudas</p>
+      <p className="text-xs text-ink-subtle mt-1">Resolvé tus dudas</p>
     </Link>
   </nav>
 ))
 LegalLinks.displayName = 'LegalLinks'
 
 const FooterNote = memo(() => (
-  <footer className="bg-zinc-900/50 border border-white/10 rounded-xl p-6 text-center">
-    <p className="text-sm text-zinc-400 leading-relaxed">
-      <strong className="text-white">Importante:</strong> Al realizar una compra en Azul Colchones, 
+  <footer className="bg-surface border border-line rounded-xl p-6 text-center">
+    <p className="text-sm text-ink-muted leading-relaxed">
+      <strong className="text-ink">Importante:</strong> Al realizar una compra en Azul Colchones, 
       aceptás automáticamente estos términos y condiciones. Te recomendamos leer detenidamente este 
       documento antes de efectuar tu compra. Si tenés alguna duda, no dudes en consultarnos por WhatsApp 
       o visitarnos en nuestro local de Villa María, Córdoba.
     </p>
-    <div className="mt-4 pt-4 border-t border-white/10">
-      <address className="text-xs text-zinc-500 not-italic">
+    <div className="mt-4 pt-4 border-t border-line">
+      <address className="text-xs text-ink-subtle not-italic">
         Domicilio Legal: Balerdi 855, Villa María, Córdoba, Argentina
       </address>
     </div>
@@ -174,17 +174,17 @@ const FooterNote = memo(() => (
 FooterNote.displayName = 'FooterNote'
 
 const MobileBottomBar = memo(() => (
-  <aside className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-blue-600 to-cyan-500 p-4 lg:hidden z-50 shadow-2xl">
+  <aside className="fixed bottom-0 left-0 right-0 bg-brand p-4 lg:hidden z-50 shadow-2xl">
     <div className="container mx-auto flex items-center justify-between gap-4">
       <div className="flex-1">
         <p className="text-white font-bold text-sm">¿Dudas legales?</p>
-        <p className="text-blue-100 text-xs">Consultanos sin cargo</p>
+        <p className="text-white/80 text-xs">Consultanos sin cargo</p>
       </div>
       <a
         href="https://wa.me/5493534096566"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-shrink-0 bg-white text-blue-600 px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-blue-50 transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="flex-shrink-0 bg-white text-brand px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-surface-soft transition-all flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         <MessageCircle className="w-4 h-4" aria-hidden="true" />
         Chatear
@@ -278,7 +278,7 @@ export function TerminosClient() {
   ], [])
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 pt-32 pb-20">
+    <main className="min-h-screen bg-white pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-5xl">
         <HeaderSection />
         <ImportantNotice />

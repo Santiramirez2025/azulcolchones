@@ -38,7 +38,7 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
   const paid = order?.paymentStatus === 'paid'
 
   return (
-    <main className="min-h-screen bg-zinc-950 flex items-center justify-center px-4 py-12 sm:py-16">
+    <main className="min-h-screen bg-surface-soft flex items-center justify-center px-4 py-12 sm:py-16">
       {paid && <ClearCartOnMount />}
       {paid && order && (
         <PurchaseTracker

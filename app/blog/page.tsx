@@ -235,9 +235,9 @@ export default function BlogPage() {
         }}
       />
       
-      <div className="min-h-screen w-full bg-zinc-950 overflow-x-hidden antialiased">
+      <div className="min-h-screen w-full bg-white overflow-x-hidden antialiased">
         {/* Hero */}
-        <section ref={heroRef} className="w-full border-b border-zinc-800/50">
+        <section ref={heroRef} className="w-full border-b border-line">
           <motion.div style={{ y: heroY, opacity: heroOpacity }}>
             <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
               <motion.div
@@ -245,16 +245,16 @@ export default function BlogPage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center max-w-4xl mx-auto"
               >
-                <div className="inline-flex items-center gap-2 bg-zinc-800/50 border border-zinc-700/50 px-4 py-2 rounded-full mb-6">
-                  <BookOpen className="w-4 h-4 text-zinc-400" />
-                  <span className="text-zinc-300 font-medium text-sm">Guía del Descanso Premium</span>
+                <div className="inline-flex items-center gap-2 bg-surface-soft border border-line px-4 py-2 rounded-full mb-6">
+                  <BookOpen className="w-4 h-4 text-ink-muted" />
+                  <span className="text-ink-muted font-medium text-sm">Guía del Descanso Premium</span>
                 </div>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-6 leading-tight">
                   Todo sobre descanso perfecto
                 </h1>
                 
-                <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
+                <p className="text-lg text-ink-muted max-w-2xl mx-auto">
                   Consejos respaldados por la ciencia sobre sueño saludable, ergonomía y bienestar
                 </p>
               </motion.div>
@@ -269,13 +269,13 @@ export default function BlogPage() {
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-4"
+                className="bg-surface border border-line rounded-xl p-4"
               >
                 <div className="flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <Lightbulb className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="text-sm font-semibold text-amber-300 mb-1">💡 Tu consejo del día</h3>
-                    <p className="text-sm text-zinc-300">{dailyTip}</p>
+                    <h3 className="text-sm font-semibold text-brand mb-1">💡 Tu consejo del día</h3>
+                    <p className="text-sm text-ink-muted">{dailyTip}</p>
                   </div>
                 </div>
               </motion.div>
@@ -284,36 +284,36 @@ export default function BlogPage() {
         )}
 
         {/* Ritual */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center">
-                  <Moon className="w-6 h-6 text-zinc-300" />
+                <div className="w-12 h-12 bg-surface-soft rounded-xl flex items-center justify-center">
+                  <Moon className="w-6 h-6 text-ink-muted" />
                 </div>
                 <div>
-                  <h2 className="text-3xl font-bold text-white">Tu momento del descanso</h2>
-                  <p className="text-sm text-zinc-400 mt-1">Completa los pasos para un sueño perfecto</p>
+                  <h2 className="text-3xl font-bold text-ink">Tu momento del descanso</h2>
+                  <p className="text-sm text-ink-muted mt-1">Completa los pasos para un sueño perfecto</p>
                 </div>
               </div>
               
-              <div className="flex items-center gap-3 bg-zinc-800/50 border border-zinc-700/50 rounded-xl px-5 py-3">
-                <Trophy className={`w-6 h-6 ${progressPercentage === 100 ? 'text-amber-400' : 'text-zinc-600'}`} />
+              <div className="flex items-center gap-3 bg-surface-soft border border-line rounded-xl px-5 py-3">
+                <Trophy className={`w-6 h-6 ${progressPercentage === 100 ? 'text-brand' : 'text-ink-subtle'}`} />
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-white">{completedSteps}/{totalSteps}</div>
-                  <div className="text-xs text-zinc-500">completados</div>
+                  <div className="text-2xl font-bold text-ink">{completedSteps}/{totalSteps}</div>
+                  <div className="text-xs text-ink-subtle">completados</div>
                 </div>
               </div>
             </div>
 
             {/* Progress Bar */}
             <div className="mb-8">
-              <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+              <div className="h-2 bg-surface-soft rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${progressPercentage}%` }}
                   transition={{ duration: 0.5 }}
-                  className="h-full bg-zinc-300 rounded-full"
+                  className="h-full bg-brand rounded-full"
                 />
               </div>
             </div>
@@ -330,18 +330,18 @@ export default function BlogPage() {
                     onClick={() => setCurrentStep(index)}
                     className={`p-6 rounded-xl transition-all ${
                       step.completed
-                        ? 'bg-zinc-800 border-2 border-zinc-700'
+                        ? 'bg-surface border-2 border-line'
                         : isActive
-                        ? 'bg-zinc-800/50 border-2 border-zinc-600'
-                        : 'bg-zinc-800/30 border border-zinc-800 hover:bg-zinc-800/40'
+                        ? 'bg-surface-soft border-2 border-brand'
+                        : 'bg-surface border border-line hover:bg-surface-soft'
                     }`}
                   >
                     <div className={`w-12 h-12 mx-auto mb-3 rounded-xl flex items-center justify-center ${
-                      step.completed ? 'bg-zinc-700' : 'bg-zinc-800/50'
+                      step.completed ? 'bg-brand-soft' : 'bg-surface-soft'
                     }`}>
-                      <Icon className={`w-6 h-6 ${step.completed || isActive ? 'text-white' : 'text-zinc-500'}`} />
+                      <Icon className={`w-6 h-6 ${step.completed || isActive ? 'text-brand' : 'text-ink-subtle'}`} />
                     </div>
-                    <h3 className={`text-sm font-semibold ${step.completed || isActive ? 'text-white' : 'text-zinc-400'}`}>
+                    <h3 className={`text-sm font-semibold ${step.completed || isActive ? 'text-ink' : 'text-ink-muted'}`}>
                       {step.title}
                     </h3>
                   </button>
@@ -355,15 +355,15 @@ export default function BlogPage() {
                 key={currentStep}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-8"
+                className="bg-surface border border-line rounded-xl p-8"
               >
                 <div className="grid lg:grid-cols-2 gap-8">
                   <div>
-                    <h3 className="text-2xl font-bold text-white mb-4">
+                    <h3 className="text-2xl font-bold text-ink mb-4">
                       {ritualSteps[currentStep].title}
                     </h3>
                     
-                    <p className="text-zinc-300 mb-6">
+                    <p className="text-ink-muted mb-6">
                       {ritualSteps[currentStep].description}
                     </p>
 
@@ -372,8 +372,8 @@ export default function BlogPage() {
                       <div className="space-y-6">
                         {breathingCycles > 0 && (
                           <div className="text-center">
-                            <div className="text-sm text-zinc-400 mb-1">Ciclos completados</div>
-                            <div className="text-3xl font-bold text-white">{breathingCycles}</div>
+                            <div className="text-sm text-ink-muted mb-1">Ciclos completados</div>
+                            <div className="text-3xl font-bold text-ink">{breathingCycles}</div>
                           </div>
                         )}
 
@@ -388,7 +388,7 @@ export default function BlogPage() {
                               duration: breathingPhase === 'inhale' ? 4 : breathingPhase === 'exhale' ? 8 : 7,
                               ease: "easeInOut"
                             }}
-                            className="w-32 h-32 rounded-full bg-zinc-700 flex items-center justify-center"
+                            className="w-32 h-32 rounded-full bg-brand flex items-center justify-center"
                           >
                             <div className="text-white text-center">
                               <div className="text-sm font-medium mb-1">
@@ -409,7 +409,7 @@ export default function BlogPage() {
 
                         <button
                           onClick={toggleBreathing}
-                          className="w-full py-4 bg-zinc-700 hover:bg-zinc-600 rounded-xl font-semibold text-white transition-all flex items-center justify-center gap-2"
+                          className="w-full py-4 bg-brand hover:bg-brand-strong rounded-xl font-semibold text-white transition-all flex items-center justify-center gap-2"
                         >
                           {breathingActive ? (
                             <>
@@ -432,7 +432,7 @@ export default function BlogPage() {
                           value={journalText}
                           onChange={(e) => setJournalText(e.target.value)}
                           placeholder="Escribe tus observaciones..."
-                          className="w-full h-40 px-4 py-3 bg-zinc-800/50 border border-zinc-700 rounded-xl text-white placeholder-zinc-500 focus:border-zinc-600 focus:outline-none resize-none"
+                          className="w-full h-40 px-4 py-3 bg-surface-soft border border-line rounded-xl text-ink placeholder-ink-subtle focus:border-brand focus:outline-none resize-none"
                         />
                         
                         <button
@@ -444,10 +444,10 @@ export default function BlogPage() {
                           disabled={!journalText.trim() || ritualSteps[currentStep].completed}
                           className={`w-full py-4 rounded-xl font-semibold flex items-center justify-center gap-2 ${
                             ritualSteps[currentStep].completed
-                              ? 'bg-zinc-700 text-zinc-400 cursor-not-allowed'
+                              ? 'bg-surface-soft text-ink-muted cursor-not-allowed'
                               : !journalText.trim()
-                              ? 'bg-zinc-800 text-zinc-600 cursor-not-allowed'
-                              : 'bg-zinc-700 hover:bg-zinc-600 text-white'
+                              ? 'bg-surface-soft text-ink-subtle cursor-not-allowed'
+                              : 'bg-brand hover:bg-brand-strong text-white'
                           }`}
                         >
                           <BookMarked className="w-5 h-5" />
@@ -462,8 +462,8 @@ export default function BlogPage() {
                         disabled={ritualSteps[currentStep].completed}
                         className={`w-full py-4 rounded-xl font-semibold flex items-center justify-center gap-2 ${
                           ritualSteps[currentStep].completed
-                            ? 'bg-zinc-700 text-zinc-400 cursor-not-allowed'
-                            : 'bg-zinc-700 hover:bg-zinc-600 text-white'
+                            ? 'bg-surface-soft text-ink-muted cursor-not-allowed'
+                            : 'bg-brand hover:bg-brand-strong text-white'
                         }`}
                       >
                         <Check className="w-5 h-5" />
@@ -477,8 +477,8 @@ export default function BlogPage() {
                         disabled={ritualSteps[currentStep].completed}
                         className={`w-full py-4 rounded-xl font-semibold flex items-center justify-center gap-2 ${
                           ritualSteps[currentStep].completed
-                            ? 'bg-zinc-700 text-zinc-400 cursor-not-allowed'
-                            : 'bg-zinc-700 hover:bg-zinc-600 text-white'
+                            ? 'bg-surface-soft text-ink-muted cursor-not-allowed'
+                            : 'bg-brand hover:bg-brand-strong text-white'
                         }`}
                       >
                         <Check className="w-5 h-5" />
@@ -489,7 +489,7 @@ export default function BlogPage() {
 
                   {/* Related Articles */}
                   <div>
-                    <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                    <h4 className="text-lg font-semibold text-ink mb-4 flex items-center gap-2">
                       <BookOpen className="w-5 h-5" />
                       Lectura recomendada
                     </h4>
@@ -500,11 +500,11 @@ export default function BlogPage() {
                           <button
                             key={guide.id}
                             onClick={() => navigateToArticle(guide.url)}
-                            className="w-full text-left bg-zinc-800/50 border border-zinc-700/50 rounded-xl p-4 hover:bg-zinc-800/70 transition-all cursor-pointer"
+                            className="w-full text-left bg-surface-soft border border-line rounded-xl p-4 hover:bg-surface-soft transition-all cursor-pointer"
                           >
-                            <h5 className="font-semibold text-white mb-2">{guide.title}</h5>
-                            <p className="text-sm text-zinc-400 mb-3">{guide.excerpt}</p>
-                            <div className="flex items-center gap-2 text-xs text-zinc-500">
+                            <h5 className="font-semibold text-ink mb-2">{guide.title}</h5>
+                            <p className="text-sm text-ink-muted mb-3">{guide.excerpt}</p>
+                            <div className="flex items-center gap-2 text-xs text-ink-subtle">
                               <Clock className="w-3 h-3" />
                               {guide.readTime}
                             </div>
@@ -512,8 +512,8 @@ export default function BlogPage() {
                         ))}
                       </div>
                     ) : (
-                      <div className="bg-zinc-800/30 rounded-xl p-6 text-center">
-                        <p className="text-sm text-zinc-500">Explora las guías abajo</p>
+                      <div className="bg-surface rounded-xl p-6 text-center">
+                        <p className="text-sm text-ink-subtle">Explora las guías abajo</p>
                       </div>
                     )}
                   </div>
@@ -524,11 +524,11 @@ export default function BlogPage() {
         </section>
 
         {/* Essential Guides */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-white mb-4">Guías esenciales</h2>
-              <p className="text-lg text-zinc-400">Información práctica que mejorará tu descanso</p>
+              <h2 className="text-4xl font-bold text-ink mb-4">Guías esenciales</h2>
+              <p className="text-lg text-ink-muted">Información práctica que mejorará tu descanso</p>
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -536,17 +536,17 @@ export default function BlogPage() {
                 <article
                   key={guide.id}
                   onClick={() => navigateToArticle(guide.url)}
-                  className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl overflow-hidden hover:bg-zinc-800/60 transition-all cursor-pointer"
+                  className="bg-surface border border-line rounded-xl overflow-hidden hover:bg-surface-soft/60 transition-all cursor-pointer"
                 >
-                  <div className="aspect-square bg-zinc-800 flex items-center justify-center text-6xl">
+                  <div className="aspect-square bg-surface-soft flex items-center justify-center text-6xl">
                     {guide.emoji}
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-white mb-3">{guide.title}</h3>
-                    <p className="text-sm text-zinc-400 mb-4 line-clamp-3">{guide.excerpt}</p>
+                    <h3 className="text-xl font-bold text-ink mb-3">{guide.title}</h3>
+                    <p className="text-sm text-ink-muted mb-4 line-clamp-3">{guide.excerpt}</p>
 
-                    <div className="flex items-center justify-between text-xs text-zinc-500 mb-6">
+                    <div className="flex items-center justify-between text-xs text-ink-subtle mb-6">
                       <div className="flex items-center gap-2">
                         <Clock className="w-4 h-4" />
                         {guide.readTime}
@@ -562,7 +562,7 @@ export default function BlogPage() {
                         e.stopPropagation()
                         navigateToArticle(guide.url)
                       }}
-                      className="w-full py-3 bg-zinc-700 hover:bg-zinc-600 rounded-xl font-semibold text-white transition-all flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-brand hover:bg-brand-strong rounded-xl font-semibold text-white transition-all flex items-center justify-center gap-2"
                     >
                       Leer guía
                       <ArrowRight className="w-5 h-5" />

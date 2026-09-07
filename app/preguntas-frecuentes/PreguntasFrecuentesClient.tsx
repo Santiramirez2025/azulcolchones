@@ -28,13 +28,13 @@ interface Category {
 // ============================================================================
 const HeaderSection = memo(() => (
   <header className="text-center mb-12">
-    <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-2xl mb-6 border border-violet-500/30">
-      <HelpCircle className="w-10 h-10 text-violet-400" aria-hidden="true" />
+    <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-soft rounded-2xl mb-6 border border-line">
+      <HelpCircle className="w-10 h-10 text-brand" aria-hidden="true" />
     </div>
-    <h1 className="text-4xl md:text-6xl font-black text-white mb-4 bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+    <h1 className="text-4xl md:text-6xl font-black text-ink mb-4">
       Preguntas frecuentes
     </h1>
-    <p className="text-zinc-400 text-lg">
+    <p className="text-ink-muted text-lg">
       Encuentra respuestas a las dudas más comunes sobre nuestros colchones
     </p>
   </header>
@@ -54,8 +54,8 @@ const SearchBar = memo(({
   <div className="mb-8">
     <label htmlFor="faq-search" className="sr-only">Buscar pregunta</label>
     <div className="relative">
-      <Search 
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500" 
+      <Search
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-subtle"
         aria-hidden="true"
       />
       <input
@@ -64,7 +64,7 @@ const SearchBar = memo(({
         placeholder="Buscar pregunta..."
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full pl-12 pr-4 py-4 bg-zinc-900 border border-white/10 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-transparent transition-all"
+        className="w-full pl-12 pr-4 py-4 bg-surface border border-line rounded-xl text-ink placeholder-ink-subtle focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all"
         aria-label="Buscar en preguntas frecuentes"
       />
     </div>
@@ -92,10 +92,10 @@ const CategoryFilter = memo(({
       <button
         key={cat.id}
         onClick={() => onCategoryChange(cat.id)}
-        className={`flex items-center gap-2 px-5 py-3 rounded-xl font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 ${
+        className={`flex items-center gap-2 px-5 py-3 rounded-xl font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
           activeCategory === cat.id
-            ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/30'
-            : 'bg-zinc-900 text-zinc-400 hover:text-white border border-white/10 hover:border-violet-500/30'
+            ? 'bg-brand text-white shadow-card'
+            : 'bg-surface text-ink-muted hover:text-ink border border-line hover:border-line-strong'
         }`}
         aria-label={`Filtrar por ${cat.label}`}
         aria-pressed={activeCategory === cat.id}
@@ -122,30 +122,30 @@ const FAQItem = memo(({
   isOpen: boolean; 
   onToggle: () => void 
 }) => (
-  <article className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-xl overflow-hidden hover:border-violet-500/30 transition-all">
+  <article className="bg-surface border border-line rounded-xl overflow-hidden hover:border-line-strong transition-all shadow-card">
     <button
       onClick={onToggle}
-      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-inset"
+      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
       aria-expanded={isOpen}
       aria-controls={`faq-answer-${index}`}
     >
-      <span className="font-semibold text-white text-lg">
+      <span className="font-semibold text-ink text-lg">
         {faq.question}
       </span>
       <ChevronDown
-        className={`w-5 h-5 text-violet-400 flex-shrink-0 transition-transform ${
+        className={`w-5 h-5 text-brand flex-shrink-0 transition-transform ${
           isOpen ? 'rotate-180' : ''
         }`}
         aria-hidden="true"
       />
     </button>
     {isOpen && (
-      <div 
+      <div
         id={`faq-answer-${index}`}
         className="px-6 pb-5 pt-2"
         role="region"
       >
-        <p className="text-zinc-400 leading-relaxed">
+        <p className="text-ink-muted leading-relaxed">
           {faq.answer}
         </p>
       </div>
@@ -158,12 +158,12 @@ FAQItem.displayName = 'FAQItem'
 // CTA SECTION - Memoized
 // ============================================================================
 const CTASection = memo(() => (
-  <section className="bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 border border-violet-500/30 rounded-2xl p-8 text-center">
-    <MessageCircle className="w-12 h-12 text-violet-400 mx-auto mb-4" aria-hidden="true" />
-    <h2 className="text-2xl font-bold text-white mb-2">
+  <section className="bg-brand-soft border border-line rounded-2xl p-8 text-center">
+    <MessageCircle className="w-12 h-12 text-brand mx-auto mb-4" aria-hidden="true" />
+    <h2 className="text-2xl font-bold text-ink mb-2">
       ¿No encontrás lo que buscás?
     </h2>
-    <p className="text-zinc-400 mb-6">
+    <p className="text-ink-muted mb-6">
       Nuestro equipo en Villa María está listo para ayudarte con cualquier duda
     </p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -171,14 +171,14 @@ const CTASection = memo(() => (
         href="https://wa.me/5493534096566"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-emerald-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+        className="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-strong text-white px-8 py-4 rounded-xl font-bold transition-all shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-wa"
       >
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
         Chatear por WhatsApp
       </a>
       <Link
         href="/contacto"
-        className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-violet-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+        className="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-strong text-white px-8 py-4 rounded-xl font-bold transition-all shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         Contactar con soporte
       </Link>
@@ -195,20 +195,20 @@ const QuickTips = memo(() => (
     className="grid md:grid-cols-3 gap-6 mt-12"
     aria-label="Beneficios destacados"
   >
-    <div className="bg-zinc-900 border border-white/10 rounded-xl p-6">
-      <Calendar className="w-8 h-8 text-emerald-400 mb-3" aria-hidden="true" />
-      <h3 className="font-bold text-white mb-2">Envío 3-7 días</h3>
-      <p className="text-sm text-zinc-400">Gratis en Villa María y zona</p>
+    <div className="bg-surface border border-line rounded-xl p-6 shadow-card">
+      <Calendar className="w-8 h-8 text-wa-strong mb-3" aria-hidden="true" />
+      <h3 className="font-bold text-ink mb-2">Envío 3-7 días</h3>
+      <p className="text-sm text-ink-muted">Gratis en Villa María y zona</p>
     </div>
-    <div className="bg-zinc-900 border border-white/10 rounded-xl p-6">
-      <Shield className="w-8 h-8 text-blue-400 mb-3" aria-hidden="true" />
-      <h3 className="font-bold text-white mb-2">3 años de garantía</h3>
-      <p className="text-sm text-zinc-400">Cobertura contra defectos de fabricación</p>
+    <div className="bg-surface border border-line rounded-xl p-6 shadow-card">
+      <Shield className="w-8 h-8 text-brand mb-3" aria-hidden="true" />
+      <h3 className="font-bold text-ink mb-2">3 años de garantía</h3>
+      <p className="text-sm text-ink-muted">Cobertura contra defectos de fabricación</p>
     </div>
-    <div className="bg-zinc-900 border border-white/10 rounded-xl p-6">
-      <MessageCircle className="w-8 h-8 text-violet-400 mb-3" aria-hidden="true" />
-      <h3 className="font-bold text-white mb-2">Hasta 12 cuotas</h3>
-      <p className="text-sm text-zinc-400">Todas las tarjetas - Mercado Pago</p>
+    <div className="bg-surface border border-line rounded-xl p-6 shadow-card">
+      <MessageCircle className="w-8 h-8 text-brand mb-3" aria-hidden="true" />
+      <h3 className="font-bold text-ink mb-2">Hasta 12 cuotas</h3>
+      <p className="text-sm text-ink-muted">Todas las tarjetas - Mercado Pago</p>
     </div>
   </section>
 ))
@@ -364,7 +364,7 @@ export function PreguntasFrecuentesClient() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 pt-32 pb-20">
+    <main className="min-h-screen bg-white pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-5xl">
         <HeaderSection />
         
@@ -383,7 +383,7 @@ export function PreguntasFrecuentesClient() {
         >
           {filteredFaqs.length === 0 ? (
             <div className="text-center py-12" role="status">
-              <p className="text-zinc-500 text-lg">No se encontraron preguntas</p>
+              <p className="text-ink-subtle text-lg">No se encontraron preguntas</p>
             </div>
           ) : (
             filteredFaqs.map((faq, index) => (

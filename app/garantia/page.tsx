@@ -11,43 +11,43 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://azulcolchones.com'
 export const metadata: Metadata = {
   title: 'Garantía y Devoluciones | 5 Años Garantía | Azul Colchones Villa María',
   description: '🛡️ 5 años de garantía en todos los colchones. ✅ Derecho de arrepentimiento 10 días ✅ Garantía de fábrica ✅ Cobertura completa. Conocé tus derechos según Ley 24.240.',
-  
+
   keywords: [
     // === CORE ===
     'garantía colchones',
     'devolución colchones',
     'garantía 5 años',
     'derecho arrepentimiento',
-    
+
     // === COBERTURA ===
     'qué cubre garantía colchón',
     'fallas fábrica colchones',
     'defectos colchón',
     'reclamo garantía',
-    
+
     // === LEGAL ===
     'ley 24240',
     'defensa consumidor',
     'devolución 10 días',
     'política devoluciones',
-    
+
     // === LOCAL ===
     'garantía colchones villa maría',
     'devolución colchones córdoba',
     'garantía azul colchones',
-    
+
     // === PROBLEMAS ===
     'hundimiento colchón',
     'defecto costuras',
     'problemas resortes',
-    
+
     // === LONG TAIL ===
     'como hacer reclamo garantía colchón',
     'puedo devolver un colchón',
     'cuanto dura garantía colchón',
     'que hacer si colchón tiene defecto',
   ].join(', '),
-  
+
   openGraph: {
     title: '🛡️ Garantía y Devoluciones | 5 Años Garantía',
     description: '5 años garantía de fábrica | Derecho arrepentimiento 10 días | Ley 24.240',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     url: `${BASE_URL}/garantia`,
     siteName: 'Azul Colchones Villa María',
   },
-  
+
   robots: {
     index: true,
     follow: true,
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
-  
+
   alternates: {
     canonical: `${BASE_URL}/garantia`,
   },
@@ -138,7 +138,7 @@ const WARRANTY_COVERAGE = [
       'Fallas en materiales comprobables'
     ],
     icon: CheckCircle,
-    color: 'text-zinc-300'
+    color: 'text-wa-strong'
   },
   {
     title: 'Qué NO cubre',
@@ -151,7 +151,7 @@ const WARRANTY_COVERAGE = [
       'Preferencias de confort'
     ],
     icon: XCircle,
-    color: 'text-zinc-500'
+    color: 'text-red-600'
   }
 ]
 
@@ -206,18 +206,18 @@ export default function GarantiaPage() {
         }}
       />
 
-      <div className="min-h-screen w-full bg-zinc-950 overflow-x-hidden antialiased">
+      <div className="min-h-screen w-full bg-white overflow-x-hidden antialiased">
         {/* Hero Section */}
-        <section className="w-full border-b border-zinc-800/50">
+        <section className="w-full border-b border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-zinc-800/50 border border-zinc-700/50 rounded-2xl mb-6">
-                <Shield className="w-8 h-8 md:w-10 md:h-10 text-zinc-300" />
+              <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-brand-soft border border-line rounded-2xl mb-6">
+                <Shield className="w-8 h-8 md:w-10 md:h-10 text-brand" />
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-4">
                 Garantía y Devoluciones
               </h1>
-              <p className="text-lg text-zinc-400">
+              <p className="text-lg text-ink-muted">
                 5 años de garantía por fallas de fábrica en todos nuestros productos
               </p>
             </div>
@@ -228,17 +228,17 @@ export default function GarantiaPage() {
         <section className="w-full">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div className="max-w-4xl mx-auto">
-              <article className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6">
+              <article className="bg-surface border border-line rounded-xl p-6 shadow-card">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-zinc-700/50 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <AlertTriangle className="w-6 h-6 text-zinc-400" />
+                  <div className="w-12 h-12 bg-surface-softer rounded-xl flex items-center justify-center flex-shrink-0">
+                    <AlertTriangle className="w-6 h-6 text-ink-muted" />
                   </div>
                   <div>
-                    <h2 className="text-lg md:text-xl font-bold text-white mb-2">
+                    <h2 className="text-lg md:text-xl font-bold text-ink mb-2">
                       ⚠️ Importante - Higiene y Salud
                     </h2>
-                    <p className="text-zinc-300 leading-relaxed text-sm md:text-base">
-                      Por razones de higiene y salud, <strong className="text-white">NO se aceptan devoluciones de colchones desembalados o usados</strong>. 
+                    <p className="text-ink-muted leading-relaxed text-sm md:text-base">
+                      Por razones de higiene y salud, <strong className="text-ink">NO se aceptan devoluciones de colchones desembalados o usados</strong>.
                       Te recomendamos visitarnos en nuestro showroom para probar los productos antes de comprar.
                     </p>
                   </div>
@@ -249,24 +249,24 @@ export default function GarantiaPage() {
         </section>
 
         {/* Warranty Conditions */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-ink mb-8 text-center">
               Garantía de Fábrica
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {WARRANTY_CONDITIONS.map((condition, index) => (
                 <article
                   key={index}
-                  className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6 text-center hover:bg-zinc-800/60 transition-all"
+                  className="bg-surface border border-line rounded-xl p-6 text-center hover:bg-surface-soft transition-all shadow-card"
                 >
-                  <div className="w-12 h-12 md:w-14 md:h-14 bg-zinc-700/50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <condition.icon className="w-6 h-6 md:w-7 md:h-7 text-zinc-300" />
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-brand-soft rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <condition.icon className="w-6 h-6 md:w-7 md:h-7 text-brand" />
                   </div>
-                  <h3 className="text-base md:text-lg font-bold text-white mb-2">
+                  <h3 className="text-base md:text-lg font-bold text-ink mb-2">
                     {condition.title}
                   </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-ink-muted leading-relaxed">
                     {condition.description}
                   </p>
                 </article>
@@ -278,15 +278,15 @@ export default function GarantiaPage() {
               {WARRANTY_COVERAGE.map((section, index) => (
                 <article
                   key={index}
-                  className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6"
+                  className="bg-surface border border-line rounded-xl p-6 shadow-card"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <section.icon className={`w-6 h-6 ${section.color}`} />
-                    <h3 className="text-xl font-bold text-white">{section.title}</h3>
+                    <h3 className="text-xl font-bold text-ink">{section.title}</h3>
                   </div>
                   <ul className="space-y-3">
                     {section.items.map((item, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
+                      <li key={i} className="flex items-start gap-3 text-sm text-ink-muted">
                         <span className={`mt-1 ${section.color}`}>•</span>
                         <span>{item}</span>
                       </li>
@@ -299,12 +299,12 @@ export default function GarantiaPage() {
         </section>
 
         {/* Return Policy */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">
+            <h2 className="text-2xl md:text-3xl font-bold text-ink mb-4 text-center">
               Derecho de Arrepentimiento
             </h2>
-            <p className="text-zinc-400 text-center mb-8 max-w-2xl mx-auto">
+            <p className="text-ink-muted text-center mb-8 max-w-2xl mx-auto">
               Según la Ley 24.240 de Defensa del Consumidor
             </p>
 
@@ -312,17 +312,17 @@ export default function GarantiaPage() {
               {RETURN_POLICY.map((item, index) => (
                 <article
                   key={index}
-                  className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6"
+                  className="bg-surface border border-line rounded-xl p-6 shadow-card"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-zinc-700/50 flex items-center justify-center text-white font-bold text-base md:text-lg flex-shrink-0">
+                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-brand flex items-center justify-center text-white font-bold text-base md:text-lg flex-shrink-0">
                       {item.step}
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-base md:text-lg font-bold text-white mb-1">
+                      <h3 className="text-base md:text-lg font-bold text-ink mb-1">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-zinc-400">{item.description}</p>
+                      <p className="text-sm text-ink-muted">{item.description}</p>
                     </div>
                   </div>
                 </article>
@@ -334,13 +334,13 @@ export default function GarantiaPage() {
               {IMPORTANT_NOTES.map((note, index) => (
                 <article
                   key={index}
-                  className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6"
+                  className="bg-surface border border-line rounded-xl p-6 shadow-card"
                 >
                   <div className="flex items-start gap-4">
-                    <note.icon className="w-6 h-6 text-zinc-400 flex-shrink-0 mt-1" />
+                    <note.icon className="w-6 h-6 text-brand flex-shrink-0 mt-1" />
                     <div>
-                      <h3 className="text-lg font-bold text-white mb-2">{note.title}</h3>
-                      <p className="text-sm text-zinc-300 leading-relaxed">{note.text}</p>
+                      <h3 className="text-lg font-bold text-ink mb-2">{note.title}</h3>
+                      <p className="text-sm text-ink-muted leading-relaxed">{note.text}</p>
                     </div>
                   </div>
                 </article>
@@ -350,44 +350,44 @@ export default function GarantiaPage() {
         </section>
 
         {/* Warranty Process */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold text-ink mb-8 text-center">
                 ¿Cómo hacer un reclamo de garantía?
               </h2>
-              <article className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6 md:p-8">
+              <article className="bg-surface border border-line rounded-xl p-6 md:p-8 shadow-card">
                 <ol className="space-y-4">
-                  <li className="flex items-start gap-3 text-zinc-300">
-                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-zinc-700/50 flex items-center justify-center text-white text-xs font-bold">
+                  <li className="flex items-start gap-3 text-ink-muted">
+                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
                       1
                     </span>
                     <span className="text-sm md:text-base">
-                      <strong className="text-white">Contactanos</strong> por email, WhatsApp o teléfono describiendo el problema
+                      <strong className="text-ink">Contactanos</strong> por email, WhatsApp o teléfono describiendo el problema
                     </span>
                   </li>
-                  <li className="flex items-start gap-3 text-zinc-300">
-                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-zinc-700/50 flex items-center justify-center text-white text-xs font-bold">
+                  <li className="flex items-start gap-3 text-ink-muted">
+                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
                       2
                     </span>
                     <span className="text-sm md:text-base">
-                      <strong className="text-white">Enviá fotos</strong> del defecto y tu factura de compra
+                      <strong className="text-ink">Enviá fotos</strong> del defecto y tu factura de compra
                     </span>
                   </li>
-                  <li className="flex items-start gap-3 text-zinc-300">
-                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-zinc-700/50 flex items-center justify-center text-white text-xs font-bold">
+                  <li className="flex items-start gap-3 text-ink-muted">
+                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
                       3
                     </span>
                     <span className="text-sm md:text-base">
-                      <strong className="text-white">Evaluación técnica:</strong> Nuestro equipo revisará tu caso
+                      <strong className="text-ink">Evaluación técnica:</strong> Nuestro equipo revisará tu caso
                     </span>
                   </li>
-                  <li className="flex items-start gap-3 text-zinc-300">
-                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-zinc-700/50 flex items-center justify-center text-white text-xs font-bold">
+                  <li className="flex items-start gap-3 text-ink-muted">
+                    <span className="w-6 h-6 flex-shrink-0 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
                       4
                     </span>
                     <span className="text-sm md:text-base">
-                      <strong className="text-white">Solución:</strong> Si procede, coordinamos reparación o reemplazo según corresponda
+                      <strong className="text-ink">Solución:</strong> Si procede, coordinamos reparación o reemplazo según corresponda
                     </span>
                   </li>
                 </ol>
@@ -397,32 +397,32 @@ export default function GarantiaPage() {
         </section>
 
         {/* Contact CTA */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-            <div className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-8 md:p-12 text-center max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            <div className="bg-brand-soft border border-line rounded-xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-ink mb-4">
                 ¿Tenés alguna consulta?
               </h2>
-              <p className="text-zinc-400 mb-8">
+              <p className="text-ink-muted mb-8">
                 Contactanos y te ayudaremos con tu garantía o consulta sobre devoluciones
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a 
+                <a
                   href="mailto:info@azulcolchones.com"
-                  className="inline-flex items-center gap-2 bg-zinc-700 hover:bg-zinc-600 text-white px-6 py-3 rounded-xl font-semibold transition-all"
+                  className="inline-flex items-center gap-2 bg-brand hover:bg-brand-strong text-white px-6 py-3 rounded-xl font-semibold transition-all"
                 >
                   <Mail className="w-5 h-5" />
                   info@azulcolchones.com
                 </a>
-                <a 
+                <a
                   href="tel:+54 9 3534 09-6566"
-                  className="inline-flex items-center gap-2 bg-zinc-700 hover:bg-zinc-600 text-white px-6 py-3 rounded-xl font-semibold transition-all"
+                  className="inline-flex items-center gap-2 bg-brand hover:bg-brand-strong text-white px-6 py-3 rounded-xl font-semibold transition-all"
                 >
                   <Phone className="w-5 h-5" />
                   +54 9 3534 09-6566
                 </a>
               </div>
-              <p className="text-xs text-zinc-500 mt-6">
+              <p className="text-xs text-ink-subtle mt-6">
                 Horario: Lunes a Viernes de 9:00 a 18:00hs | Sábados de 10:00 a 14:00hs
               </p>
             </div>
@@ -430,10 +430,10 @@ export default function GarantiaPage() {
         </section>
 
         {/* Footer Note */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div className="text-center">
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-ink-subtle">
                 Esta política cumple con la Ley 24.240 de Defensa del Consumidor de Argentina
               </p>
             </div>

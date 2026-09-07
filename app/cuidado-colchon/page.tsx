@@ -213,21 +213,21 @@ export default function CuidadoColchonPage() {
         }}
       />
 
-      <div className="min-h-screen w-full bg-zinc-950 overflow-x-hidden antialiased">
+      <div className="min-h-screen w-full bg-white overflow-x-hidden antialiased">
         {/* Hero Section */}
-        <section className="w-full border-b border-zinc-800/50">
+        <section className="w-full border-b border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
             <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-zinc-800/50 border border-zinc-700/50 rounded-2xl mb-6">
-                <Sparkles className="w-8 h-8 md:w-10 md:h-10 text-zinc-300" />
+              <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-brand-soft border border-line rounded-2xl mb-6">
+                <Sparkles className="w-8 h-8 md:w-10 md:h-10 text-brand" />
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-ink mb-4">
                 Cuidado del Colchón
               </h1>
-              <p className="text-lg text-zinc-400 mb-6">
+              <p className="text-lg text-ink-muted mb-6">
                 Mantené tu colchón en perfectas condiciones y prolongá su vida útil
               </p>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-800/50 border border-zinc-700/50 rounded-full text-zinc-300 text-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-surface-softer border border-line rounded-full text-ink-muted text-sm">
                 <CheckCircle className="w-4 h-4" />
                 Guía completa de mantenimiento
               </div>
@@ -236,7 +236,7 @@ export default function CuidadoColchonPage() {
         </section>
 
         {/* Tabs - MEMOIZED */}
-        <section className="w-full border-b border-zinc-800/50">
+        <section className="w-full border-b border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div className="flex items-center justify-center gap-2 flex-wrap">
               {TABS.map((tab) => {
@@ -247,8 +247,8 @@ export default function CuidadoColchonPage() {
                     onClick={() => handleTabChange(tab.id)}
                     className={`px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2 ${
                       activeTab === tab.id
-                        ? 'bg-zinc-700 text-white'
-                        : 'bg-zinc-800/30 text-zinc-400 hover:bg-zinc-800/50 hover:text-white border border-zinc-700/50'
+                        ? 'bg-brand text-white'
+                        : 'bg-surface text-ink-muted hover:bg-surface-soft hover:text-ink border border-line'
                     }`}
                   >
                     <TabIcon className="w-5 h-5" />
@@ -271,21 +271,21 @@ export default function CuidadoColchonPage() {
                     return (
                       <article
                         key={index}
-                        className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6 hover:bg-zinc-800/60 transition-all"
+                        className="bg-surface border border-line rounded-xl p-6 hover:bg-surface-soft transition-all shadow-card"
                       >
                         <div className="flex items-start gap-4 mb-4">
-                          <div className="w-12 h-12 bg-zinc-700/50 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <ItemIcon className="w-6 h-6 text-zinc-300" />
+                          <div className="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center flex-shrink-0">
+                            <ItemIcon className="w-6 h-6 text-brand" />
                           </div>
                           <div>
-                            <h2 className="text-xl font-bold text-white mb-1">{item.title}</h2>
-                            <p className="text-sm text-zinc-400">{item.description}</p>
+                            <h2 className="text-xl font-bold text-ink mb-1">{item.title}</h2>
+                            <p className="text-sm text-ink-muted">{item.description}</p>
                           </div>
                         </div>
                         <ul className="space-y-2">
                           {item.tips.map((tip, i) => (
-                            <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                              <CheckCircle className="w-4 h-4 text-zinc-500 flex-shrink-0 mt-0.5" />
+                            <li key={i} className="flex items-start gap-3 text-sm text-ink-muted">
+                              <CheckCircle className="w-4 h-4 text-brand flex-shrink-0 mt-0.5" />
                               {tip}
                             </li>
                           ))}
@@ -297,20 +297,20 @@ export default function CuidadoColchonPage() {
 
                 {/* Warnings */}
                 <div className="mt-12">
-                  <h2 className="text-2xl font-bold text-white mb-6">Consejos importantes</h2>
+                  <h2 className="text-2xl font-bold text-ink mb-6">Consejos importantes</h2>
                   <div className="grid md:grid-cols-3 gap-6">
                     {WARNINGS.map((warning, index) => {
                       const WarningIcon = warning.icon
                       return (
                         <article
                           key={index}
-                          className="bg-zinc-800/30 border border-zinc-700/50 rounded-xl p-6"
+                          className="bg-surface border border-line rounded-xl p-6 shadow-card"
                         >
-                          <div className="w-10 h-10 bg-zinc-700/50 rounded-lg flex items-center justify-center mb-4">
-                            <WarningIcon className="w-5 h-5 text-zinc-400" />
+                          <div className="w-10 h-10 bg-brand-soft rounded-lg flex items-center justify-center mb-4">
+                            <WarningIcon className="w-5 h-5 text-brand" />
                           </div>
-                          <h3 className="text-white font-semibold mb-3">{warning.title}</h3>
-                          <p className="text-sm text-zinc-400 leading-relaxed">{warning.text}</p>
+                          <h3 className="text-ink font-semibold mb-3">{warning.title}</h3>
+                          <p className="text-sm text-ink-muted leading-relaxed">{warning.text}</p>
                         </article>
                       )
                     })}
@@ -326,15 +326,15 @@ export default function CuidadoColchonPage() {
                   return (
                     <article
                       key={index}
-                      className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6 md:p-8"
+                      className="bg-surface border border-line rounded-xl p-6 md:p-8 shadow-card"
                     >
                       <div className="flex items-start gap-4 mb-6">
-                        <div className="w-12 h-12 md:w-14 md:h-14 bg-zinc-700/50 rounded-xl flex items-center justify-center flex-shrink-0">
-                          <SectionIcon className="w-6 h-6 md:w-7 md:h-7 text-zinc-300" />
+                        <div className="w-12 h-12 md:w-14 md:h-14 bg-brand-soft rounded-xl flex items-center justify-center flex-shrink-0">
+                          <SectionIcon className="w-6 h-6 md:w-7 md:h-7 text-brand" />
                         </div>
                         <div>
-                          <h2 className="text-xl md:text-2xl font-bold text-white mb-2">{section.title}</h2>
-                          <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-700/50 border border-zinc-600/50 rounded-full text-zinc-300 text-xs">
+                          <h2 className="text-xl md:text-2xl font-bold text-ink mb-2">{section.title}</h2>
+                          <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface-softer border border-line rounded-full text-ink-muted text-xs">
                             <Calendar className="w-3 h-3" />
                             {section.frequency}
                           </div>
@@ -342,8 +342,8 @@ export default function CuidadoColchonPage() {
                       </div>
                       <ol className="space-y-3">
                         {section.steps.map((step, i) => (
-                          <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                            <span className="w-6 h-6 flex-shrink-0 rounded-full bg-zinc-700/50 flex items-center justify-center text-zinc-300 text-xs font-bold">
+                          <li key={i} className="flex items-start gap-3 text-sm text-ink-muted">
+                            <span className="w-6 h-6 flex-shrink-0 rounded-full bg-brand flex items-center justify-center text-white text-xs font-bold">
                               {i + 1}
                             </span>
                             {step}
@@ -355,26 +355,26 @@ export default function CuidadoColchonPage() {
                 })}
 
                 {/* Products Warning */}
-                <article className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6 md:p-8">
+                <article className="bg-surface border border-line rounded-xl p-6 md:p-8 shadow-card">
                   <div className="flex items-start gap-4">
-                    <AlertTriangle className="w-8 h-8 text-zinc-400 flex-shrink-0" />
+                    <AlertTriangle className="w-8 h-8 text-brand flex-shrink-0" />
                     <div>
-                      <h2 className="text-xl font-bold text-white mb-3">Productos a evitar</h2>
-                      <ul className="space-y-2 text-sm text-zinc-300">
+                      <h2 className="text-xl font-bold text-ink mb-3">Productos a evitar</h2>
+                      <ul className="space-y-2 text-sm text-ink-muted">
                         <li className="flex items-start gap-2">
-                          <span className="text-zinc-500">✗</span>
+                          <span className="text-red-600">✗</span>
                           Lavandina o blanqueadores
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-zinc-500">✗</span>
+                          <span className="text-red-600">✗</span>
                           Productos con amoníaco
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-zinc-500">✗</span>
+                          <span className="text-red-600">✗</span>
                           Limpiadores abrasivos
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-zinc-500">✗</span>
+                          <span className="text-red-600">✗</span>
                           Aerosoles perfumados (pueden manchar)
                         </li>
                       </ul>
@@ -391,18 +391,18 @@ export default function CuidadoColchonPage() {
                   return (
                     <article
                       key={index}
-                      className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6"
+                      className="bg-surface border border-line rounded-xl p-6 shadow-card"
                     >
                       <div className="flex items-center gap-4 mb-4">
-                        <div className="w-12 h-12 bg-zinc-700/50 rounded-xl flex items-center justify-center">
-                          <PeriodIcon className="w-6 h-6 text-zinc-300" />
+                        <div className="w-12 h-12 bg-brand-soft rounded-xl flex items-center justify-center">
+                          <PeriodIcon className="w-6 h-6 text-brand" />
                         </div>
-                        <h2 className="text-xl font-bold text-white">{period.period}</h2>
+                        <h2 className="text-xl font-bold text-ink">{period.period}</h2>
                       </div>
                       <ul className="space-y-2">
                         {period.tasks.map((task, i) => (
-                          <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                            <CheckCircle className="w-5 h-5 text-zinc-500 flex-shrink-0 mt-0.5" />
+                          <li key={i} className="flex items-start gap-3 text-sm text-ink-muted">
+                            <CheckCircle className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" />
                             {task}
                           </li>
                         ))}
@@ -412,31 +412,31 @@ export default function CuidadoColchonPage() {
                 })}
 
                 {/* Timeline Visual */}
-                <article className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-6 md:p-8 mt-12">
-                  <h2 className="text-2xl font-bold text-white mb-6 text-center">Vida útil esperada</h2>
+                <article className="bg-surface border border-line rounded-xl p-6 md:p-8 mt-12 shadow-card">
+                  <h2 className="text-2xl font-bold text-ink mb-6 text-center">Vida útil esperada</h2>
                   <div className="max-w-2xl mx-auto">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-sm text-zinc-400">Nuevo</span>
-                      <span className="text-sm text-zinc-400">8-10 años</span>
+                      <span className="text-sm text-ink-muted">Nuevo</span>
+                      <span className="text-sm text-ink-muted">8-10 años</span>
                     </div>
-                    <div className="h-4 bg-zinc-800 rounded-full overflow-hidden mb-4">
-                      <div className="h-full bg-gradient-to-r from-zinc-600 via-zinc-500 to-zinc-400 rounded-full" />
+                    <div className="h-4 bg-surface-softer rounded-full overflow-hidden mb-4">
+                      <div className="h-full bg-gradient-to-r from-wa via-amber-400 to-red-400 rounded-full" />
                     </div>
                     <div className="grid grid-cols-3 gap-4 text-center text-xs">
                       <div>
-                        <div className="w-3 h-3 bg-zinc-600 rounded-full mx-auto mb-2" />
-                        <div className="text-zinc-400">0-4 años</div>
-                        <div className="text-zinc-500">Estado óptimo</div>
+                        <div className="w-3 h-3 bg-wa rounded-full mx-auto mb-2" />
+                        <div className="text-ink-muted">0-4 años</div>
+                        <div className="text-ink-subtle">Estado óptimo</div>
                       </div>
                       <div>
-                        <div className="w-3 h-3 bg-zinc-500 rounded-full mx-auto mb-2" />
-                        <div className="text-zinc-400">4-8 años</div>
-                        <div className="text-zinc-500">Evaluar estado</div>
+                        <div className="w-3 h-3 bg-amber-500 rounded-full mx-auto mb-2" />
+                        <div className="text-ink-muted">4-8 años</div>
+                        <div className="text-ink-subtle">Evaluar estado</div>
                       </div>
                       <div>
-                        <div className="w-3 h-3 bg-zinc-400 rounded-full mx-auto mb-2" />
-                        <div className="text-zinc-400">+8 años</div>
-                        <div className="text-zinc-500">Considerar cambio</div>
+                        <div className="w-3 h-3 bg-red-500 rounded-full mx-auto mb-2" />
+                        <div className="text-ink-muted">+8 años</div>
+                        <div className="text-ink-subtle">Considerar cambio</div>
                       </div>
                     </div>
                   </div>
@@ -447,26 +447,26 @@ export default function CuidadoColchonPage() {
         </section>
 
         {/* CTA Bottom */}
-        <section className="w-full border-t border-zinc-800/50">
+        <section className="w-full border-t border-line">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-            <div className="bg-zinc-800/40 border border-zinc-700/50 rounded-xl p-8 md:p-12 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+            <div className="bg-brand-soft border border-line rounded-xl p-8 md:p-12 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold text-ink mb-4">
                 ¿Necesitás cambiar tu colchón?
               </h2>
-              <p className="text-zinc-400 mb-8 max-w-2xl mx-auto">
+              <p className="text-ink-muted mb-8 max-w-2xl mx-auto">
                 Si tu colchón tiene más de 8 años o muestra signos de desgaste, es momento de renovar tu descanso
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
                   href="/catalogo"
-                  className="px-8 py-4 bg-zinc-700 hover:bg-zinc-600 text-white rounded-xl font-bold transition-all inline-flex items-center gap-2"
+                  className="px-8 py-4 bg-brand hover:bg-brand-strong text-white rounded-xl font-bold transition-all inline-flex items-center gap-2"
                 >
                   <Sparkles className="w-5 h-5" />
                   Ver colchones nuevos
                 </a>
                 <a
                   href="/contacto"
-                  className="px-8 py-4 bg-zinc-800/50 hover:bg-zinc-800 text-white rounded-xl font-semibold transition-all border border-zinc-700/50"
+                  className="px-8 py-4 bg-surface hover:bg-surface-softer text-ink rounded-xl font-semibold transition-all border border-line"
                 >
                   Asesoramiento
                 </a>

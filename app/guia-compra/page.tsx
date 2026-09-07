@@ -147,18 +147,18 @@ export default function GuiaCompraPage() {
   const StepIcon = steps[activeStep].icon
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 pt-32 pb-20">
+    <div className="min-h-screen bg-white pt-32 pb-20">
       <div className="container mx-auto px-4 max-w-6xl">
-        
+
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-2xl mb-6 border border-violet-500/30">
-            <Info className="w-10 h-10 text-violet-400" />
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-brand-soft rounded-2xl mb-6 border border-line">
+            <Info className="w-10 h-10 text-brand" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-4 bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-6xl font-black text-ink mb-4">
             Guía de Compra
           </h1>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+          <p className="text-ink-muted text-lg max-w-2xl mx-auto">
             Comprar tu colchón ideal es fácil. Seguí estos pasos y resolvé cualquier duda
           </p>
         </div>
@@ -176,17 +176,17 @@ export default function GuiaCompraPage() {
                       activeStep === index ? 'scale-110' : 'opacity-50 hover:opacity-75'
                     }`}
                   >
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br ${step.color} ${
-                      activeStep === index ? 'shadow-lg' : ''
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-brand ${
+                      activeStep === index ? 'shadow-card' : ''
                     }`}>
                       <NavIcon className="w-6 h-6 text-white" />
                     </div>
-                    <span className="text-xs text-zinc-400 text-center font-medium">
+                    <span className="text-xs text-ink-muted text-center font-medium">
                       Paso {step.number}
                     </span>
                   </button>
                   {index < steps.length - 1 && (
-                    <div className="w-8 h-0.5 bg-zinc-800 mx-2 hidden sm:block" />
+                    <div className="w-8 h-0.5 bg-line mx-2 hidden sm:block" />
                   )}
                 </div>
               )
@@ -194,32 +194,32 @@ export default function GuiaCompraPage() {
           </div>
 
           {/* Active Step Content */}
-          <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 border border-white/10 rounded-2xl overflow-hidden">
-            <div className={`h-2 bg-gradient-to-r ${steps[activeStep].color}`} />
-            
+          <div className="bg-surface border border-line rounded-2xl overflow-hidden shadow-card">
+            <div className="h-2 bg-brand" />
+
             <div className="p-8">
               <div className="flex items-start gap-4 mb-6">
-                <div className={`w-16 h-16 rounded-xl flex items-center justify-center bg-gradient-to-br ${steps[activeStep].color} flex-shrink-0`}>
+                <div className="w-16 h-16 rounded-xl flex items-center justify-center bg-brand flex-shrink-0">
                   <StepIcon className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <div className="text-sm text-zinc-500 mb-1">Paso {steps[activeStep].number} de {steps.length}</div>
-                  <h2 className="text-3xl font-bold text-white mb-2">{steps[activeStep].title}</h2>
-                  <p className="text-zinc-400">{steps[activeStep].description}</p>
+                  <div className="text-sm text-ink-subtle mb-1">Paso {steps[activeStep].number} de {steps.length}</div>
+                  <h2 className="text-3xl font-bold text-ink mb-2">{steps[activeStep].title}</h2>
+                  <p className="text-ink-muted">{steps[activeStep].description}</p>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 {/* Details */}
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wide mb-4 flex items-center gap-2">
-                    <span className="w-1 h-4 bg-violet-500 rounded" />
+                  <h3 className="text-sm font-bold text-ink uppercase tracking-wide mb-4 flex items-center gap-2">
+                    <span className="w-1 h-4 bg-brand rounded" />
                     Qué hacer
                   </h3>
                   <ul className="space-y-3">
                     {steps[activeStep].details.map((detail, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                        <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <li key={i} className="flex items-start gap-3 text-sm text-ink-muted">
+                        <CheckCircle className="w-5 h-5 text-wa-strong flex-shrink-0 mt-0.5" />
                         {detail}
                       </li>
                     ))}
@@ -228,15 +228,15 @@ export default function GuiaCompraPage() {
 
                 {/* Tips */}
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wide mb-4 flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-ink uppercase tracking-wide mb-4 flex items-center gap-2">
                     <span className="w-1 h-4 bg-amber-500 rounded" />
                     Consejos útiles
                   </h3>
-                  <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-4">
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
                     <ul className="space-y-3">
                       {steps[activeStep].tips.map((tip, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm text-zinc-300">
-                          <span className="text-amber-400 font-bold flex-shrink-0">•</span>
+                        <li key={i} className="flex items-start gap-3 text-sm text-ink-muted">
+                          <span className="text-amber-600 font-bold flex-shrink-0">•</span>
                           {tip}
                         </li>
                       ))}
@@ -246,19 +246,19 @@ export default function GuiaCompraPage() {
               </div>
 
               {/* Navigation */}
-              <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
+              <div className="flex items-center justify-between mt-8 pt-6 border-t border-line">
                 <button
                   onClick={() => setActiveStep(Math.max(0, activeStep - 1))}
                   disabled={activeStep === 0}
-                  className="px-4 py-2 text-sm text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 text-sm text-ink-muted hover:text-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                 >
                   ← Anterior
                 </button>
-                
+
                 {activeStep < steps.length - 1 ? (
                   <button
                     onClick={() => setActiveStep(Math.min(steps.length - 1, activeStep + 1))}
-                    className="px-6 py-2.5 bg-violet-600 hover:bg-violet-500 text-white rounded-lg font-semibold transition-all flex items-center gap-2"
+                    className="px-6 py-2.5 bg-brand hover:bg-brand-strong text-white rounded-lg font-semibold transition-all flex items-center gap-2"
                   >
                     Siguiente paso
                     <ArrowRight className="w-4 h-4" />
@@ -266,7 +266,7 @@ export default function GuiaCompraPage() {
                 ) : (
                   <a
                     href="/productos"
-                    className="px-6 py-2.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg"
+                    className="px-6 py-2.5 bg-brand hover:bg-brand-strong text-white rounded-lg font-semibold transition-all flex items-center gap-2 shadow-card"
                   >
                     Ver catálogo
                     <ArrowRight className="w-4 h-4" />
@@ -278,18 +278,18 @@ export default function GuiaCompraPage() {
         </div>
 
         {/* Quick Process Overview */}
-        <div className="bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 border border-violet-500/20 rounded-2xl p-8 mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 text-center">Resumen del proceso</h2>
+        <div className="bg-brand-soft border border-line rounded-2xl p-8 mb-12">
+          <h2 className="text-2xl font-bold text-ink mb-6 text-center">Resumen del proceso</h2>
           <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
             {steps.map((step, index) => {
               const OverviewIcon = step.icon
               return (
                 <div key={index} className="text-center">
-                  <div className={`w-12 h-12 mx-auto rounded-lg flex items-center justify-center bg-gradient-to-br ${step.color} mb-2`}>
+                  <div className="w-12 h-12 mx-auto rounded-lg flex items-center justify-center bg-brand mb-2">
                     <OverviewIcon className="w-6 h-6 text-white" />
                   </div>
-                  <div className="text-xs font-semibold text-white mb-1">{step.title}</div>
-                  <div className="text-[10px] text-zinc-500">Paso {step.number}</div>
+                  <div className="text-xs font-semibold text-ink mb-1">{step.title}</div>
+                  <div className="text-[10px] text-ink-subtle">Paso {step.number}</div>
                 </div>
               )
             })}
@@ -298,18 +298,18 @@ export default function GuiaCompraPage() {
 
         {/* FAQs */}
         <div className="mb-12">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">Preguntas frecuentes</h2>
+          <h2 className="text-3xl font-bold text-ink mb-8 text-center">Preguntas frecuentes</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {faqs.map((faq, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 border border-white/5 rounded-xl p-6 hover:border-violet-500/20 transition-all"
+                className="bg-surface border border-line rounded-xl p-6 hover:border-line-strong transition-all shadow-card"
               >
-                <h3 className="text-white font-semibold mb-3 flex items-start gap-2">
-                  <span className="text-violet-400 flex-shrink-0">?</span>
+                <h3 className="text-ink font-semibold mb-3 flex items-start gap-2">
+                  <span className="text-brand flex-shrink-0">?</span>
                   {faq.question}
                 </h3>
-                <p className="text-sm text-zinc-400 leading-relaxed pl-6">
+                <p className="text-sm text-ink-muted leading-relaxed pl-6">
                   {faq.answer}
                 </p>
               </div>
@@ -318,7 +318,7 @@ export default function GuiaCompraPage() {
         </div>
 
         {/* CTA Final */}
-        <div className="bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-2xl p-8 text-center">
+        <div className="bg-brand rounded-2xl p-8 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">¿Listo para mejorar tu descanso?</h2>
           <p className="text-white/90 mb-6 max-w-2xl mx-auto">
             Explorá nuestro catálogo y encontrá el colchón perfecto para vos. Envío a todo el país, 30 días de prueba y 3 años de garantía.
@@ -326,7 +326,7 @@ export default function GuiaCompraPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="/productos"
-              className="px-8 py-4 bg-white hover:bg-gray-100 text-violet-600 rounded-xl font-bold transition-all shadow-lg inline-flex items-center gap-2"
+              className="px-8 py-4 bg-white hover:bg-gray-100 text-brand rounded-xl font-bold transition-all shadow-card inline-flex items-center gap-2"
             >
               <ShoppingCart className="w-5 h-5" />
               Ver catálogo
