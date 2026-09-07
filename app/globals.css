@@ -32,6 +32,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* Base cómoda para todas las edades (especialmente +60): 16px, buen interlineado. */
+    font-size: 16px;
+    line-height: 1.6;
   }
 
   /* Evitar scroll bounce en iOS */
@@ -275,16 +278,7 @@
  * Hacía que el scroll con la rueda del mouse se sintiera lento/trabado
  * (Chrome anima cada tick de rueda). El scroll con rueda ahora es instantáneo. */
 
-/* Reducir animaciones para usuarios que lo prefieran */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* (El bloque prefers-reduced-motion vive una sola vez, más arriba en @layer base) */
 /* ============================================================================
    PRINT STYLES
    ============================================================================ */

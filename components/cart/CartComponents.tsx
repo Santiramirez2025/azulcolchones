@@ -371,42 +371,34 @@ export const UrgencyBanner = memo(function UrgencyBanner({
   message, 
   type = 'stock' 
 }: UrgencyBannerProps) {
+  // Tono calmo del sistema (sin escasez agresiva ni "casino de descuentos").
   const config = useMemo(() => ({
     stock: {
       icon: '📦',
-      color: 'from-orange-500 via-red-500 to-orange-600',
-      text: message || '¡Stock limitado! Solo quedan pocas unidades',
-      textColor: 'text-white'
+      text: message || 'Coordinamos la entrega con vos por WhatsApp',
     },
     time: {
-      icon: '⏰',
-      color: 'from-violet-500 via-purple-500 to-violet-600',
-      text: message || 'Oferta válida solo por hoy',
-      textColor: 'text-white'
+      icon: '🚚',
+      text: message || 'Envío en Villa María y Villa Nueva',
     },
     discount: {
-      icon: '🎁',
-      color: 'from-emerald-500 via-teal-500 to-emerald-600',
-      text: message || '15% OFF con VILLAMARIA',
-      textColor: 'text-white'
-    }
+      icon: '💳',
+      text: message || 'Hasta 12 cuotas con tarjeta',
+    },
   }), [message])
-  
+
   const current = config[type]
-  
+
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className={`bg-gradient-to-r ${current.color} ${current.textColor} rounded-lg sm:rounded-xl p-3 sm:p-3.5 mb-3 sm:mb-4 text-center shadow-xl border border-white/20`}
-      role="alert"
-      aria-live="polite"
+    <div
+      className="rounded-xl bg-brand-soft border border-line text-ink p-3 sm:p-3.5 mb-3 sm:mb-4 text-center"
+      role="status"
     >
-      <span className="text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 sm:gap-2">
-        <span className="text-base sm:text-lg flex-shrink-0" aria-hidden="true">{current.icon}</span>
+      <span className="text-sm font-semibold flex items-center justify-center gap-2">
+        <span className="text-base flex-shrink-0" aria-hidden="true">{current.icon}</span>
         <span className="leading-tight">{current.text}</span>
       </span>
-    </motion.div>
+    </div>
   )
 })
 
