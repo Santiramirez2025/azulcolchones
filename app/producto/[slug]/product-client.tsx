@@ -5,7 +5,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, ShoppingCart, AlertCircle, TrendingUp, Clock, CreditCard } from 'lucide-react'
+import { CheckCircle2, ShoppingCart, AlertCircle, TrendingUp, CreditCard } from 'lucide-react'
 import { useCartStore } from '@/lib/store/cart-store'
 import type { ProductWithRelations, StockInfo, Breadcrumb } from '@/lib/types/product'
 import type { ProductVariant, Review } from '@prisma/client'
@@ -508,15 +508,11 @@ export default function ProductClient({
   // ============================================================================
   
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 overflow-x-hidden antialiased">
-      {/* Background effects - SOLO DESKTOP */}
-      <div className="hidden md:block fixed inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
-      <div className="hidden md:block fixed inset-0 bg-[linear-gradient(rgba(59,130,246,.02)_1.5px,transparent_1.5px),linear-gradient(90deg,rgba(59,130,246,.02)_1.5px,transparent_1.5px)] bg-[size:64px_64px] pointer-events-none" aria-hidden="true" />
-
+    <div className="min-h-screen w-full bg-white overflow-x-hidden antialiased">
       {/* ✅ ACCESSIBILITY - Skip to content */}
-      <a 
-        href="#product-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:font-semibold"
+      <a
+        href="#product-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand focus:text-white focus:rounded-lg focus:font-semibold"
       >
         Saltar al contenido principal
       </a>
@@ -585,34 +581,23 @@ export default function ProductClient({
         ref={productRef}
       >
         {/* TRUST BANNER HONESTO — sin escasez falsa ni "viewers" inventados */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-4 sm:mb-6 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center"
-        >
-          <div className="bg-blue-600/10 border border-blue-500/20 text-blue-400 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-            <span>Distribuidor oficial Piero</span>
-          </div>
-          <div className="bg-amber-600/10 border border-amber-500/20 text-amber-400 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-            <span>+35 años de experiencia</span>
-          </div>
-          <div className="bg-zinc-600/10 border border-zinc-500/20 text-zinc-300 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2">
-            <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-            <span>
-              {(product as any).bajoPedido
-                ? 'Bajo pedido · consultá stock y plazo'
-                : 'Entrega 24-72 hs · inmediata con stock en Villa María y Villa Nueva'}
-            </span>
-          </div>
-          {product.warranty ? (
-            <div className="bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
-              <span>Garantía oficial {product.warranty} años</span>
-            </div>
-          ) : null}
-        </motion.div>
+        <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 justify-center">
+          {[
+            'Distribuidor oficial Piero',
+            '+35 años de experiencia',
+            (product as any).bajoPedido
+              ? 'Bajo pedido · consultá stock y plazo'
+              : 'Entrega 24-72 hs con stock en Villa María',
+            product.warranty ? `Garantía oficial ${product.warranty} años` : null,
+          ]
+            .filter(Boolean)
+            .map((label) => (
+              <div key={label as string} className="bg-surface-soft border border-line text-ink-muted px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-brand" aria-hidden="true" />
+                <span>{label}</span>
+              </div>
+            ))}
+        </div>
 
         {/* Main Grid - MOBILE OPTIMIZED */}
         <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 mb-12 sm:mb-16 md:mb-24">
@@ -656,7 +641,7 @@ export default function ProductClient({
         </div>
 
         {/* Tabs Section - MOBILE OPTIMIZED */}
-        <section className="border-t border-white/10 py-12 sm:py-16 md:py-24">
+        <section className="border-t border-line py-12 sm:py-16 md:py-24">
           <TabsSection
             activeTab={activeTab}
             setActiveTab={setActiveTab}
@@ -672,7 +657,7 @@ export default function ProductClient({
         {/* Related Products - MOBILE OPTIMIZED */}
         {relatedProducts.length > 0 && (
           <section 
-            className="border-t border-white/10 py-12 sm:py-16 md:py-24"
+            className="border-t border-line py-12 sm:py-16 md:py-24"
             data-related-products
           >
             <RelatedProducts 
@@ -688,47 +673,39 @@ export default function ProductClient({
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="border-t border-white/10 py-12 sm:py-16 md:py-24"
+            className="border-t border-line py-12 sm:py-16 md:py-24"
           >
-            <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 md:space-y-6">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4 px-4">
+            <div className="max-w-3xl mx-auto text-center space-y-5">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink px-4">
                 ¿Listo para mejorar tu descanso?
               </h2>
-              <p className="text-zinc-400 text-base sm:text-lg mb-4 sm:mb-6 px-4">
-                Envío gratis Villa María · {product.warranty || 5} años de garantía · Compra segura
+              <p className="text-ink-muted text-base sm:text-lg px-4">
+                Envío en Villa María · {product.warranty || 5} años de garantía · Compra segura
               </p>
-              
-              {/* Trust Badges - MOBILE STACK */}
-              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm text-zinc-400 mb-6 sm:mb-8 px-4">
-                <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-500/10 border border-blue-500/20 rounded-lg w-full sm:w-auto justify-center">
-                  <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+
+              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 sm:gap-3 text-sm text-ink-muted px-4">
+                <div className="flex items-center gap-2 px-4 py-2 bg-surface border border-line rounded-lg w-full sm:w-auto justify-center">
+                  <CreditCard className="w-4 h-4 flex-shrink-0 text-brand" aria-hidden="true" />
                   <span>{TEXTO_CUOTAS}</span>
                 </div>
-                <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg w-full sm:w-auto justify-center">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" aria-hidden="true" />
+                <div className="flex items-center gap-2 px-4 py-2 bg-surface border border-line rounded-lg w-full sm:w-auto justify-center">
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-wa" aria-hidden="true" />
                   <span>{product.trialNights || 100} noches de prueba</span>
                 </div>
               </div>
-              
-              {/* CTA Button - MOBILE FULL WIDTH */}
-              <div className="space-y-3 sm:space-y-4 px-4">
+
+              <div className="space-y-3 px-4">
                 <button
                   onClick={handleAddToCart}
                   disabled={isAddingToCart}
-                  className="w-full sm:max-w-md sm:mx-auto px-6 sm:px-8 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-base sm:text-lg rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed shadow-2xl shadow-blue-500/25 flex items-center justify-center gap-2 sm:gap-3"
+                  className="w-full sm:max-w-md sm:mx-auto min-h-[56px] px-8 bg-brand text-white font-bold text-lg rounded-xl hover:bg-brand-strong transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm flex items-center justify-center gap-2"
                 >
-                  <ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" aria-hidden="true" />
+                  <ShoppingCart className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
                   <span>Agregar al carrito</span>
                 </button>
-                
-                {/* Price Display - MOBILE OPTIMIZED */}
-                <div className="text-center space-y-0.5 sm:space-y-1">
-                  <p className="text-2xl sm:text-3xl font-black text-white">
-                    {formatARS(currentPrice * quantity)}
-                  </p>
-                  <p className="text-xs sm:text-sm text-emerald-400 font-semibold">
-                    Precio de contado · {TEXTO_CUOTAS}
-                  </p>
+                <div className="text-center">
+                  <p className="text-2xl sm:text-3xl font-bold text-ink tabular-nums">{formatARS(currentPrice * quantity)}</p>
+                  <p className="text-sm text-ink-muted font-medium">Precio de contado · {TEXTO_CUOTAS}</p>
                 </div>
               </div>
             </div>
