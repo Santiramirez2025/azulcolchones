@@ -98,7 +98,7 @@ export default function HeaderSearch({
   const fmt = (n: number) => `$${n.toLocaleString('es-AR')}`
 
   return (
-    <div ref={wrapRef} className={`relative ${variant === 'desktop' ? 'w-56 xl:w-72' : 'w-full'}`}>
+    <div ref={wrapRef} className={`relative ${variant === 'desktop' ? 'w-40 xl:w-56 min-w-0' : 'w-full'}`}>
       <form onSubmit={handleSubmit} role="search" aria-label="Buscar productos">
         <button
           type="submit"

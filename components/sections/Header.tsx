@@ -73,7 +73,7 @@ function BrandLogo() {
 
 function PieroBadge() {
   return (
-    <span className="hidden xl:inline-flex items-center gap-1.5 ml-4 pl-4 border-l border-line">
+    <span className="hidden 2xl:inline-flex flex-shrink-0 items-center gap-1.5 ml-4 pl-4 border-l border-line whitespace-nowrap">
       <Icon.Verified className="w-4 h-4 text-brand" />
       <span className="text-[13px] font-semibold text-ink-muted">
         Distribuidor oficial <span className="text-ink font-bold">Piero</span>
@@ -166,18 +166,18 @@ export default function Header() {
       >
         <nav className="mx-auto max-w-content px-4 sm:px-6">
           <div className="flex items-center justify-between h-16 lg:h-[76px] gap-4">
-            <div className="flex items-center min-w-0">
+            <div className="flex items-center flex-shrink-0">
               <BrandLogo />
               <PieroBadge />
             </div>
 
             {/* Desktop nav */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-0.5 flex-shrink-0">
               {NAV_MAIN.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center h-11 px-3 rounded-lg text-[15px] transition-colors ${
+                  className={`inline-flex items-center h-11 px-2.5 rounded-lg text-[15px] whitespace-nowrap transition-colors ${
                     isActive(item.href) ? 'text-brand font-semibold' : 'text-ink-muted font-medium hover:text-ink hover:bg-surface-soft'
                   }`}
                 >
@@ -188,7 +188,7 @@ export default function Header() {
             </div>
 
             {/* Desktop actions */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-2 flex-shrink min-w-0">
               <HeaderSearch variant="desktop" />
               <CartButton variant="desktop" />
               <WhatsAppButton size="md" message="Hola! Quiero consultar por colchones">
