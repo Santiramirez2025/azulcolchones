@@ -20,28 +20,35 @@ const SIZE: Record<Size, string> = {
 export function Price({
   cents,
   originalCents,
+  pesos: pesosProp,
+  originalPesos,
   size = 'lg',
   from = false,
   installments = false,
   className,
 }: {
-  cents: number
+  // Pasá centavos crudos de la DB (cents) O pesos ya convertidos (pesos) — no ambos.
+  cents?: number
   originalCents?: number | null
+  pesos?: number
+  originalPesos?: number | null
   size?: Size
   from?: boolean
   installments?: boolean
   className?: string
 }) {
-  const pesos = centavosToARS(cents)
-  const hasOriginal = typeof originalCents === 'number' && originalCents > cents
-  const discount = hasOriginal ? calculateDiscount(centavosToARS(originalCents!), pesos) : 0
+  const pesos = pesosProp ?? centavosToARS(cents ?? 0)
+  const originalPesosValue =
+    originalPesos ?? (typeof originalCents === 'number' ? centavosToARS(originalCents) : null)
+  const hasOriginal = typeof originalPesosValue === 'number' && originalPesosValue > pesos
+  const discount = hasOriginal ? calculateDiscount(originalPesosValue!, pesos) : 0
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
       {hasOriginal && (
         <div className="flex items-center gap-2">
           <span className="text-sm text-ink-subtle line-through">
-            {formatARS(centavosToARS(originalCents!))}
+            {formatARS(originalPesosValue!)}
           </span>
           {discount > 0 && (
             <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-bold text-red-700">

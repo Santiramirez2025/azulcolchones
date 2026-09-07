@@ -515,7 +515,7 @@ export default function RootLayout({
   return (
     <html 
       lang="es-AR" 
-      className={`bg-zinc-950 ${inter.variable} ${plusJakarta.variable}`}
+      className={`bg-white ${inter.variable} ${plusJakarta.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -527,7 +527,7 @@ export default function RootLayout({
 
         <link 
           rel="preload" 
-          href="/images/hero-colchon.webp" 
+          href="/hero-colchon.webp"
           as="image" 
           type="image/webp"
           fetchPriority="high"
@@ -577,7 +577,7 @@ export default function RootLayout({
       </head>
       
       <body 
-        className={`${inter.className} font-sans antialiased bg-zinc-950 text-white min-h-screen flex flex-col [overflow-x:clip]`}
+        className={`${inter.className} font-sans antialiased bg-white text-ink min-h-screen flex flex-col [overflow-x:clip]`}
         style={{ 
           WebkitFontSmoothing: 'antialiased',
           MozOsxFontSmoothing: 'grayscale',
@@ -588,7 +588,7 @@ export default function RootLayout({
         
         <a 
           href="#main-content" 
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-blue-600 focus:text-white focus:rounded-xl focus:font-semibold focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/50 focus:ring-offset-2 focus:ring-offset-zinc-950 transition-all duration-200"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-brand focus:text-white focus:rounded-xl focus:font-semibold focus:shadow-2xl focus:outline-none focus:ring-4 focus:ring-brand/40 focus:ring-offset-2 focus:ring-offset-white transition-all duration-200"
         >
           Saltar al contenido principal
         </a>
@@ -599,7 +599,7 @@ export default function RootLayout({
 
         <main
           id="main-content"
-          className="flex-1 w-full bg-zinc-950 scroll-mt-20"
+          className="flex-1 w-full bg-white scroll-mt-20"
           role="main"
           aria-label="Contenido principal"
         >

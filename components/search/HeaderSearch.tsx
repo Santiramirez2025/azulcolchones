@@ -103,7 +103,7 @@ export default function HeaderSearch({
         <button
           type="submit"
           aria-label="Buscar"
-          className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors hover:text-blue-400"
+          className="absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-subtle transition-colors hover:text-brand"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
@@ -126,12 +126,12 @@ export default function HeaderSearch({
           aria-label="Buscar productos"
           autoComplete="off"
           enterKeyHint="search"
-          className="w-full rounded-xl border border-zinc-700/60 bg-zinc-900/70 py-2.5 pl-9 pr-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          className="h-11 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-[15px] text-ink placeholder:text-ink-subtle transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
         />
       </form>
 
       {open && matches.length > 0 && (
-        <div className="absolute left-0 right-0 top-full z-[60] mt-2 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 shadow-2xl shadow-black/60">
+        <div className="absolute left-0 right-0 top-full z-[60] mt-2 overflow-hidden rounded-xl border border-line bg-white shadow-pop">
           <ul>
             {matches.map((p, i) => (
               <li key={p.slug}>
@@ -140,10 +140,10 @@ export default function HeaderSearch({
                   onMouseEnter={() => setActive(i)}
                   onClick={() => goToProduct(p.slug)}
                   className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${
-                    i === active ? 'bg-zinc-800' : 'hover:bg-zinc-800/60'
+                    i === active ? 'bg-surface-soft' : 'hover:bg-surface-soft'
                   }`}
                 >
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-zinc-800 text-lg">
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-softer text-lg">
                     {p.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.image} alt="" className="h-full w-full object-cover" loading="lazy" />
@@ -152,8 +152,8 @@ export default function HeaderSearch({
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-white">{p.name}</span>
-                    <span className="block text-xs text-zinc-400">{fmt(p.price)}</span>
+                    <span className="block truncate text-sm font-semibold text-ink">{p.name}</span>
+                    <span className="block text-xs text-ink-muted">{fmt(p.price)}</span>
                   </span>
                 </button>
               </li>
@@ -162,7 +162,7 @@ export default function HeaderSearch({
           <button
             type="button"
             onClick={goToCatalog}
-            className="block w-full border-t border-zinc-800 px-3 py-2.5 text-center text-xs font-semibold text-blue-400 transition-colors hover:bg-zinc-800/60"
+            className="block w-full border-t border-line px-3 py-2.5 text-center text-xs font-semibold text-brand transition-colors hover:bg-surface-soft"
           >
             Ver todos los resultados →
           </button>
