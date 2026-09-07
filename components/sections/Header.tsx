@@ -165,14 +165,14 @@ export default function Header() {
         }`}
       >
         <nav className="mx-auto max-w-content px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16 lg:h-[76px] gap-4">
+          <div className="flex items-center h-16 lg:h-[76px] gap-3">
             <div className="flex items-center flex-shrink-0">
               <BrandLogo />
               <PieroBadge />
             </div>
 
             {/* Desktop nav */}
-            <div className="hidden lg:flex items-center gap-0.5 flex-shrink-0">
+            <div className="hidden lg:flex items-center gap-0.5 flex-shrink-0 ml-2">
               {NAV_MAIN.map((item) => (
                 <Link
                   key={item.href}
@@ -188,7 +188,7 @@ export default function Header() {
             </div>
 
             {/* Desktop actions */}
-            <div className="hidden lg:flex items-center gap-2 flex-shrink min-w-0">
+            <div className="hidden lg:flex items-center gap-2 ml-auto flex-shrink min-w-0 pl-2">
               <HeaderSearch variant="desktop" />
               <CartButton variant="desktop" />
               <WhatsAppButton size="md" message="Hola! Quiero consultar por colchones">
@@ -197,7 +197,7 @@ export default function Header() {
             </div>
 
             {/* Mobile actions */}
-            <div className="flex lg:hidden items-center gap-2">
+            <div className="flex lg:hidden items-center gap-2 ml-auto">
               <CartButton variant="mobile" />
               <button
                 onClick={() => setIsMenuOpen((v) => !v)}
