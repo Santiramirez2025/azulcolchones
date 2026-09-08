@@ -85,8 +85,11 @@ export default function ImageGallery({
           {/* Badges + favorito */}
           <div className="absolute top-3 left-3 right-3 z-20 flex items-start justify-between pointer-events-none">
             <div className="flex flex-col gap-2 pointer-events-auto">
-              {product.badge && <Badge tone="brand">{product.badge}</Badge>}
-              {product.isBestSeller && <Badge tone="brand">Más vendido</Badge>}
+              {product.badge ? (
+                <Badge tone="brand">{product.badge}</Badge>
+              ) : product.isBestSeller ? (
+                <Badge tone="brand">Más vendido</Badge>
+              ) : null}
               {discountPercent > 0 && <Badge tone="sale">−{discountPercent}%</Badge>}
             </div>
             <button
