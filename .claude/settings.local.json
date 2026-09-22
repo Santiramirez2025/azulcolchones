@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vercel *)",
+      "Bash(npm run *)",
+      "Bash(perl -pi -e ' *)",
+      "Read(//private/tmp/**)",
+      "Bash(curl -s -L --max-time 25 \"https://www.azulcolchones.com/catalogo\" -o /tmp/cat.html)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"https://www.azulcolchones.com/catalogo\" --max-time 20)",
+      "Bash(grep -oE \".{0,30}\\(sdkid=[A-Z0-9]+|D6556FJC77U9LKO4VEE0\\).{0,10}\" /tmp/h2.html)",
+      "Bash(vercel integration *)",
+      "Bash(curl -s https://azulcolchones-bpf3n6xhs-santiagos-projects-d0dc89d2.vercel.app/)",
+      "Bash(curl -s https://www.azulcolchones.com/lista-precios)",
+      "Bash(npx tsc *)",
+      "Bash(grep -rniE \"wa\\\\.me|whatsapp|api\\\\.whatsapp|\\\\+?54|54[0-9]{6,}\" app components)",
+      "Bash(/usr/bin/grep -rlE \"canvas-confetti|@heroicons\" app components lib --include=\"*.ts\" --include=\"*.tsx\")"
+    ]
+  }
+}

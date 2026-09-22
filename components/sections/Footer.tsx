@@ -140,6 +140,17 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-ink-subtle text-sm text-center sm:text-left order-2 sm:order-1">
               © {currentYear} Azul Colchones · Villa María, Córdoba
+              <span className="block sm:inline sm:ml-2 mt-1 sm:mt-0">
+                Desarrollado por{' '}
+                <a
+                  href="https://www.santiagoagustinramirez.com?utm_source=azulcolchones&utm_medium=referral&utm_campaign=firma"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-ink transition-colors"
+                >
+                  Santiago Ramírez
+                </a>
+              </span>
             </div>
             <div className="flex items-center gap-3 order-1 sm:order-2">
               <a href="https://www.instagram.com/azulcolchones1991/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-lg bg-white border border-line hover:bg-surface-softer flex items-center justify-center transition-colors">
