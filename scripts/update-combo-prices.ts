@@ -1,5 +1,7 @@
 // One-off: actualiza precios de combos en la DB (centavos). Idempotente.
-// Combo Queen (200×160) no cambia (ya está en 1.099.000).
+// NOTA: la fuente de verdad es prisma/seed-catalogo.ts (COMBOS_5EN1). Este
+// script queda en sync solo como atajo para tocar combos sin reseedear todo.
+// Lista Diciembre 2026: 590.000 / 800.000 / 1.190.000.
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
@@ -8,8 +10,9 @@ const prisma = new PrismaClient()
 const ARS = (pesos: number) => Math.round(pesos * 100)
 
 const UPDATES: Array<{ slug: string; pesos: number }> = [
-  { slug: 'combo-foam-1-plaza', pesos: 549000 },
-  { slug: 'combo-foam-2-plazas', pesos: 749000 },
+  { slug: 'combo-foam-1-plaza', pesos: 590000 },
+  { slug: 'combo-foam-2-plazas', pesos: 800000 },
+  { slug: 'combo-smart-tech-queen', pesos: 1190000 },
 ]
 
 async function main() {

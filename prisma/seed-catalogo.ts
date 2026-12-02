@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SEED CATÁLOGO AZUL COLCHONES — Lista Exclusivos Piero · Vigencia SEPTIEMBRE 2026
+ * SEED CATÁLOGO AZUL COLCHONES — Lista Exclusivos Piero · Vigencia DICIEMBRE 2026
  * ============================================================================
  * Precios en ARS (columna VENTA) → se guardan en CENTAVOS (×100).
  * Idempotente: upsert por slug. Desactiva productos que no estén en esta lista.
@@ -168,10 +168,10 @@ const COLCHONES: ProductSeed[] = [
     height: 21,
     highlights: ['Espuma 25 kg/m³', 'Hasta 85 kg'],
     rows: [
-      ['190×80', 255040],
-      ['190×90', 283496],
-      ['190×100', 312173],
-      ['190×140', 427720],
+      ['190×80', 272893],
+      ['190×90', 303341],
+      ['190×100', 334025],
+      ['190×140', 457660],
     ],
   },
   {
@@ -184,11 +184,11 @@ const COLCHONES: ProductSeed[] = [
     height: 26,
     highlights: ['Resortes Ultra Coil', '26 cm'],
     rows: [
-      ['190×80', 333887],
-      ['190×90', 346969],
-      ['190×100', 376273],
-      ['190×140', 506201],
-      ['200×160', 564142],
+      ['190×80', 357259],
+      ['190×90', 371257],
+      ['190×100', 402612],
+      ['190×140', 541636],
+      ['200×160', 603632],
     ],
   },
   {
@@ -202,9 +202,9 @@ const COLCHONES: ProductSeed[] = [
     height: 27,
     highlights: ['Espuma 30 kg/m³', '27 cm'],
     rows: [
-      ['190×140', 591085],
-      ['200×160', 671003],
-      ['200×200', 804065],
+      ['190×140', 632461],
+      ['200×160', 717974],
+      ['200×200', 860349],
     ],
   },
   {
@@ -217,9 +217,9 @@ const COLCHONES: ProductSeed[] = [
     height: 30,
     highlights: ['Resortes Pocket', '30 cm'],
     rows: [
-      ['190×140', 930755],
-      ['200×160', 1165212],
-      ['200×200', 1343368],
+      ['190×140', 995908],
+      ['200×160', 1246777],
+      ['200×200', 1437404],
     ],
   },
   {
@@ -233,11 +233,11 @@ const COLCHONES: ProductSeed[] = [
     pillowTop: true,
     highlights: ['Euro Pillow', '23 cm'],
     rows: [
-      ['190×80', 283379],
-      ['190×90', 314995],
-      ['190×100', 346860],
-      ['190×130', 441661],
-      ['190×140', 475244],
+      ['190×80', 303216],
+      ['190×90', 337045],
+      ['190×100', 371140],
+      ['190×130', 472578],
+      ['190×140', 508511],
     ],
   },
   {
@@ -252,13 +252,13 @@ const COLCHONES: ProductSeed[] = [
     height: 25,
     highlights: ['Alta densidad', 'Hasta 120 kg', 'Sin resortes'],
     rows: [
-      ['190×80', 486610],
-      ['190×90', 542316],
-      ['190×100', 616199],
-      ['190×140', 824217],
-      ['200×160', 1050510],
-      ['200×180', 1155561],
-      ['200×200', 1248023],
+      ['190×80', 520672],
+      ['190×90', 580278],
+      ['190×100', 659333],
+      ['190×140', 881912],
+      ['200×160', 1124046],
+      ['200×180', 1236451],
+      ['200×200', 1335385],
     ],
   },
   {
@@ -271,8 +271,9 @@ const COLCHONES: ProductSeed[] = [
     height: 27,
     highlights: ['Resortes', 'Soporte superior'],
     rows: [
-      ['190×80', 410518],
-      ['190×140', 632665],
+      ['190×80', 439254],
+      ['190×140', 676952],
+      ['200×200', 983482],
     ],
   },
   {
@@ -286,10 +287,10 @@ const COLCHONES: ProductSeed[] = [
     pillowTop: true,
     highlights: ['Resortes + Pillow', '29 cm'],
     rows: [
-      ['190×140', 794636],
-      ['200×160', 911594],
-      ['200×180', 1010836],
-      ['200×200', 1109149],
+      ['190×140', 850261],
+      ['200×160', 975405],
+      ['200×180', 1081595],
+      ['200×200', 1186789],
     ],
   },
   {
@@ -306,11 +307,11 @@ const COLCHONES: ProductSeed[] = [
     badge: 'Más vendido',
     highlights: ['Resortes Ultra Coil', 'Euro Pillow', 'Más vendido'],
     rows: [
-      ['190×90', 433038],
-      ['190×100', 469611],
-      ['190×130', 594475],
-      ['190×140', 645357],
-      ['190×160', 704084],
+      ['190×90', 463350],
+      ['190×100', 502484],
+      ['190×130', 636089],
+      ['190×140', 690532],
+      ['190×160', 753369],
     ],
   },
   {
@@ -322,7 +323,10 @@ const COLCHONES: ProductSeed[] = [
     springType: 'espuma',
     height: 24,
     highlights: ['Espuma', 'Firme'],
-    rows: [['200×160', 772600]],
+    rows: [
+      ['190×80', 384799],
+      ['200×160', 826682],
+    ],
   },
   {
     name: 'Dream Tech Espuma EP',
@@ -336,11 +340,11 @@ const COLCHONES: ProductSeed[] = [
     pillowTop: true,
     highlights: ['Espuma 30 kg/m³', 'Euro Pillow', '32 cm'],
     rows: [
-      ['190×80', 762988],
-      ['190×140', 1108449],
-      ['200×160', 1254266],
-      ['200×180', 1376931],
-      ['200×200', 1481928],
+      ['190×80', 816398],
+      ['190×140', 1186041],
+      ['200×160', 1342065],
+      ['200×180', 1473317],
+      ['200×200', 1585663],
     ],
   },
   {
@@ -355,11 +359,11 @@ const COLCHONES: ProductSeed[] = [
     pillowTop: true,
     highlights: ['Resortes Pocket', 'Pillow Top', 'Hasta 130 kg'],
     rows: [
-      ['190×80', 872531],
-      ['190×140', 1267533],
-      ['200×160', 1544585],
-      ['200×180', 1657215],
-      ['200×200', 1757721],
+      ['190×80', 933608],
+      ['190×140', 1356261],
+      ['200×160', 1652706],
+      ['200×180', 1773220],
+      ['200×200', 1880762],
     ],
   },
   {
@@ -373,10 +377,10 @@ const COLCHONES: ProductSeed[] = [
     height: 30,
     highlights: ['Resortes Pocket', 'Premium'],
     rows: [
-      ['190×140', 1008994],
-      ['200×160', 1265938],
-      ['200×180', 1354088],
-      ['200×200', 1435120],
+      ['190×140', 1079623],
+      ['200×160', 1354553],
+      ['200×180', 1448874],
+      ['200×200', 1535578],
     ],
   },
   {
@@ -393,10 +397,10 @@ const COLCHONES: ProductSeed[] = [
     badge: 'Destacado',
     highlights: ['Pocket + Pillow Top', 'Premium'],
     rows: [
-      ['190×140', 1366948],
-      ['200×160', 1665729],
-      ['200×180', 1787193],
-      ['200×200', 1895582],
+      ['190×140', 1462634],
+      ['200×160', 1782330],
+      ['200×180', 1912296],
+      ['200×200', 2028272],
     ],
   },
   {
@@ -411,9 +415,9 @@ const COLCHONES: ProductSeed[] = [
     bajoPedido: true,
     highlights: ['Resortes Pocket', 'Ultra premium'],
     rows: [
-      ['190×140', 1489464],
-      ['200×160', 1705666],
-      ['200×200', 2008122],
+      ['190×140', 1593726],
+      ['200×160', 1825063],
+      ['200×200', 2148691],
     ],
   },
   {
@@ -428,9 +432,9 @@ const COLCHONES: ProductSeed[] = [
     bajoPedido: true,
     highlights: ['Espuma 35 kg/m³', 'Ultra premium'],
     rows: [
-      ['190×140', 1462554],
-      ['200×160', 1698490],
-      ['200×200', 2027698],
+      ['190×140', 1564932],
+      ['200×160', 1817384],
+      ['200×200', 2169637],
     ],
   },
   {
@@ -444,9 +448,9 @@ const COLCHONES: ProductSeed[] = [
     bajoPedido: true,
     highlights: ['Espuma ultra premium', '32 cm'],
     rows: [
-      ['190×140', 1596257],
-      ['200×160', 1890623],
-      ['200×200', 2151509],
+      ['190×140', 1707995],
+      ['200×160', 2022967],
+      ['200×200', 2302115],
     ],
   },
   {
@@ -461,9 +465,9 @@ const COLCHONES: ProductSeed[] = [
     bajoPedido: true,
     highlights: ['Resortes Pocket', 'Ultra premium', '35 cm'],
     rows: [
-      ['190×140', 1643609],
-      ['200×160', 1892632],
-      ['200×200', 2153795],
+      ['190×140', 1758662],
+      ['200×160', 2025116],
+      ['200×200', 2304561],
     ],
   },
 ]
@@ -479,11 +483,11 @@ const SOMMIERS: ProductSeed[] = [
     description: 'Base sommier Smart Tech, combo oficial de la línea Smart Tech.',
     height: 20,
     rows: [
-      ['190×80', 182640],
-      ['190×90', 191623],
-      ['190×100', 206593],
-      ['190×140', 242522],
-      ['200×80', 205011],
+      ['190×80', 195424],
+      ['190×90', 205036],
+      ['190×100', 221055],
+      ['190×140', 259499],
+      ['200×80', 219362],
     ],
   },
   {
@@ -493,9 +497,9 @@ const SOMMIERS: ProductSeed[] = [
     description: 'Base sommier LE, combo oficial de la línea Max Tech.',
     height: 20,
     rows: [
-      ['190×140', 255351],
-      ['200×80', 205243],
-      ['200×100', 222800],
+      ['190×140', 273225],
+      ['200×80', 219610],
+      ['200×100', 238396],
     ],
   },
   {
@@ -505,11 +509,11 @@ const SOMMIERS: ProductSeed[] = [
     description: 'Base sommier Sognare, combo oficial para Meditare.',
     height: 20,
     rows: [
-      ['190×80', 184987],
-      ['190×90', 194085],
-      ['190×100', 209248],
-      ['190×130', 227443],
-      ['190×140', 245638],
+      ['190×80', 197936],
+      ['190×90', 207671],
+      ['190×100', 223895],
+      ['190×130', 243364],
+      ['190×140', 262833],
     ],
   },
   {
@@ -519,13 +523,13 @@ const SOMMIERS: ProductSeed[] = [
     description: 'Base sommier Grey, combo oficial para Nirvana, Regno y Sonno.',
     height: 20,
     rows: [
-      ['190×80', 179960],
-      ['190×90', 192552],
-      ['190×100', 211158],
-      ['190×140', 238583],
-      ['200×80', 191421],
-      ['200×90', 198967],
-      ['200×100', 211661],
+      ['190×80', 192557],
+      ['190×90', 206031],
+      ['190×100', 225939],
+      ['190×140', 255284],
+      ['200×80', 204821],
+      ['200×90', 212895],
+      ['200×100', 226477],
     ],
   },
   {
@@ -535,10 +539,10 @@ const SOMMIERS: ProductSeed[] = [
     description: 'Base sommier Exclusivo, combo oficial para Montreaux y Dream Tech.',
     height: 20,
     rows: [
-      ['190×140', 239095],
-      ['200×80', 205931],
-      ['200×90', 211140],
-      ['200×100', 234321],
+      ['190×140', 255831],
+      ['200×80', 220346],
+      ['200×90', 225920],
+      ['200×100', 250724],
     ],
   },
   {
@@ -549,9 +553,9 @@ const SOMMIERS: ProductSeed[] = [
     height: 10,
     bajoPedido: true,
     rows: [
-      ['190×140', 453523],
-      ['200×80', 390617],
-      ['200×100', 410569],
+      ['190×140', 485270],
+      ['200×80', 417960],
+      ['200×100', 439309],
     ],
   },
 ]
@@ -568,13 +572,13 @@ const PROTECTORES: ProductSeed[] = [
     height: 2,
     warranty: 0,
     rows: [
-      ['190×80', 19302],
-      ['190×90', 20728],
-      ['190×100', 22237],
-      ['190×140', 26700],
-      ['200×160', 33076],
-      ['200×180', 35400],
-      ['200×200', 39442],
+      ['190×80', 20654],
+      ['190×90', 22179],
+      ['190×100', 23794],
+      ['190×140', 28569],
+      ['200×160', 35392],
+      ['200×180', 37878],
+      ['200×200', 42203],
     ],
   },
   {
@@ -585,13 +589,13 @@ const PROTECTORES: ProductSeed[] = [
     height: 2,
     warranty: 0,
     rows: [
-      ['190×80', 37443],
-      ['190×90', 38499],
-      ['190×100', 39802],
-      ['190×140', 45911],
-      ['200×160', 72167],
-      ['200×180', 77644],
-      ['200×200', 93596],
+      ['190×80', 40064],
+      ['190×90', 41194],
+      ['190×100', 42588],
+      ['190×140', 49124],
+      ['200×160', 77219],
+      ['200×180', 83079],
+      ['200×200', 100148],
     ],
   },
 ]
@@ -600,13 +604,13 @@ const PROTECTORES: ProductSeed[] = [
 // ALMOHADAS (garantía 0). medida cm.
 // ============================================================================
 const ALMOHADAS: ProductSeed[] = [
-  { name: 'Almohada Visco Dream Fit Clásica', category: 'almohadas', subtitle: 'Viscoelástica', description: 'Almohada viscoelástica Dream Fit Clásica.', height: 12, warranty: 0, rows: [['62×40', 198017]] },
-  { name: 'Almohada Visco Dream Fit Cervical', category: 'almohadas', subtitle: 'Viscoelástica cervical', description: 'Almohada viscoelástica cervical Dream Fit.', height: 12, warranty: 0, rows: [['57×37', 190418]] },
-  { name: 'Almohada Visco Dream Tech', category: 'almohadas', subtitle: 'Viscoelástica tech', description: 'Almohada viscoelástica Dream Tech.', height: 12, warranty: 0, rows: [['70×40', 171153]] },
-  { name: 'Almohada Micro Max Tech Rollo', category: 'almohadas', subtitle: 'Micro fibra en rollo', description: 'Almohada Micro Max Tech en rollo.', height: 14, warranty: 0, rows: [['70×50', 121025], ['80×50', 124638], ['90×50', 130258]] },
-  { name: 'Almohada Micro Max Tech Núcleo', category: 'almohadas', subtitle: 'Micro fibra con núcleo', description: 'Almohada Micro Max Tech con núcleo.', height: 14, warranty: 0, rows: [['70×40', 163240]] },
-  { name: 'Almohada Fibra Smart Tech Plus', category: 'almohadas', subtitle: 'Fibra', description: 'Almohada de fibra Smart Tech Plus.', height: 14, warranty: 0, rows: [['70×50', 63690], ['80×50', 70129]] },
-  { name: 'Almohada Fibra Smart Tech Confort', category: 'almohadas', subtitle: 'Fibra', description: 'Almohada de fibra Smart Tech Confort.', height: 12, warranty: 0, rows: [['70×40', 24517], ['80×40', 26752], ['90×40', 25421]] },
+  { name: 'Almohada Visco Dream Fit Clásica', category: 'almohadas', subtitle: 'Viscoelástica', description: 'Almohada viscoelástica Dream Fit Clásica.', height: 12, warranty: 0, rows: [['62×40', 211878]] },
+  { name: 'Almohada Visco Dream Fit Cervical', category: 'almohadas', subtitle: 'Viscoelástica cervical', description: 'Almohada viscoelástica cervical Dream Fit.', height: 12, warranty: 0, rows: [['57×37', 203747]] },
+  { name: 'Almohada Visco Dream Tech', category: 'almohadas', subtitle: 'Viscoelástica tech', description: 'Almohada viscoelástica Dream Tech.', height: 12, warranty: 0, rows: [['70×40', 183134]] },
+  { name: 'Almohada Micro Max Tech Rollo', category: 'almohadas', subtitle: 'Micro fibra en rollo', description: 'Almohada Micro Max Tech en rollo.', height: 14, warranty: 0, rows: [['70×50', 129497], ['80×50', 133362], ['90×50', 139376]] },
+  { name: 'Almohada Micro Max Tech Núcleo', category: 'almohadas', subtitle: 'Micro fibra con núcleo', description: 'Almohada Micro Max Tech con núcleo.', height: 14, warranty: 0, rows: [['70×40', 174667]] },
+  { name: 'Almohada Fibra Smart Tech Plus', category: 'almohadas', subtitle: 'Fibra', description: 'Almohada de fibra Smart Tech Plus.', height: 14, warranty: 0, rows: [['70×50', 68148], ['80×50', 75038]] },
+  { name: 'Almohada Fibra Smart Tech Confort', category: 'almohadas', subtitle: 'Fibra', description: 'Almohada de fibra Smart Tech Confort.', height: 12, warranty: 0, rows: [['70×40', 26233], ['80×40', 28624], ['90×40', 27201]] },
 ]
 
 // ============================================================================
@@ -618,9 +622,9 @@ const COMBO_DESC =
 // Solo 3 combos activos. Los demás (Merit 1/2 plazas, Merit Queen, Oxford) se
 // eliminaron: el seed borra de la DB todo lo que no esté en esta lista.
 const COMBOS_5EN1: ProductSeed[] = [
-  { name: 'Combo Foam 1 plaza', category: 'combos', subtitle: '5 productos en 1 · 1 plaza', description: COMBO_DESC, height: 25, badge: '5 EN 1', isFeatured: true, highlights: ['Colchón + sommier + almohada + respaldo + protector'], rows: [['190×80', 549000]] },
-  { name: 'Combo Foam 2 plazas', category: 'combos', subtitle: '5 productos en 1 · 2 plazas', description: COMBO_DESC, height: 25, badge: '5 EN 1', isFeatured: true, highlights: ['Colchón + sommier + almohada + respaldo + protector'], rows: [['190×140', 749000]] },
-  { name: 'Combo Smart Tech Queen', category: 'combos', subtitle: '5 productos en 1 · Queen', description: COMBO_DESC, height: 25, badge: '5 EN 1', isFeatured: true, highlights: ['Colchón Smart Tech Resortes + sommier + almohada + respaldo + protector'], rows: [['200×160', 1099000]] },
+  { name: 'Combo Foam 1 plaza', category: 'combos', subtitle: '5 productos en 1 · 1 plaza', description: COMBO_DESC, height: 25, badge: '5 EN 1', isFeatured: true, highlights: ['Colchón + sommier + almohada + respaldo + protector'], rows: [['190×80', 590000]] },
+  { name: 'Combo Foam 2 plazas', category: 'combos', subtitle: '5 productos en 1 · 2 plazas', description: COMBO_DESC, height: 25, badge: '5 EN 1', isFeatured: true, highlights: ['Colchón + sommier + almohada + respaldo + protector'], rows: [['190×140', 800000]] },
+  { name: 'Combo Smart Tech Queen', category: 'combos', subtitle: '5 productos en 1 · Queen', description: COMBO_DESC, height: 25, badge: '5 EN 1', isFeatured: true, highlights: ['Colchón Smart Tech Resortes + sommier + almohada + respaldo + protector'], rows: [['200×160', 1190000]] },
 ]
 
 // ============================================================================
@@ -745,7 +749,7 @@ async function upsertProduct(p: ProductSeed, categoryId: string) {
 }
 
 async function main() {
-  console.log('🌱 Seed catálogo Azul Colchones — Lista Exclusivos Piero JUNIO 2026\n')
+  console.log('🌱 Seed catálogo Azul Colchones — Lista Exclusivos Piero DICIEMBRE 2026\n')
 
   // 1) Categorías
   const catIdBySlug = new Map<string, string>()

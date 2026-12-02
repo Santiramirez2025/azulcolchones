@@ -9,7 +9,7 @@
 
 export const VIGENCIA = {
   /** Mes y año que se muestra como vigencia de la lista. */
-  lista: 'Septiembre 2026',
+  lista: 'Diciembre 2026',
   /** Días que vale un presupuesto desde que lo mandás. */
   validezDias: 15,
 }
