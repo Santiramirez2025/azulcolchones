@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { storeLocations, storeMap } from '@/lib/store-locations'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Instagram, Facebook, MapPin, Clock } from 'lucide-react'
@@ -195,17 +196,18 @@ export default function Footer() {
               </nav>
 
               <div className="space-y-3">
-                <div className="flex items-start gap-2.5 text-zinc-400 text-sm">
-                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-zinc-500" />
-                  <span>Balerdi 855, Villa María, Córdoba</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-zinc-400 text-sm">
-                  <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-zinc-500" />
-                  <div>
-                    <div>Lun-Vie 9-19hs</div>
-                    <div>Sáb 9-13hs</div>
-                  </div>
-                </div>
+                {storeLocations.map(location => (
+                  <address key={location.id} className="space-y-1 text-sm not-italic text-zinc-400">
+                    <a href={storeMap(location)} className="flex gap-2.5 hover:text-white">
+                      <MapPin className="h-4 w-4 shrink-0" />
+                      {location.address}, Villa María
+                    </a>
+                    <div className="flex gap-2.5">
+                      <Clock className="h-4 w-4 shrink-0" />
+                      <span>Lun a sáb · {location.hours.map(hours => hours.join(' a ')).join(' y ')}</span>
+                    </div>
+                  </address>
+                ))}
               </div>
             </div>
 

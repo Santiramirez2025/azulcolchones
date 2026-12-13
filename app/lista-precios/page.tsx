@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 // app/lista-precios/page.tsx — Lista de precios DB-driven (misma fuente que el catálogo).
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -44,6 +45,8 @@ async function getData() {
 }
 
 export default async function ListaPreciosPage() {
+  if (!process.env.DATABASE_URL) await connection()
+
   const categories = await getData()
   const totalProducts = categories.reduce((s, c) => s + c.products.length, 0)
 

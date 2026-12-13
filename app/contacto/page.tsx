@@ -2,6 +2,7 @@
 'use client'
 
 import { Phone, Mail, Clock, Send, CheckCircle, MessageCircle, MapPin, Award } from 'lucide-react'
+import { storeHours, storeLocations, storeMap } from '@/lib/store-locations'
 import { useState, useCallback, useMemo } from 'react'
 
 // ============================================================================
@@ -39,8 +40,8 @@ const CONTACT_INFO: ContactInfoItem[] = [
   {
     icon: Clock,
     title: 'Horario',
-    value: 'Lun-Vie: 9:00-18:00',
-    subtitle: 'Sáb: 10:00-14:00'
+    value: 'Lunes a sábado',
+    subtitle: 'Ver horarios por sucursal'
   }
 ]
 
@@ -93,20 +94,7 @@ const contactStructuredData = {
     },
     telephone: '+54 9 3534 09-6566',
     email: 'info@azulcolchones.com',
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00'
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Saturday',
-        opens: '10:00',
-        closes: '14:00'
-      }
-    ],
+    openingHoursSpecification: storeHours(storeLocations[0]),
     geo: {
       '@type': 'GeoCoordinates',
       latitude: '-32.4115',
@@ -380,19 +368,19 @@ export default function ContactoPage() {
                     </div>
                     <h2 className="text-xl font-bold text-white">Horario</h2>
                   </div>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-zinc-400 text-sm">Lunes a Viernes</span>
-                      <span className="font-bold text-white text-sm">9:00 - 18:00</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-zinc-400 text-sm">Sábados</span>
-                      <span className="font-bold text-white text-sm">10:00 - 14:00</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-zinc-400 text-sm">Domingos</span>
-                      <span className="font-semibold text-zinc-500 text-sm">Cerrado</span>
-                    </div>
+                  <div className="space-y-4">
+                    {storeLocations.map(location => (
+                      <section key={location.id} id={location.id}>
+                        <a className="font-semibold text-white hover:underline" href={storeMap(location)}>
+                          {location.address}
+                        </a>
+                        {'landmark' in location && <p className="text-sm text-zinc-400">{location.landmark}</p>}
+                        <p className="text-sm text-zinc-300">
+                          Lunes a sábado · {location.hours.map(hours => hours.join(' a ')).join(' y ')}
+                        </p>
+                      </section>
+                    ))}
+                    <p className="text-sm text-zinc-400">Domingo cerrado en ambos locales.</p>
                   </div>
                 </article>
 
