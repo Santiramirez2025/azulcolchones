@@ -1,3 +1,4 @@
+import { storeHours, storeLocations } from '@/lib/store-locations'
 // app/layout.tsx - ULTRA OPTIMIZED ⚡ DUAL STRATEGY - Azul Colchones
 // SEO Level: SENIOR | Performance: A+ | Strategy: Outlet + Fábrica
 // ✅ META PIXEL INTEGRADO - ID: 521139968588985
@@ -278,38 +279,27 @@ const jsonLd = {
           contactType: 'Ventas',
           areaServed: 'AR',
           availableLanguage: ['Spanish', 'es'],
-          hoursAvailable: [
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-              opens: '09:00',
-              closes: '19:00'
-            },
-            {
-              '@type': 'OpeningHoursSpecification',
-              dayOfWeek: 'Saturday',
-              opens: '09:00',
-              closes: '13:00'
-            }
-          ]
+          hoursAvailable: storeHours(storeLocations[0])
         }
       ],
       
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '09:00',
-          closes: '19:00'
+      openingHoursSpecification: storeHours(storeLocations[0]),
+      department: {
+        '@type': 'Store',
+        '@id': 'https://azulcolchones.com/contacto#25-de-mayo',
+        name: storeLocations[1].name,
+        telephone: '+5493534096566',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: storeLocations[1].address,
+          addressLocality: 'Villa María',
+          addressRegion: 'Córdoba',
+          postalCode: 'X5900FQB',
+          addressCountry: 'AR',
         },
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: 'Saturday',
-          opens: '09:00',
-          closes: '13:00'
-        }
-      ],
-      
+        openingHoursSpecification: storeHours(storeLocations[1]),
+      },
+
       foundingDate: '1989',
       priceRange: '$$',
       paymentAccepted: ['Cash', 'Credit Card', 'Debit Card', 'Mercado Pago', 'Bank Transfer'],
@@ -477,7 +467,7 @@ const faqJsonLd = {
       name: '¿Puedo ver y probar los colchones en el showroom?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí, visitá nuestro showroom en Balerdi 855, Villa María, para ver y probar los colchones Piero. Atendemos lunes a viernes 9-19hs y sábados 9-13hs. WhatsApp: +54 9 3534 09-6566.'
+        text: 'Sí, visitá nuestro showroom en Balerdi 855, Villa María, para ver y probar los colchones Piero. Atendemos de lunes a sábado de 10:00 a 13:00 y de 16:00 a 19:00. WhatsApp: +54 9 3534 09-6566.'
       }
     },
     {

@@ -56,6 +56,7 @@ interface ToastState {
 
 interface ProductClientProps {
   product: ProductWithRelations
+  initialSku?: string
   relatedProducts: any[]
   similarProducts: any[]
   reviews: Review[]
@@ -69,6 +70,7 @@ interface ProductClientProps {
 
 export default function ProductClient({ 
   product, 
+  initialSku,
   relatedProducts = [],
   similarProducts = [],
   reviews = [],
@@ -124,7 +126,9 @@ export default function ProductClient({
   // STATE
   // ============================================================================
   
-  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(variants[0] || null)
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
+    () => variants.find(variant => variant.sku === initialSku) ?? variants[0] ?? null,
+  )
   const [quantity, setQuantity] = useState(1)
   const [selectedCuotas, setSelectedCuotas] = useState<number | null>(null)
   const [activeTab, setActiveTab] = useState<TabType>('description')
