@@ -24,7 +24,7 @@ describe('Merchant Center product feed', () => {
           { sku: 'sonno-hidden', available: false, price: 53200000, stock: 4 },
         ],
       },
-    ] as Awaited<ReturnType<typeof getCatalogProducts>>)
+    ] as unknown as Awaited<ReturnType<typeof getCatalogProducts>>)
 
     const response = await GET()
     const body = await response.text()
