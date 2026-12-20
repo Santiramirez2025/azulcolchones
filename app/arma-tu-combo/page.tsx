@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 // app/arma-tu-combo/page.tsx — "Armá tu combo" (diferencial). Server component DB-driven.
 import type { Metadata } from 'next'
 import { getComboBuilderData } from '@/lib/catalog/combo'
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
 }
 
 export default async function ArmaTuComboPage() {
+  if (!process.env.DATABASE_URL) await connection()
+
   const data = await getComboBuilderData()
 
   return (

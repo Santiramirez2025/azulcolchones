@@ -1,3 +1,4 @@
+import { connection } from 'next/server'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import AsesorColchon from '@/components/asesor/AsesorColchon'
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
 }
 
 export default async function AsesorPage() {
+  if (!process.env.DATABASE_URL) await connection()
+
   const precios = await getPreciosAsesor()
   return (
     <main className="min-h-screen bg-white">

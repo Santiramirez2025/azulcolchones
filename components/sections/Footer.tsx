@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { storeLocations, storeMap } from '@/lib/store-locations'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Instagram, Facebook, MapPin, Clock, ShieldCheck, Truck, CreditCard } from 'lucide-react'
@@ -106,15 +107,27 @@ export default function Footer() {
               Consultar por WhatsApp
             </WhatsAppButton>
 
-            <div className="mt-6 flex flex-col gap-2.5">
-              <div className="flex items-start gap-2.5 text-ink-muted text-sm">
-                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-ink-subtle" />
-                <span>Balerdi 855, Villa María, Córdoba</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-ink-muted text-sm">
-                <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-ink-subtle" />
-                <span>Lun a Vie 9–19hs · Sáb 9–13hs</span>
-              </div>
+            <div className="mt-6 flex flex-col gap-4">
+              {storeLocations.map((location) => (
+                <address key={location.id} className="not-italic flex flex-col gap-2.5">
+                  <a
+                    href={storeMap(location)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2.5 text-ink-muted hover:text-brand transition-colors text-sm"
+                  >
+                    <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-ink-subtle" />
+                    <span>
+                      {location.address}, Villa María, Córdoba
+                      {'landmark' in location && location.landmark ? ` · ${location.landmark}` : ''}
+                    </span>
+                  </a>
+                  <div className="flex items-start gap-2.5 text-ink-muted text-sm">
+                    <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-ink-subtle" />
+                    <span>Lun a sáb · {location.hours.map((h) => h.join(' a ')).join(' y ')}</span>
+                  </div>
+                </address>
+              ))}
             </div>
           </div>
 

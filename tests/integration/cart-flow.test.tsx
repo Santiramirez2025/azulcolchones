@@ -11,6 +11,8 @@ const mockProduct = {
   name: 'Colchón Imperial',
   price: 899,
   slug: 'colchon-imperial',
+  productId: 'imperial',
+  size: 'Estándar',
   image: '/test.jpg',
   quantity: 1,
 }

@@ -462,7 +462,13 @@ function ProductPageSkeleton() {
 // ============================================================================
 // MAIN PAGE - ULTRA OPTIMIZED
 // ============================================================================
-export default async function ProductPage({ params }: { params: Params }) {
+export default async function ProductPage({
+  params,
+  searchParams,
+}: {
+  params: Params
+  searchParams: Promise<{ variant?: string | string[] }>
+}) {
   try {
     const { slug } = await params
     const productRaw = await getProductBySlug(slug)
@@ -470,6 +476,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     if (!productRaw) notFound()
 
     const product = convertirPreciosProducto(productRaw)
+    const { variant } = await searchParams
 
     // Track view async (non-blocking)
     void trackProductView(product.id, {
@@ -560,6 +567,8 @@ export default async function ProductPage({ params }: { params: Params }) {
         {/* Main Container - Mobile-first */}
         <Suspense fallback={<ProductPageSkeleton />}>
           <ProductClient
+            key={typeof variant === 'string' ? variant : product.id}
+            initialSku={typeof variant === 'string' ? variant : undefined}
             product={product}
             relatedProducts={relatedProducts}
             similarProducts={similarProducts}
